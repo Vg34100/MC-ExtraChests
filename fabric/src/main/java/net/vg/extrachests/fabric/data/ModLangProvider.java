@@ -56,7 +56,8 @@ public class ModLangProvider extends FabricLanguageProvider {
         // chest boats / rafts (from the bulk registry)
         ModChestBoatRegistries.items().forEach((combo, itemSup) -> {
             String path = combo.idPath();                // e.g. "spruce_bamboo_chest_boat" or "bamboo_raft_warped_chest"
-            String name = boatLabel.apply(combo.boatWood) + " with " + chestLabel.apply(combo.chestWood);
+            String name = boatLabel.apply(combo.boatWood) + " with "
+                    + (combo.ender ? "Ender Chest" : chestLabel.apply(combo.chestWood));
 
             // item name
             translationBuilder.add("item." + mod + "." + path, name);
@@ -65,4 +66,4 @@ public class ModLangProvider extends FabricLanguageProvider {
         });
 
     }
-}
+}

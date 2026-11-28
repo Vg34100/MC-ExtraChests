@@ -1,5 +1,12 @@
 # Release notes
 
+## 1.5.0
+
+- Adds ender chest boats for every boat wood, plus a bamboo raft with ender chest (pale oak on versions that have it).
+- Craft one from a boat (or bamboo raft) and an ender chest.
+- Opening it (sneak-use, or the inventory key while riding) shows your own ender chest inventory, the same one every ender chest uses. The boat stores nothing itself and drops only itself when broken.
+- Available on all 16 supported versions and loaders.
+
 ## 1.0.3
 
 - also figured out stonecutter to allow for 1.20.1 forge/fabric and 26.3 neoforge/fabric&#x20;

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "chest_boat",
+  "ingredients": [
+    "minecraft:spruce_boat",
+    "minecraft:ender_chest"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrachests:spruce_ender_chest_boat"
+  }
+}

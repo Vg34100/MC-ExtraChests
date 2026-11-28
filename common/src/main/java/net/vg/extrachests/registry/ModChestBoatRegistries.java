@@ -14,6 +14,7 @@ import net.minecraft.world.item.BoatItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.vg.extrachests.Extrachests;
+import net.vg.extrachests.entity.EnderChestBoat;
 import net.vg.extrachests.util.Identifier;
 import net.vg.extrachests.util.WoodType;
 
@@ -48,24 +49,39 @@ public final class ModChestBoatRegistries {
         public final WoodType boatWood;
         public final WoodType chestWood;
         public final boolean raft;
+        /** ender chest boat: chestWood is null, storage is the player's ender chest */
+        public final boolean ender;
 
         public ComboKey(WoodType boatWood, WoodType chestWood) {
+            this(boatWood, chestWood, false);
+        }
+
+        private ComboKey(WoodType boatWood, WoodType chestWood, boolean ender) {
             this.boatWood = boatWood;
             this.chestWood = chestWood;
             this.raft = (boatWood == WoodType.BAMBOO);
+            this.ender = ender;
+        }
+
+        public static ComboKey ender(WoodType boatWood) {
+            return new ComboKey(boatWood, null, true);
+        }
+
+        private String chestName() {
+            return ender ? "ender" : chestWood.getName();
         }
 
         /** boats: "<boat>_<chest>_chest_boat", raft: "bamboo_raft_<chest>_chest" */
         public String idPath() {
-            if (raft) return "bamboo_raft_" + chestWood.getName() + "_chest";
-            return boatWood.getName() + "_" + chestWood.getName() + "_chest_boat";
+            if (raft) return "bamboo_raft_" + chestName() + "_chest";
+            return boatWood.getName() + "_" + chestName() + "_chest_boat";
         }
 
         /** we keep everything in chest_boat/ like vanilla */
         public String texturePath() {
             String name = (boatWood == WoodType.BAMBOO)
-                    ? "bamboo_" + chestWood.getName()
-                    : boatWood.getName() + "_" + chestWood.getName();
+                    ? "bamboo_" + chestName()
+                    : boatWood.getName() + "_" + chestName();
             return "textures/entity/chest_boat/" + name + ".png";
         }
     }
@@ -88,6 +104,7 @@ public final class ModChestBoatRegistries {
             }
             // alt (drive from registered chest blocks):
             // for (WoodType chest : ModChestRegistries.chestBlocks().keySet()) { ... }
+            registerOne(ComboKey.ender(boat));
         }
         ENTITY_TYPES.register();
         ITEMS.register();
@@ -99,7 +116,19 @@ public final class ModChestBoatRegistries {
         // ENTITY
         ResourceKey<EntityType<?>> etKey = ResourceKey.create(Registries.ENTITY_TYPE, Identifier.of(id));
 
-        if (key.raft) {
+        if (key.ender) {
+            RegistrySupplier<EntityType<EnderChestBoat>> enderType = ENTITY_TYPES.register(id, () ->
+                    EntityType.Builder.<EnderChestBoat>of(
+                                    (type, level) -> new EnderChestBoat(type, level, () -> items().get(key).get(), key.raft),
+                                    MobCategory.MISC
+                            )
+                            .sized(1.375F, 0.5625F)
+                            .clientTrackingRange(10)
+                            .updateInterval(3)
+                            .build(etKey)
+            );
+            ENTITY_BY_COMBO.put(key, enderType);
+        } else if (key.raft) {
             RegistrySupplier<EntityType<ChestRaft>> raftType = ENTITY_TYPES.register(id, () ->
                     EntityType.Builder.<ChestRaft>of(
                                     (type, level) -> new ChestRaft(type, level, () -> items().get(key).get()),

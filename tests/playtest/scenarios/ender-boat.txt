@@ -1,0 +1,91 @@
+# Ender chest boats: a real ender chest block fills the player's ender inventory,
+# then the boat (shift-use and inventory key while riding) shows the same items.
+world flat
+wait 80
+run time set noon
+run weather clear
+run fill -7 -61 2 7 -61 12 minecraft:water
+run setblock 0 -60 -3 minecraft:ender_chest[facing=south]
+run item replace entity @s hotbar.0 with minecraft:diamond 7
+run item replace entity @s hotbar.1 with extrachests:oak_ender_chest_boat
+run tp @s 0.5 -60 -1.2 180 55
+wait 30
+tap key.use
+wait 15
+server net.vg.extrachests.playtest.EnderBoatHooks#stash
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
+screenshot 01_ender_chest_block_gui
+screen close
+wait 10
+tap key.hotbar.2
+run tp @s 0.5 -60 0.5 0 22
+wait 20
+tap key.use
+wait 20
+expect net.vg.extrachests.playtest.EnderBoatHooks#exists extrachests:oak_ender_chest_boat
+run tp @e[type=extrachests:oak_ender_chest_boat] 0.5 -60.4 4.5 90 0
+run tp @s 0.5 -60 1.6 0 30
+wait 30
+key key.sneak down
+wait 5
+tap key.use
+wait 5
+key key.sneak up
+wait 15
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
+screenshot 02_boat_shift_use_gui
+screen close
+wait 10
+tap key.sneak
+wait 10
+tap key.use
+wait 20
+expect net.vg.extrachests.playtest.EnderBoatHooks#riding extrachests:oak_ender_chest_boat
+tap key.inventory
+wait 15
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
+screenshot 03_riding_inventory_key_gui
+screen close
+wait 5
+tap key.sneak
+wait 20
+run summon extrachests:bamboo_raft_ender_chest -3.5 -60.4 6.5 {Rotation:[90f,0f]}
+run summon extrachests:cherry_ender_chest_boat 4 -60.4 6.5 {Rotation:[90f,0f]}
+run summon extrachests:dark_oak_ender_chest_boat 0.5 -60.4 8.5 {Rotation:[90f,0f]}
+run tp @s 0.5 -58.5 0 0 28
+hud off
+wait 40
+screenshot 04_boats_world
+run tp @s 2.5 -59.3 2.6 30 30
+wait 20
+screenshot 05_boat_closeup
+run tp @s -2.0 -59.0 4.5 -90 30
+wait 20
+screenshot 05b_lock_side
+hud on
+run item replace entity @s hotbar.2 with extrachests:spruce_ender_chest_boat
+run item replace entity @s hotbar.3 with extrachests:birch_ender_chest_boat
+run item replace entity @s hotbar.4 with extrachests:jungle_ender_chest_boat
+run item replace entity @s hotbar.5 with extrachests:acacia_ender_chest_boat
+run item replace entity @s hotbar.6 with extrachests:dark_oak_ender_chest_boat
+run item replace entity @s hotbar.7 with extrachests:mangrove_ender_chest_boat
+run item replace entity @s hotbar.8 with extrachests:bamboo_raft_ender_chest
+run item replace entity @s hotbar.0 with extrachests:cherry_ender_chest_boat
+run item replace entity @s hotbar.1 with extrachests:oak_ender_chest_boat
+gui 4
+wait 10
+screen inventory
+wait 10
+screenshot 06_item_icons
+client net.vg.extrachests.playtest.EnderBoatHooks#creativeTools oak_ender_chest_boat
+wait 10
+screenshot 07_creative_tools_tab
+screen close
+gui 2
+run kill @e[type=item]
+run damage @e[type=extrachests:cherry_ender_chest_boat,limit=1] 100 minecraft:generic
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#onlyDrop extrachests:cherry_ender_chest_boat
+expect net.vg.extrachests.playtest.EnderBoatHooks#enderHas minecraft:diamond
+quit

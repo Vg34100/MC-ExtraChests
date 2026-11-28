@@ -9,6 +9,7 @@ import net.minecraft.world.entity.vehicle.Boat;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.vg.extrachests.Extrachests;
+import net.vg.extrachests.entity.EnderChestBoat;
 import net.vg.extrachests.entity.LegacyChestBoat;
 import net.vg.extrachests.item.LegacyChestBoatItem;
 import net.vg.extrachests.util.WoodType;
@@ -32,20 +33,34 @@ public final class ModChestBoatRegistries {
         public final WoodType boatWood;
         public final WoodType chestWood;
         public final boolean raft;
+        public final boolean ender;
 
         public ComboKey(WoodType boatWood, WoodType chestWood) {
+            this(boatWood, chestWood, false);
+        }
+
+        private ComboKey(WoodType boatWood, WoodType chestWood, boolean ender) {
             this.boatWood = boatWood;
             this.chestWood = chestWood;
             this.raft = boatWood == WoodType.BAMBOO;
+            this.ender = ender;
+        }
+
+        public static ComboKey ender(WoodType boatWood) {
+            return new ComboKey(boatWood, null, true);
+        }
+
+        private String chestName() {
+            return ender ? "ender" : chestWood.getName();
         }
 
         public String idPath() {
-            return raft ? "bamboo_raft_" + chestWood.getName() + "_chest"
-                    : boatWood.getName() + "_" + chestWood.getName() + "_chest_boat";
+            return raft ? "bamboo_raft_" + chestName() + "_chest"
+                    : boatWood.getName() + "_" + chestName() + "_chest_boat";
         }
 
         public String texturePath() {
-            String name = raft ? "bamboo_" + chestWood.getName() : boatWood.getName() + "_" + chestWood.getName();
+            String name = raft ? "bamboo_" + chestName() : boatWood.getName() + "_" + chestName();
             return "textures/entity/chest_boat/" + name + ".png";
         }
     }
@@ -59,7 +74,10 @@ public final class ModChestBoatRegistries {
     public static List<WoodType> chestWoods() { return CHEST_WOODS; }
 
     public static void registerAll() {
-        for (WoodType boat : BOAT_WOODS) for (WoodType chest : CHEST_WOODS) registerOne(new ComboKey(boat, chest));
+        for (WoodType boat : BOAT_WOODS) {
+            for (WoodType chest : CHEST_WOODS) registerOne(new ComboKey(boat, chest));
+            registerOne(ComboKey.ender(boat));
+        }
         ENTITY_TYPES.register();
         ITEMS.register();
     }
@@ -67,11 +85,18 @@ public final class ModChestBoatRegistries {
     private static void registerOne(ComboKey key) {
         String id = key.idPath();
         RegistrySupplier<Item>[] itemRef = new RegistrySupplier[1];
-        RegistrySupplier<EntityType<LegacyChestBoat>> entity = ENTITY_TYPES.register(id, () ->
-                EntityType.Builder.<LegacyChestBoat>of(
-                                (type, level) -> new LegacyChestBoat(type, level, boatType(key.boatWood), () -> itemRef[0].get()),
-                                MobCategory.MISC)
-                        .sized(1.375F, 0.5625F).clientTrackingRange(10).updateInterval(3).build(id));
+        RegistrySupplier<? extends EntityType<? extends Boat>> entity;
+        if (key.ender) {
+            entity = ENTITY_TYPES.register(id, () -> EntityType.Builder.<EnderChestBoat>of(
+                            (type, level) -> new EnderChestBoat(type, level, boatType(key.boatWood), () -> itemRef[0].get()),
+                            MobCategory.MISC)
+                    .sized(1.375F, 0.5625F).clientTrackingRange(10).updateInterval(3).build(id));
+        } else {
+            entity = ENTITY_TYPES.register(id, () -> EntityType.Builder.<LegacyChestBoat>of(
+                            (type, level) -> new LegacyChestBoat(type, level, boatType(key.boatWood), () -> itemRef[0].get()),
+                            MobCategory.MISC)
+                    .sized(1.375F, 0.5625F).clientTrackingRange(10).updateInterval(3).build(id));
+        }
         RegistrySupplier<Item> item = ITEMS.register(id, () ->
                 new LegacyChestBoatItem(entity, ModProperties.item(id).stacksTo(1)));
         itemRef[0] = item;
