@@ -56,11 +56,15 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                 ModChestBoatRegistries.items().forEach((key, itemSup) -> {
                     var boatItem = ModChestBoatRegistries.vanillaBoatItem(key.boatWood);
 
-                    // look up the chest block *safely*
-                    var chestSup = ModChestRegistries.chestBlocks().get(key.chestWood);
-                    if (chestSup == null) return; // skip combos without a chest block registered
-
-                    var chestItem = chestSup.get().asItem();
+                    Item chestItem;
+                    if (key.ender) {
+                        chestItem = Items.ENDER_CHEST;
+                    } else {
+                        // look up the chest block *safely*
+                        var chestSup = ModChestRegistries.chestBlocks().get(key.chestWood);
+                        if (chestSup == null) return; // skip combos without a chest block registered
+                        chestItem = chestSup.get().asItem();
+                    }
 
                     shapeless(RecipeCategory.TRANSPORTATION, itemSup.get())
                             .requires(boatItem)
