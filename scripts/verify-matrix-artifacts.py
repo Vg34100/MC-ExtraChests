@@ -187,7 +187,7 @@ def inspect(matrix):
         assert 'assets/extrachests/textures/entity/chest_boat/bamboo_spruce.png' in files
         recipes = {name: read_json(name) for name in files
                    if name.startswith(f'data/extrachests/{recipe_dir}/') and name.endswith('.json')}
-        assert len(recipes) == (108 if legacy else 130), f'Lost chest/boat recipes: {len(recipes)}'
+        assert len(recipes) == (119 if legacy else 142), f'Lost chest/boat recipes: {len(recipes)}'
         # Ender chest boats: one per boat wood (pale oak only on modern targets).
         ender_woods = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
         if not legacy:
@@ -201,7 +201,9 @@ def inspect(matrix):
         for wood in ender_woods + ['bamboo']:
             assert f'assets/extrachests/textures/entity/chest_boat/{wood}_ender.png' in files, f'Missing ender boat texture: {wood}'
         chest_boats = read_json(f"data/minecraft/tags/{'items' if old_data else 'item'}/chest_boats.json")
-        assert sorted(chest_boats['values']) == sorted('extrachests:' + i for i in ender_ids), 'Wrong chest_boats tag'
+        outputs = [recipe['result']['item' if old_data else 'id'] for recipe in recipes.values()]
+        boat_ids = {out for out in outputs if out.endswith('_chest_boat') or '_raft_' in out}
+        assert sorted(chest_boats['values']) == sorted(boat_ids), 'Wrong chest_boats tag'
         for name, recipe in recipes.items():
             output = recipe['result']['item' if old_data else 'id']
             if output.endswith('_trapped_chest'):

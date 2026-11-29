@@ -156,7 +156,7 @@ if (legacy) {
                 lang.keySet().findAll { it.contains('pale_oak') }.each { lang.remove(it) }
                 langFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(lang)) + '\n', 'UTF-8')
             }
-            def legacyWoods = ['spruce', 'acacia', 'birch', 'jungle', 'bamboo', 'cherry', 'crimson', 'dark_oak', 'warped']
+            def legacyWoods = ['spruce', 'acacia', 'birch', 'jungle', 'bamboo', 'cherry', 'crimson', 'dark_oak', 'mangrove', 'warped']
             def modelDir = new File(root, 'assets/extrachests/models/item')
             modelDir.mkdirs()
             legacyWoods.each { wood ->

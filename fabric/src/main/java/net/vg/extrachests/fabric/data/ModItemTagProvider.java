@@ -21,7 +21,7 @@ public class ModItemTagProvider extends FabricTagsProvider<Item> {
     protected void addTags(HolderLookup.Provider provider) {
         var chestBoats = builder(ItemTags.CHEST_BOATS);
         ModChestBoatRegistries.items().forEach((key, sup) -> {
-            if (key.ender) chestBoats.add(BuiltInRegistries.ITEM.getResourceKey(sup.get()).orElseThrow());
+            chestBoats.add(BuiltInRegistries.ITEM.getResourceKey(sup.get()).orElseThrow());
         });
     }
 }
