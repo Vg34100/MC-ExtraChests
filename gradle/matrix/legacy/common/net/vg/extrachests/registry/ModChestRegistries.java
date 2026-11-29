@@ -29,7 +29,7 @@ public final class ModChestRegistries {
     private static final List<WoodType> WOODS = List.of(
             WoodType.SPRUCE, WoodType.ACACIA, WoodType.BIRCH, WoodType.JUNGLE,
             WoodType.BAMBOO, WoodType.CHERRY, WoodType.CRIMSON,
-            WoodType.DARK_OAK, WoodType.WARPED
+            WoodType.DARK_OAK, WoodType.MANGROVE, WoodType.WARPED
     );
     private static final Map<WoodType, RegistrySupplier<BlockEntityType<ModChestBlockEntity>>> CHEST_TYPES = new EnumMap<>(WoodType.class);
     private static final Map<WoodType, RegistrySupplier<BlockEntityType<ModTrappedChestBlockEntity>>> TRAPPED_TYPES = new EnumMap<>(WoodType.class);

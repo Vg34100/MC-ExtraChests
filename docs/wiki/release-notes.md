@@ -5,6 +5,8 @@
 - Adds ender chest boats for every boat wood, plus a bamboo raft with ender chest (pale oak on versions that have it).
 - Craft one from a boat (or bamboo raft) and an ender chest.
 - Opening it (sneak-use, or the inventory key while riding) shows your own ender chest inventory, the same one every ender chest uses. The boat stores nothing itself and drops only itself when broken.
+- Adds the Mangrove Chest and Trapped Mangrove Chest, which were missing. Boats with a mangrove chest can now be crafted.
+- All chest boats are now in the `minecraft:chest_boats` tag.
 - Available on all 16 supported versions and loaders.
 
 ## 1.0.3

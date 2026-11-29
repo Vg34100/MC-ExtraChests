@@ -43,6 +43,7 @@ public final class ModChestRegistries {
             WoodType.CHERRY,
             WoodType.CRIMSON,
             WoodType.DARK_OAK,
+            WoodType.MANGROVE,
             WoodType.PALE_OAK,
             WoodType.WARPED
             // add more: WoodType.OAK, WoodType.BIRCH, ...

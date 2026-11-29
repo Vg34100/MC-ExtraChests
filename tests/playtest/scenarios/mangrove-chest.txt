@@ -1,0 +1,47 @@
+# Mangrove chest: blocks, double chest, trapped chest, its recipes, drops, and a boat carrying one.
+world flat
+wait 80
+run time set noon
+run weather clear
+expect net.vg.extrachests.playtest.MangroveHooks#recipes extrachests:mangrove_chest extrachests:mangrove_trapped_chest extrachests:oak_mangrove_chest_boat extrachests:mangrove_mangrove_chest_boat extrachests:bamboo_raft_mangrove_chest
+run fill -7 -61 4 7 -61 12 minecraft:water
+run setblock -2 -60 0 extrachests:mangrove_chest[facing=south]
+run setblock 0 -60 0 extrachests:mangrove_chest[facing=south,type=right]
+run setblock 1 -60 0 extrachests:mangrove_chest[facing=south,type=left]
+run setblock 3 -60 0 extrachests:mangrove_trapped_chest[facing=south]
+run setblock 5 -60 0 extrachests:spruce_chest[facing=south]
+run summon extrachests:oak_mangrove_chest_boat -2 -60.4 6.5 {Rotation:[90f,0f]}
+run summon extrachests:mangrove_mangrove_chest_boat 2.5 -60.4 6.5 {Rotation:[90f,0f]}
+run summon extrachests:bamboo_raft_mangrove_chest 0.5 -60.4 9.5 {Rotation:[90f,0f]}
+run tp @s 1.5 -59 3.5 180 25
+hud off
+wait 40
+screenshot 01_mangrove_chests
+run tp @s 0.5 -58 12.5 180 30
+wait 20
+screenshot 02_mangrove_chest_boats
+hud on
+run tp @s 1.0 -60 1.6 180 45
+wait 20
+tap key.use
+wait 15
+screenshot 03_double_chest_gui
+screen close
+wait 5
+run item replace entity @s hotbar.0 with extrachests:mangrove_chest
+run item replace entity @s hotbar.1 with extrachests:mangrove_trapped_chest
+run item replace entity @s hotbar.2 with extrachests:oak_mangrove_chest_boat
+run item replace entity @s hotbar.3 with extrachests:mangrove_mangrove_chest_boat
+run item replace entity @s hotbar.4 with extrachests:bamboo_raft_mangrove_chest
+gui 4
+wait 10
+screen inventory
+wait 10
+screenshot 04_item_icons
+screen close
+gui 2
+run kill @e[type=item]
+run setblock -2 -60 0 minecraft:air destroy
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#onlyDrop extrachests:mangrove_chest
+quit
