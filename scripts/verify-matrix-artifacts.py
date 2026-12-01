@@ -71,7 +71,15 @@ def inspect(matrix):
         # These vanilla overrides are part of Extra Chests' own baseline.
         vanilla_data = {f'data/minecraft/{recipe_dir}/chest.json',
                         f"data/minecraft/tags/{'blocks' if old_data else 'block'}/mineable/axe.json",
-                        f"data/minecraft/tags/{'items' if old_data else 'item'}/chest_boats.json"}
+                        f"data/minecraft/tags/{'items' if old_data else 'item'}/chest_boats.json",
+                        f"data/minecraft/tags/{'blocks' if old_data else 'block'}/guarded_by_piglins.json"}
+        # Conventional chest tags so other mods treat these as chests.
+        for kind in (('blocks', 'items') if old_data else ('block', 'item')):
+            if old_data:
+                vanilla_data |= {f'data/c/tags/{kind}/chests.json', f'data/forge/tags/{kind}/chests/wooden.json',
+                                 f'data/forge/tags/{kind}/chests/trapped.json'}
+            else:
+                vanilla_data |= {f'data/c/tags/{kind}/chests/wooden.json', f'data/c/tags/{kind}/chests/trapped.json'}
         assert all(name.split('/')[1] == MOD_ID or name in vanilla_data for name in files
                    if name.startswith(('assets/', 'data/')) and len(name.split('/')) > 2
                    and not name.endswith('/')), 'Bundled external resources/datapack'
@@ -187,7 +195,7 @@ def inspect(matrix):
         assert 'assets/extrachests/textures/entity/chest_boat/bamboo_spruce.png' in files
         recipes = {name: read_json(name) for name in files
                    if name.startswith(f'data/extrachests/{recipe_dir}/') and name.endswith('.json')}
-        assert len(recipes) == (119 if legacy else 142), f'Lost chest/boat recipes: {len(recipes)}'
+        assert len(recipes) == (121 if legacy else 145), f'Lost chest/boat recipes: {len(recipes)}'
         # Ender chest boats: one per boat wood (pale oak only on modern targets).
         ender_woods = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
         if not legacy:

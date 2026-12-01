@@ -49,6 +49,18 @@ tasks.named('prepareLegacyResources', Sync) {
                 project.delete(file)
             }
         }
+        // 1.20.1 conventional chest tags: Forge's forge:chests/*, Fabric's flat c:chests.
+        ['blocks', 'items'].each { kind ->
+            def wooden = new File(root, "data/c/tags/${kind}/chests/wooden.json")
+            def trapped = new File(root, "data/c/tags/${kind}/chests/trapped.json")
+            if (!wooden.isFile()) return
+            def forge = new File(root, "data/forge/tags/${kind}/chests")
+            forge.mkdirs()
+            project.copy { from wooden; into forge }
+            project.copy { from trapped; into forge }
+            project.copy { from wooden; into new File(root, "data/c/tags/${kind}"); rename { 'chests.json' } }
+            project.delete(new File(root, "data/c/tags/${kind}/chests"))
+        }
         def fabric = new File(root, 'fabric.mod.json')
         if (fabric.isFile()) {
             def metadata = new groovy.json.JsonSlurper().parse(fabric)
