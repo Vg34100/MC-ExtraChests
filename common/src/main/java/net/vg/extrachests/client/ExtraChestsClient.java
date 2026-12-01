@@ -4,24 +4,40 @@ import dev.architectury.registry.client.level.entity.EntityRendererRegistry;
 import dev.architectury.registry.client.rendering.BlockEntityRendererRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MinecartRenderer;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.vehicle.boat.AbstractBoat;
+import net.minecraft.world.entity.vehicle.minecart.AbstractMinecart;
 import net.vg.extrachests.client.renderer.ModChestBoatRenderer;
+import net.vg.extrachests.client.renderer.ModChestMinecartRenderer;
 import net.vg.extrachests.client.renderer.ModChestRenderer;
 import net.vg.extrachests.client.renderer.ModTrappedChestRenderer;
 import net.vg.extrachests.registry.ModChestBoatRegistries;
 import net.vg.extrachests.registry.ModChestRegistries;
+import net.vg.extrachests.registry.ModMinecartRegistries;
 import net.vg.extrachests.util.WoodType;
 
 import java.util.Map;
+import java.util.function.BiConsumer;
 import java.util.function.Supplier;
 
 public class ExtraChestsClient {
 
     public static void init() {
         registerChestBoatEntityRenderers();
+        registerMinecartRenderers((type, provider) -> EntityRendererRegistry.register(() -> type, provider));
         registerBlockEntityRenderers();
+    }
+
+    /** Wood chest minecarts draw their own chest; the ender chest minecart is plain vanilla. */
+    public static void registerMinecartRenderers(
+            BiConsumer<EntityType<? extends AbstractMinecart>, EntityRendererProvider<AbstractMinecart>> registrar) {
+        ModMinecartRegistries.chestEntities().values().forEach(type ->
+                registrar.accept(type.get(), ModChestMinecartRenderer::new));
+        registrar.accept(ModMinecartRegistries.enderEntity().get(),
+                context -> new MinecartRenderer(context, ModelLayers.CHEST_MINECART));
     }
 
     public static void registerBlockEntityRenderers() {

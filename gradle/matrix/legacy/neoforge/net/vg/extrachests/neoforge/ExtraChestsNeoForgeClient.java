@@ -23,6 +23,7 @@ public final class ExtraChestsNeoForgeClient {
                 event.registerEntityRenderer(type.get(), context -> new ModChestBoatRenderer(context,
                         ModChestBoatRegistries.boatType(combo.boatWood), combo.raft,
                         ResourceLocation.fromNamespaceAndPath("extrachests", combo.texturePath()))));
+        ExtraChestsClient.registerMinecartRenderers(event::registerEntityRenderer);
         ExtraChestsClient.registerBlockEntityRenderers();
     }
 

@@ -1,0 +1,187 @@
+# Chest minecarts: wood chest carts show their own chest, store items like the vanilla
+# chest minecart (hoppers drain them, contents drop when broken); the ender chest cart
+# opens the player's ender inventory, is ignored by hoppers and drops only itself.
+world flat
+wait 80
+run time set noon
+run weather clear
+# --- display row: vanilla chest minecart for reference, then the mod's carts
+run fill -9 -60 6 11 -60 6 minecraft:rail
+run summon minecraft:chest_minecart -8.5 -60 6.5
+run summon extrachests:spruce_chest_minecart -6.5 -60 6.5
+run summon extrachests:birch_chest_minecart -4.5 -60 6.5
+run summon extrachests:dark_oak_chest_minecart -2.5 -60 6.5
+run summon extrachests:ender_chest_minecart -0.5 -60 6.5
+run summon extrachests:crimson_chest_minecart 1.5 -60 6.5
+run summon extrachests:warped_chest_minecart 3.5 -60 6.5
+run summon extrachests:mangrove_chest_minecart 5.5 -60 6.5
+run summon extrachests:pale_oak_chest_minecart 7.5 -60 6.5
+run summon extrachests:bamboo_chest_minecart 9.5 -60 6.5
+hud off
+run tp @s 0.5 -56.4 -4.0 0 22
+wait 60
+screenshot 01_carts_row
+run tp @s -7.5 -58.8 4.4 0 32
+wait 20
+screenshot 01b_vanilla_vs_spruce
+run tp @s -4.5 -58.8 4.4 0 32
+wait 20
+screenshot 02_carts_closeup_left
+run tp @s 3.5 -58.8 4.4 0 32
+wait 20
+screenshot 03_carts_closeup_right
+run tp @s -3.5 -58.6 9.0 180 30
+wait 20
+screenshot 04_carts_back_side
+hud on
+# --- wood chest minecart placed from the item onto a rail
+run setblock 24 -60 4 minecraft:rail
+run item replace entity @s hotbar.1 with extrachests:acacia_chest_minecart
+run tp @s 24.5 -60 2.6 0 45
+wait 20
+tap key.hotbar.2
+wait 5
+tap key.use
+wait 20
+expect net.vg.extrachests.playtest.MinecartHooks#existsNear extrachests:acacia_chest_minecart 24 -60 4
+expect net.vg.extrachests.playtest.MinecartHooks#isContainer extrachests:acacia_chest_minecart 24 -60 4 yes
+# open it, put diamonds in, close, reopen: they persist
+run item replace entity @s hotbar.0 with minecraft:diamond 7
+tap key.hotbar.1
+run tp @s 24.5 -60 2.4 0 30
+wait 20
+tap key.use
+wait 15
+server net.vg.extrachests.playtest.EnderBoatHooks#stash
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
+screenshot 05_acacia_cart_gui
+screen close
+wait 10
+tap key.use
+wait 15
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
+screen close
+wait 5
+expect net.vg.extrachests.playtest.MinecartHooks#cartHas extrachests:acacia_chest_minecart 24 -60 4 minecraft:diamond
+# a hopper under the rail pulls the diamonds out
+run setblock 24 -61 8 minecraft:hopper
+run setblock 24 -60 8 minecraft:rail
+run tp @e[type=extrachests:acacia_chest_minecart,x=24.5,y=-60,z=4.5,distance=..2] 24.5 -60 8.5
+wait 80
+expect net.vg.extrachests.playtest.MinecartHooks#blockHas 24 -61 8 minecraft:diamond
+# breaking a loaded cart drops the cart item and its contents
+run kill @e[type=item]
+run setblock 28 -60 4 minecraft:rail
+run summon extrachests:jungle_chest_minecart 28.5 -60 4.5
+wait 5
+server net.vg.extrachests.playtest.MinecartHooks#putInCart extrachests:jungle_chest_minecart 28 -60 4 minecraft:gold_ingot 5
+wait 5
+run damage @e[type=extrachests:jungle_chest_minecart,limit=1] 100 minecraft:generic
+wait 10
+expect net.vg.extrachests.playtest.MinecartHooks#drops extrachests:jungle_chest_minecart minecraft:gold_ingot
+run kill @e[type=item]
+# --- ender chest minecart: fill the real ender chest, then the cart shows the same items
+run setblock 40 -60 -3 minecraft:ender_chest[facing=south]
+run item replace entity @s hotbar.0 with minecraft:emerald 3
+run tp @s 40.5 -60 -1.2 180 55
+wait 30
+tap key.use
+wait 15
+server net.vg.extrachests.playtest.EnderBoatHooks#stash
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:emerald
+screenshot 06_ender_chest_block_gui
+screen close
+wait 5
+run setblock 40 -60 4 minecraft:rail
+run summon extrachests:ender_chest_minecart 40.5 -60 4.5
+run tp @s 40.5 -60 2.4 0 30
+wait 30
+expect net.vg.extrachests.playtest.MinecartHooks#isContainer extrachests:ender_chest_minecart 40 -60 4 no
+tap key.use
+wait 15
+expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:emerald
+screenshot 07_ender_cart_gui
+screen close
+wait 5
+# hoppers ignore it, the ender inventory is untouched
+run setblock 40 -61 8 minecraft:hopper
+run setblock 40 -60 8 minecraft:rail
+run tp @e[type=extrachests:ender_chest_minecart,x=40.5,y=-60,z=4.5,distance=..2] 40.5 -60 8.5
+wait 80
+expect net.vg.extrachests.playtest.MinecartHooks#existsNear extrachests:ender_chest_minecart 40 -60 8
+expect net.vg.extrachests.playtest.MinecartHooks#blockHas 40 -61 8 empty
+expect net.vg.extrachests.playtest.EnderBoatHooks#enderHas minecraft:emerald
+run kill @e[type=item]
+# remove the hopper so it cannot swallow the drop
+run setblock 40 -61 8 minecraft:stone
+wait 5
+run damage @e[type=extrachests:ender_chest_minecart,x=40.5,y=-60,z=6.5,distance=..6,limit=1] 100 minecraft:generic
+wait 10
+expect net.vg.extrachests.playtest.EnderBoatHooks#onlyDrop extrachests:ender_chest_minecart
+expect net.vg.extrachests.playtest.EnderBoatHooks#enderHas minecraft:emerald
+run kill @e[type=item]
+# --- dispenser places a cart on the rail in front of it
+run setblock 50 -60 2 minecraft:dispenser[facing=south]
+run setblock 50 -60 3 minecraft:rail
+run item replace block 50 -60 2 container.0 with extrachests:cherry_chest_minecart
+run setblock 51 -60 2 minecraft:redstone_block
+wait 20
+expect net.vg.extrachests.playtest.MinecartHooks#existsNear extrachests:cherry_chest_minecart 50 -60 3
+# --- crafting: minecart + chest
+run setblock 60 -60 2 minecraft:crafting_table
+run tp @s 60.5 -60 0.5 0 30
+wait 20
+tap key.use
+wait 15
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:spruce_chest_minecart minecraft:minecart extrachests:spruce_chest - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:spruce_chest_minecart
+screenshot 08_craft_spruce_cart
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:warped_chest_minecart - - - - extrachests:warped_chest - - minecraft:minecart -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:warped_chest_minecart
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:pale_oak_chest_minecart minecraft:minecart extrachests:pale_oak_chest - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:pale_oak_chest_minecart
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:ender_chest_minecart minecraft:ender_chest minecraft:minecart - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:ender_chest_minecart
+screenshot 09_craft_ender_cart
+screen close
+wait 5
+# --- item icons
+run item replace entity @s hotbar.0 with extrachests:spruce_chest_minecart
+run item replace entity @s hotbar.1 with extrachests:birch_chest_minecart
+run item replace entity @s hotbar.2 with extrachests:jungle_chest_minecart
+run item replace entity @s hotbar.3 with extrachests:acacia_chest_minecart
+run item replace entity @s hotbar.4 with extrachests:dark_oak_chest_minecart
+run item replace entity @s hotbar.5 with extrachests:mangrove_chest_minecart
+run item replace entity @s hotbar.6 with extrachests:cherry_chest_minecart
+run item replace entity @s hotbar.7 with extrachests:bamboo_chest_minecart
+run item replace entity @s hotbar.8 with extrachests:ender_chest_minecart
+run item replace entity @s inventory.0 with extrachests:crimson_chest_minecart
+run item replace entity @s inventory.1 with extrachests:warped_chest_minecart
+run item replace entity @s inventory.2 with extrachests:pale_oak_chest_minecart
+run item replace entity @s inventory.3 with minecraft:chest_minecart
+chat clear
+toasts clear
+run gamemode survival
+gui 4
+wait 10
+screen inventory
+wait 10
+screenshot 10_item_icons
+screen close
+run gamemode creative
+chat clear
+wait 10
+screen inventory
+wait 10
+client net.vg.extrachests.playtest.EnderBoatHooks#creativeTools ender_chest_minecart
+wait 10
+screenshot 11_creative_tools_tab
+screen close
+gui 2
+quit

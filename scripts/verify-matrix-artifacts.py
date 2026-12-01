@@ -63,6 +63,8 @@ def inspect(matrix):
             'client/ExtraChestsClient', 'client/renderer/ModChestRenderer',
             'client/renderer/ModTrappedChestRenderer', 'client/renderer/ModChestBoatRenderer',
             'entity/EnderChestBoat', 'entity/EnderChestBoatMenu',
+            'registry/ModMinecartRegistries', 'entity/ModChestMinecart', 'entity/EnderChestMinecart',
+            'client/renderer/ModChestMinecartRenderer',
         )
         for name in required_classes:
             assert PACKAGE + name + '.class' in files, f'Missing mod class: {name}'
@@ -171,7 +173,8 @@ def inspect(matrix):
                 for name in [compat['plugin'], compat['package'] + '.' + compat['mixins'][0]]:
                     assert name.replace('.', '/') + '.class' in files
         if legacy:
-            for name in ('entity/LegacyChestBoat', 'item/LegacyChestBoatItem', 'client/renderer/LegacyChestItemRenderer'):
+            for name in ('entity/LegacyChestBoat', 'item/LegacyChestBoatItem', 'client/renderer/LegacyChestItemRenderer',
+                         'item/LegacyMinecartItem'):
                 assert PACKAGE + name + '.class' in files
             assert not any(name.startswith('assets/extrachests/items/') or 'pale_oak' in name for name in files), 'Modern-only legacy resources'
             for wood in ('spruce', 'bamboo', 'birch'):
@@ -195,7 +198,7 @@ def inspect(matrix):
         assert 'assets/extrachests/textures/entity/chest_boat/bamboo_spruce.png' in files
         recipes = {name: read_json(name) for name in files
                    if name.startswith(f'data/extrachests/{recipe_dir}/') and name.endswith('.json')}
-        assert len(recipes) == (121 if legacy else 145), f'Lost chest/boat recipes: {len(recipes)}'
+        assert len(recipes) == (132 if legacy else 157), f'Lost chest/boat/minecart recipes: {len(recipes)}'
         # Ender chest boats: one per boat wood (pale oak only on modern targets).
         ender_woods = ['oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry']
         if not legacy:
@@ -208,6 +211,19 @@ def inspect(matrix):
             assert f'assets/extrachests/textures/item/{ender_id}.png' in files, f'Missing ender boat icon: {ender_id}'
         for wood in ender_woods + ['bamboo']:
             assert f'assets/extrachests/textures/entity/chest_boat/{wood}_ender.png' in files, f'Missing ender boat texture: {wood}'
+        # Chest minecarts: one per mod chest wood (pale oak only on modern targets) plus ender.
+        minecart_chests = {f'{wood}_chest_minecart': f'extrachests:{wood}_chest' for wood in
+                           ('spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry',
+                            'bamboo', 'crimson', 'warped') + (() if legacy else ('pale_oak',))}
+        minecart_chests['ender_chest_minecart'] = 'minecraft:ender_chest'
+        lang = read_json('assets/extrachests/lang/en_us.json')
+        for cart_id, chest in minecart_chests.items():
+            recipe = recipes[f'data/extrachests/{recipe_dir}/{cart_id}.json']
+            ingredients = [value['item'] if isinstance(value, dict) else value for value in recipe['ingredients']]
+            assert sorted(ingredients) == sorted(['minecraft:minecart', chest]), f'Bad minecart recipe: {cart_id}'
+            assert f'assets/extrachests/textures/item/{cart_id}.png' in files, f'Missing minecart icon: {cart_id}'
+            assert f'assets/extrachests/models/item/{cart_id}.json' in files, f'Missing minecart model: {cart_id}'
+            assert f'item.extrachests.{cart_id}' in lang and f'entity.extrachests.{cart_id}' in lang, f'Missing minecart name: {cart_id}'
         chest_boats = read_json(f"data/minecraft/tags/{'items' if old_data else 'item'}/chest_boats.json")
         outputs = [recipe['result']['item' if old_data else 'id'] for recipe in recipes.values()]
         boat_ids = {out for out in outputs if out.endswith('_chest_boat') or '_raft_' in out}

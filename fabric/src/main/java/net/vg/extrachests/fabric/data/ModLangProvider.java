@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.vg.extrachests.Extrachests;
 import net.vg.extrachests.registry.ModChestBoatRegistries;
+import net.vg.extrachests.registry.ModMinecartRegistries;
 import net.vg.extrachests.util.WoodType;
 
 import java.util.concurrent.CompletableFuture;
@@ -64,6 +65,15 @@ public class ModLangProvider extends FabricLanguageProvider {
             // entity type name (for F3 + B / debug lists / future use)
             translationBuilder.add("entity." + mod + "." + path, name);
         });
+
+        // chest minecarts: "Minecart with Spruce Chest", "Minecart with Ender Chest"
+        ModMinecartRegistries.chestEntities().keySet().forEach(wood -> {
+            String path = ModMinecartRegistries.idPath(wood);
+            translationBuilder.add("item." + mod + "." + path, "Minecart with " + chestLabel.apply(wood));
+            translationBuilder.add("entity." + mod + "." + path, "Minecart with " + chestLabel.apply(wood));
+        });
+        translationBuilder.add("item." + mod + "." + ModMinecartRegistries.ENDER_ID, "Minecart with Ender Chest");
+        translationBuilder.add("entity." + mod + "." + ModMinecartRegistries.ENDER_ID, "Minecart with Ender Chest");
 
     }
 }

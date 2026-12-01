@@ -22,6 +22,7 @@ public class ExtraChestsNeoForgeClient {
             event.registerEntityRenderer(type, ctx -> new ModChestBoatRenderer(ctx, hull, water, texture));
         });
 
+        ExtraChestsClient.registerMinecartRenderers(event::registerEntityRenderer);
         ExtraChestsClient.registerBlockEntityRenderers();
     }
 }

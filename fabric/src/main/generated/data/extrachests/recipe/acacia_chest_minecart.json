@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "chest_minecart",
+  "ingredients": [
+    "minecraft:minecart",
+    "extrachests:acacia_chest"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrachests:acacia_chest_minecart"
+  }
+}
