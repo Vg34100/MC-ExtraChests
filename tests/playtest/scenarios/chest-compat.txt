@@ -1,0 +1,56 @@
+# Mod chests as vanilla ingredients (hopper, shulker box, copper chest where it exists),
+# and piglins getting angry when a mod chest is broken.
+world flat
+wait 80
+run time set noon
+run weather clear
+run setblock 0 -60 2 minecraft:crafting_table
+run tp @s 0.5 -60 0.5 0 30
+wait 20
+tap key.use
+wait 15
+server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:hopper minecraft:iron_ingot - minecraft:iron_ingot minecraft:iron_ingot extrachests:spruce_chest minecraft:iron_ingot - minecraft:iron_ingot -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:hopper
+screenshot 01_hopper_from_spruce_chest
+server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:shulker_box - minecraft:shulker_shell - - extrachests:mangrove_chest - - minecraft:shulker_shell -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:shulker_box
+screenshot 02_shulker_box_from_mangrove_chest
+server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:copper_chest minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot extrachests:cherry_chest minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:copper_chest
+screenshot 03_copper_chest_from_cherry_chest
+server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:hopper minecraft:iron_ingot - minecraft:iron_ingot minecraft:iron_ingot extrachests:spruce_trapped_chest minecraft:iron_ingot - minecraft:iron_ingot -
+wait 5
+# trapped chests: no hopper in vanilla; Forge's own hopper recipe takes any forge:chests/wooden
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:air|minecraft:hopper
+screen close
+wait 5
+run setblock 0 -60 2 minecraft:air
+run difficulty normal
+run gamemode survival
+# control: breaking a vanilla chest angers them
+run setblock 0 -60 3 minecraft:chest[facing=north]
+run summon minecraft:piglin 3 -60 3 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[90f,0f]}
+wait 10
+server net.vg.extrachests.playtest.ChestCompatHooks#breakBlock 0 -60 3
+wait 10
+expect net.vg.extrachests.playtest.ChestCompatHooks#piglinsAngry yes
+run kill @e[type=minecraft:piglin]
+run kill @e[type=item]
+run setblock 0 -60 3 extrachests:crimson_chest[facing=north]
+run summon minecraft:piglin 3 -60 3 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[90f,0f]}
+run summon minecraft:piglin -2 -60 4 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[-90f,0f]}
+wait 20
+expect net.vg.extrachests.playtest.ChestCompatHooks#piglinsAngry no
+hud off
+run tp @s 0.5 -59 0 0 20
+wait 20
+screenshot 04_piglins_by_crimson_chest
+hud on
+server net.vg.extrachests.playtest.ChestCompatHooks#breakBlock 0 -60 3
+wait 10
+expect net.vg.extrachests.playtest.ChestCompatHooks#piglinsAngry yes
+run gamemode creative
+quit

@@ -142,7 +142,7 @@ if (legacy) {
                 }
                 recipeFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(recipe)) + '\n', 'UTF-8')
             }
-            fileTree(root).matching { include '**/*pale_oak*.json', '**/*pale_oak*.png' }.files.each { project.delete(it) }
+            fileTree(root).matching { include '**/*pale_oak*.json', '**/*pale_oak*.png', '**/copper_chest_from_*.json' }.files.each { project.delete(it) }
             fileTree(root).matching { include 'data/**/tags/**/*.json' }.files.each { tagFile ->
                 def tag = new groovy.json.JsonSlurper().parse(tagFile)
                 if (tag.values instanceof List) {

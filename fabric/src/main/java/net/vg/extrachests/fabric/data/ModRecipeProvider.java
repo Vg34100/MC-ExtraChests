@@ -27,6 +27,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 generateChestRecipes();
                 generateChestBoatRecipes();
+                generateChestIngredientRecipes();
             }
             
             private void generateChestRecipes() {
@@ -50,6 +51,29 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_chest", has(ModChestRegistries.chestBlocks().get(wood).get()))
                             .save(output);
                 });
+            }
+
+            /** Vanilla recipes that take a plain chest, accepting any of this mod's chests instead. */
+            private void generateChestIngredientRecipes() {
+                var chests = ModItemTagProvider.MOD_WOODEN_CHESTS;
+                shaped(RecipeCategory.REDSTONE, Items.HOPPER)
+                        .define('C', chests).define('I', Items.IRON_INGOT)
+                        .pattern("I I").pattern("ICI").pattern(" I ")
+                        .group("hopper")
+                        .unlockedBy("has_iron_ingot", has(Items.IRON_INGOT))
+                        .save(output, "extrachests:hopper_from_wooden_chest");
+                shaped(RecipeCategory.MISC, Items.SHULKER_BOX)
+                        .define('#', chests).define('-', Items.SHULKER_SHELL)
+                        .pattern("-").pattern("#").pattern("-")
+                        .group("shulker_box")
+                        .unlockedBy("has_shulker_shell", has(Items.SHULKER_SHELL))
+                        .save(output, "extrachests:shulker_box_from_wooden_chest");
+                shaped(RecipeCategory.MISC, net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(net.vg.extrachests.util.Identifier.of("minecraft", "copper_chest")))
+                        .define('#', Items.COPPER_INGOT).define('X', chests)
+                        .pattern("###").pattern("#X#").pattern("###")
+                        .group("copper_chest")
+                        .unlockedBy("has_copper_ingot", has(Items.COPPER_INGOT))
+                        .save(output, "extrachests:copper_chest_from_wooden_chest");
             }
 
             public void generateChestBoatRecipes() {

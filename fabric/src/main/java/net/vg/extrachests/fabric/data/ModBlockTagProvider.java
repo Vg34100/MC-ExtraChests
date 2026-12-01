@@ -5,14 +5,17 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.level.block.Block;
 import net.vg.extrachests.registry.ModChestRegistries;
+import net.vg.extrachests.util.Identifier;
 
 import java.util.concurrent.CompletableFuture;
 
 public class ModBlockTagProvider extends FabricTagsProvider<Block> {
+    static final TagKey<Block> WOODEN_CHESTS = TagKey.create(Registries.BLOCK, Identifier.of("c", "chests/wooden"));
+    static final TagKey<Block> TRAPPED_CHESTS = TagKey.create(Registries.BLOCK, Identifier.of("c", "chests/trapped"));
 
     public ModBlockTagProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
         super(output, Registries.BLOCK, registriesFuture);
@@ -21,9 +24,21 @@ public class ModBlockTagProvider extends FabricTagsProvider<Block> {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         var axe = builder(BlockTags.MINEABLE_WITH_AXE);
-        ModChestRegistries.chestBlocks().values().forEach(sup ->
-                axe.add(BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow()));
-        ModChestRegistries.trappedBlocks().values().forEach(sup ->
-                axe.add(BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow()));
+        var wooden = builder(WOODEN_CHESTS);
+        var trapped = builder(TRAPPED_CHESTS);
+        var piglins = builder(BlockTags.GUARDED_BY_PIGLINS);
+        ModChestRegistries.chestBlocks().values().forEach(sup -> {
+            var key = BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow();
+            axe.add(key);
+            wooden.add(key);
+            piglins.add(key);
+        });
+        ModChestRegistries.trappedBlocks().values().forEach(sup -> {
+            var key = BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow();
+            axe.add(key);
+            wooden.add(key);
+            trapped.add(key);
+            piglins.add(key);
+        });
     }
 }

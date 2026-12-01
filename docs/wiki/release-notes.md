@@ -7,6 +7,9 @@
 - Opening it (sneak-use, or the inventory key while riding) shows your own ender chest inventory, the same one every ender chest uses. The boat stores nothing itself and drops only itself when broken.
 - Adds the Mangrove Chest and Trapped Mangrove Chest, which were missing. Boats with a mangrove chest can now be crafted.
 - All chest boats are now in the `minecraft:chest_boats` tag.
+- Any Extra Chests chest now works in place of a plain chest when crafting a hopper, a shulker box, or (on versions that have it) a copper chest.
+- The chests are in the standard wooden and trapped chest tags (`c:chests/wooden`, `c:chests/trapped`; `forge:chests/*` and `c:chests` on 1.20.1), so other mods treat them as chests.
+- Piglins now get angry when you break one of these chests, like vanilla chests.
 - Available on all 16 supported versions and loaders.
 
 ## 1.0.3
