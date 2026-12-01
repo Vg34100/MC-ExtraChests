@@ -12,6 +12,14 @@ tasks.named('prepareLegacySources', Sync) {
             if (file.name == 'LegacyChestBoatItem.java') {
                 source = source.replace('stack.consume(1, player);', 'if (!player.getAbilities().instabuild) stack.shrink(1);')
             }
+            if (file.name == 'LegacyMinecartItem.java') {
+                // 1.20.1 BlockSource is the older interface, not the record.
+                source = source.replace('import net.minecraft.core.dispenser.BlockSource;', 'import net.minecraft.core.BlockSource;')
+                        .replace('source.level()', 'source.getLevel()')
+                        .replace('source.pos()', 'source.getPos()')
+                        .replace('source.state()', 'source.getBlockState()')
+                        .replace('source.center()', 'new Vec3(source.x(), source.y(), source.z())')
+            }
             if (project.name.endsWith('-forge') && file.name == 'ModChestRegistries.java') {
                 source = source.replace('new BlockItem(block.get(), ModProperties.item(id))',
                         'new net.vg.extrachests.forge.ForgeChestBlockItem(block.get(), ModProperties.item(id), wood, trapped)')

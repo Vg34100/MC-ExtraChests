@@ -10,6 +10,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.vg.extrachests.registry.ModChestBoatRegistries;
 import net.vg.extrachests.registry.ModChestRegistries;
+import net.vg.extrachests.registry.ModMinecartRegistries;
 import net.vg.extrachests.util.WoodType;
 
 import java.util.concurrent.CompletableFuture;
@@ -27,6 +28,7 @@ public class ModRecipeProvider extends FabricRecipeProvider {
             public void buildRecipes() {
                 generateChestRecipes();
                 generateChestBoatRecipes();
+                generateChestMinecartRecipes();
                 generateChestIngredientRecipes();
             }
             
@@ -97,6 +99,26 @@ public class ModRecipeProvider extends FabricRecipeProvider {
                             .unlockedBy("has_boat", has(boatItem))
                             .save(output);
                 });
+            }
+
+            public void generateChestMinecartRecipes() {
+                ModMinecartRegistries.items().forEach((id, itemSup) -> {
+                    Item chestItem = id.equals(ModMinecartRegistries.ENDER_ID)
+                            ? Items.ENDER_CHEST
+                            : ModChestRegistries.chestBlocks().get(chestWood(id)).get().asItem();
+                    shapeless(RecipeCategory.TRANSPORTATION, itemSup.get())
+                            .requires(Items.MINECART)
+                            .requires(chestItem)
+                            .group("chest_minecart")
+                            .unlockedBy("has_minecart", has(Items.MINECART))
+                            .save(output);
+                });
+            }
+
+            private WoodType chestWood(String minecartId) {
+                return ModMinecartRegistries.chestEntities().keySet().stream()
+                        .filter(wood -> ModMinecartRegistries.idPath(wood).equals(minecartId))
+                        .findFirst().orElseThrow();
             }
 
             private Item getPlanksForWoodType(WoodType woodType) {

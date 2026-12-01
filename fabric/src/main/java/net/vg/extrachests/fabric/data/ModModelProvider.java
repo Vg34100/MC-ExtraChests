@@ -9,6 +9,7 @@ import net.minecraft.client.data.models.ItemModelGenerators;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.vg.extrachests.Extrachests;
 import net.vg.extrachests.registry.ModChestBoatRegistries;
+import net.vg.extrachests.registry.ModMinecartRegistries;
 import net.vg.extrachests.util.WoodType;
 
 import java.io.IOException;
@@ -40,6 +41,8 @@ public  class ModModelProvider extends FabricModelProvider {
 
         // Generate chest boat model files
         generateChestBoatItemModels(gen);
+        ModMinecartRegistries.items().values().forEach(item ->
+                gen.generateFlatItem(item.get(), ModelTemplates.FLAT_ITEM));
 
     }
     

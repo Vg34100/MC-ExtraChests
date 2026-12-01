@@ -10,6 +10,7 @@
 - Any Extra Chests chest now works in place of a plain chest when crafting a hopper, a shulker box, or (on versions that have it) a copper chest.
 - The chests are in the standard wooden and trapped chest tags (`c:chests/wooden`, `c:chests/trapped`; `forge:chests/*` and `c:chests` on 1.20.1), so other mods treat them as chests.
 - Piglins now get angry when you break one of these chests, like vanilla chests.
+- Adds minecarts with each Extra Chests wood chest and a minecart with ender chest. Craft one from a minecart and the chest. The wood ones work like the vanilla minecart with chest; the ender one opens your own ender chest inventory.
 - Available on all 16 supported versions and loaders.
 
 ## 1.0.3
