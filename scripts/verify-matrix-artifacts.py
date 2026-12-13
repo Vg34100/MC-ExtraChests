@@ -82,6 +82,14 @@ def inspect(matrix):
                                  f'data/forge/tags/{kind}/chests/trapped.json'}
             else:
                 vanilla_data |= {f'data/c/tags/{kind}/chests/wooden.json', f'data/c/tags/{kind}/chests/trapped.json'}
+        # Forge/NeoForge rewrite these vanilla recipes to take any tagged chest; ours exclude Extra Chests' own.
+        tag_recipes = ['chest_minecart', 'trapped_chest', 'bamboo_chest_raft'] + [
+            f'{wood}_chest_boat' for wood in ('oak', 'spruce', 'birch', 'jungle', 'acacia', 'dark_oak', 'mangrove', 'cherry')
+            + (() if legacy else ('pale_oak',))]
+        if pins['loader'] in ('forge', 'neoforge'):
+            overrides = {f'data/minecraft/{recipe_dir}/{name}.json' for name in tag_recipes}
+            assert overrides <= files, f'Missing tag recipe overrides: {sorted(overrides - files)}'
+            vanilla_data |= overrides
         assert all(name.split('/')[1] == MOD_ID or name in vanilla_data for name in files
                    if name.startswith(('assets/', 'data/')) and len(name.split('/')) > 2
                    and not name.endswith('/')), 'Bundled external resources/datapack'

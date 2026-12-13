@@ -14,7 +14,7 @@ logoFile = "assets/extrachests/icon.png"
 modId = "forge"
 mandatory = true
 versionRange = "[${forge_version},)"
-ordering = "NONE"
+ordering = "AFTER"
 side = "BOTH"
 
 [[dependencies.extrachests]]
