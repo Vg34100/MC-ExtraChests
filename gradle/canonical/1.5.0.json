@@ -1,0 +1,184 @@
+{
+  "origin": "build",
+  "mod_version": "1.5.0",
+  "modrinth_project_id": "3uZuRL0s",
+  "legacy_json_resources": [],
+  "artifacts": [
+    {
+      "target": "1.20.1-fabric",
+      "minecraft_version": "1.20.1",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-1.20.1-1.5.0.jar",
+      "size": 1145876,
+      "legacy_json_count": 0,
+      "sha256": "a20122f1f0f6f3b5dfdfe8f372121294cb9439f6a3b5b23ef192d55a3c7b4abd",
+      "sha512": "4931962e9cfa7f58de4f62acb63fc68d2eacdd519525fb12aaae34f76903d069460268d5f134a58f1bc773c0183155da234a1c4dd6461df36b0c7497c4d5d7ef",
+      "sha1": "4717ad53d2295dea4e9b2da80be6595065477957"
+    },
+    {
+      "target": "1.20.1-forge",
+      "minecraft_version": "1.20.1",
+      "loader": "forge",
+      "filename": "extrachests-forge-1.20.1-1.5.0.jar",
+      "size": 1156333,
+      "legacy_json_count": 0,
+      "sha256": "73cf16fa5585a7172317977f453345e36b2d63c1ac134331e7799f12803ce5bf",
+      "sha512": "9d56c0483a26de48f008610bceabf58fc827563277b9aab9423d8a27c948e59dad9147e3e63b757140163eb97e72c8a2ea049ced770600f8d5c3492e350182f3",
+      "sha1": "d4a9641293f185a2d720024770bfbef0f8a919cc"
+    },
+    {
+      "target": "1.21-fabric",
+      "minecraft_version": "1.21",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-1.21-1.5.0.jar",
+      "size": 1142996,
+      "legacy_json_count": 0,
+      "sha256": "3d3944e7b014faa8f36ed76a3e590107de5a1d912053744f0561583d36454fad",
+      "sha512": "3681830bd9afdea38f026bfbaeb386852e72328c163456a1dbf5f04170be5ffd89e96466ee404b73f817137819f7ae2c609f6607685b265b2d4ee8737a6fced8",
+      "sha1": "ba8c5edb6264c8ccda1a46b548c9b449ee516488"
+    },
+    {
+      "target": "1.21-neoforge",
+      "minecraft_version": "1.21",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-1.21-1.5.0.jar",
+      "size": 1153097,
+      "legacy_json_count": 0,
+      "sha256": "08ea1aa7b913b42b75d716c413be90b9c1614457d66b11b232dcdc8e6ec0fbb8",
+      "sha512": "ae0e020f305c5bb0f2ed4ac29f6edba72ddc9a762dd699f994071688301f160cf4c356e5ff5f73375113f425e95a3187ad11676f806102777f35c4ae633710a3",
+      "sha1": "150d877f5107a1d9033922f7d85681e18e1dbbc3"
+    },
+    {
+      "target": "1.21.1-fabric",
+      "minecraft_version": "1.21.1",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-1.21.1-1.5.0.jar",
+      "size": 1143000,
+      "legacy_json_count": 0,
+      "sha256": "042c603c88e17e96f6d54d66af10cc35378beb832d0aef362d700adb4a2d8966",
+      "sha512": "6e4ff525e33c2c3fc542a30d28ab77381452f244952d58403cb22d6269c80f63c840a076109174652a796d94a4983e4562dcf5734618b9938c50eb16af842d05",
+      "sha1": "349be4323a5ff927f385ba068e363ca81a98cd99"
+    },
+    {
+      "target": "1.21.1-neoforge",
+      "minecraft_version": "1.21.1",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-1.21.1-1.5.0.jar",
+      "size": 1153099,
+      "legacy_json_count": 0,
+      "sha256": "bb764a6035d5c4d0ada0077da54745d7465f68fc7666bbac991849b5d9812858",
+      "sha512": "33b080211120729212f71e4dd30828dc3b0592fa101b59d431e91243a4ff86d3c69b8d92c9eb996306609b9ed2bd58a9c88289af9e487b985d87d2637ab4366f",
+      "sha1": "ada8f997e0afeb96535f67f30b96890a925c8823"
+    },
+    {
+      "target": "26.1-fabric",
+      "minecraft_version": "26.1",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-26.1-1.5.0.jar",
+      "size": 1362677,
+      "legacy_json_count": 0,
+      "sha256": "5919ed4eabc82ce9542f26cd2ed9b9bb2798264b8ded1d22b366370419f8a407",
+      "sha512": "1de6b4f72e164acafc638003279a9e4e32e6cd6f38e2e5f3446fc49bd73b1ce35eeac07797cae832263d61e2eb69484ec390399bdb9227a887b749520dd53288",
+      "sha1": "cc7015292fa9d9517b3e6436836fe679f381afcd"
+    },
+    {
+      "target": "26.1-neoforge",
+      "minecraft_version": "26.1",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-26.1-1.5.0.jar",
+      "size": 1352913,
+      "legacy_json_count": 0,
+      "sha256": "b547589377859a3c0b98be9650711c5864f83b044afaae2a66cd3684661df08b",
+      "sha512": "20dee10f3b5cfce38902b446bca311dd50174fe53ee77c38799bac32e7d425418730c2394270ed06229aa3d1e88986479f1f0cd4b0aa8f94cc049b6969b1a52d",
+      "sha1": "6c9d5dd783dec8c0bba103781da19a087432e7e6"
+    },
+    {
+      "target": "26.1.1-fabric",
+      "minecraft_version": "26.1.1",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-26.1.1-1.5.0.jar",
+      "size": 1362679,
+      "legacy_json_count": 0,
+      "sha256": "bdd6e44fafd1d6291ef47ecd8c1fc6b94d14510f1b19eb4673d77927755057d6",
+      "sha512": "d58ba9554948c49abe255d6233f688af11d2c2ea4498a9d024ff726d4ded39aa7e65163c823add73e7f348e85addeaa9b7a5cdf7118d1950cffd68727edb9cb8",
+      "sha1": "d354363778782d3b0778ffaaade7963c69255611"
+    },
+    {
+      "target": "26.1.1-neoforge",
+      "minecraft_version": "26.1.1",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-26.1.1-1.5.0.jar",
+      "size": 1352913,
+      "legacy_json_count": 0,
+      "sha256": "f5fa344635e5f15c06ede975c39e4c1aa8f13bc2028e04bc6d560e117cd52872",
+      "sha512": "686b88ba1c73b3dd528ed0ea56a3bb205d36e1c7327d1c257f58562bf825a0b436fb8923364cb3d6c4c6163af780d60eed419ec104971e35ab62cb8ef7cebb05",
+      "sha1": "f443ac47a2410a25bb5dcf2590603d4f37bfbb3b"
+    },
+    {
+      "target": "26.1.2-fabric",
+      "minecraft_version": "26.1.2",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-26.1.2-1.5.0.jar",
+      "size": 1362680,
+      "legacy_json_count": 0,
+      "sha256": "cd53a769d9cbfc5aed2d937112ada8deb8f61d50624410454965b6392a75906b",
+      "sha512": "60e3e94db44447c622e482505bc7df29d52b8971fc39e036757c45e9474987ddc4e6c1035a126ee8669abf4629233842b1525d9853ce4694465acc1deba2a845",
+      "sha1": "0b9c35aaeea93f635ab921f858cca709d18c74d6"
+    },
+    {
+      "target": "26.1.2-neoforge",
+      "minecraft_version": "26.1.2",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-26.1.2-1.5.0.jar",
+      "size": 1352912,
+      "legacy_json_count": 0,
+      "sha256": "c9a5eaf7b6a2720692852c95fa54bd830a9175bd3b478b134a81733dd17a9566",
+      "sha512": "5d43fe76ed66b4a9fde07728b427adda9fd6c962e9fce2ffabe9ef465e8a83dc04c664105d246d627c6831613844ee144ce52a7266cc332e2278bffdf804dfc1",
+      "sha1": "6947522a415f833d058a941bbbdafbca892a679d"
+    },
+    {
+      "target": "26.2-fabric",
+      "minecraft_version": "26.2",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-26.2-1.5.0.jar",
+      "size": 1362668,
+      "legacy_json_count": 0,
+      "sha256": "23bd51f9356576024c4ca99b48ea24aaaa08fc651d6730230fe3dffb97d5e845",
+      "sha512": "06ffc1983eebdc17c6a906574ed8eb4b0c77e3041445505eab9a20b167a92b36d4a43813727520e6e6910b92cd7b4dc3279df1c2933be3a2c64cd092efeeacee",
+      "sha1": "2b5c90a4b09484b85ca5087f26cbc535f8d462a3"
+    },
+    {
+      "target": "26.2-neoforge",
+      "minecraft_version": "26.2",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-26.2-1.5.0.jar",
+      "size": 1352908,
+      "legacy_json_count": 0,
+      "sha256": "a67016754f8dcbcda3e30ffb5ba7814bdc4ed61b49c79923dcbbd066309688ba",
+      "sha512": "a4f69d38a6ee93610073efde79deb8526ba66411962e3911d46e7808b3e540cef2d0626957683bd78063516450d14e2abd4dd3c7caab79187793aff339991344",
+      "sha1": "38ea90ca4f2b02c55725c54aa196494fe343e641"
+    },
+    {
+      "target": "26.3-fabric",
+      "minecraft_version": "26.3",
+      "loader": "fabric",
+      "filename": "extrachests-fabric-26.3-1.5.0.jar",
+      "size": 1343507,
+      "legacy_json_count": 0,
+      "sha256": "0ea6f587e7f73063b0c9332353f7a436729eab439025393ea723047d133bf6ce",
+      "sha512": "4073ac5bb024fc69ae332c916e8b5f2e75c1e6483ac3a57937bbb1aa48c1f8b085987e260808df21e6b6abb1d7cc7d6f74599e2357309d3e061d6038a41017f9",
+      "sha1": "492b3c9f9e6cc65d97f04f027595a42247407e7c"
+    },
+    {
+      "target": "26.3-neoforge",
+      "minecraft_version": "26.3",
+      "loader": "neoforge",
+      "filename": "extrachests-neoforge-26.3-1.5.0.jar",
+      "size": 1350303,
+      "legacy_json_count": 0,
+      "sha256": "00f3a2af2fdb74cdc9d65270845be521ac092ae7a0f5a7b644ceb91fd83cf21f",
+      "sha512": "45d87aedc7cd3eb9a9a7c8c700b61e8bcb9aa482c0a1dcb57ef4a439a6b9969746c326e7776180e6e4f09d356a432744bff87f3ae69f0d3d552a9d030c639297",
+      "sha1": "ed53f74f7351da85935505492d4ef019a8c41e93"
+    }
+  ]
+}
