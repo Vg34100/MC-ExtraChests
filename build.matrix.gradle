@@ -133,7 +133,15 @@ if (legacy) {
                 }
                 if (recipe.ingredient instanceof String) recipe.ingredient = legacyIngredient(recipe.ingredient)
                 if (recipe.ingredients instanceof List) {
-                    recipe.ingredients = recipe.ingredients.collect { it instanceof String ? legacyIngredient(it) : it }
+                    recipe.ingredients = recipe.ingredients.collect {
+                        if (it instanceof String) return legacyIngredient(it)
+                        // NeoForge 1.21.x spells custom ingredients {"type": ..., "base": {"tag": ...}}
+                        if (it instanceof Map && it['neoforge:ingredient_type']) {
+                            return [type: it['neoforge:ingredient_type'],
+                                    base: legacyIngredient(it.base), subtracted: legacyIngredient(it.subtracted)]
+                        }
+                        it
+                    }
                 }
                 if (recipe.key instanceof Map) {
                     recipe.key.each { key, ingredient ->

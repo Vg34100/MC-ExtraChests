@@ -25,6 +25,20 @@ server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:hopper minec
 wait 5
 # trapped chests: no hopper in vanilla; Forge's own hopper recipe takes any forge:chests/wooden
 expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:air|minecraft:hopper
+# Forge/NeoForge make vanilla's trapped chest and chest boat recipes take any tagged chest; ours must still win
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:spruce_trapped_chest extrachests:spruce_chest minecraft:tripwire_hook - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:spruce_trapped_chest
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:oak_spruce_chest_boat minecraft:oak_boat extrachests:spruce_chest - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:oak_spruce_chest_boat
+server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:bamboo_raft_birch_chest minecraft:bamboo_raft extrachests:birch_chest - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:bamboo_raft_birch_chest
+# the vanilla chest still makes the vanilla boat
+server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:oak_chest_boat minecraft:oak_boat minecraft:chest - - - - - - -
+wait 5
+expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:oak_chest_boat
 screen close
 wait 5
 run setblock 0 -60 2 minecraft:air
