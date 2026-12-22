@@ -12,7 +12,10 @@ run tp @s 0.5 -60 -1.2 180 55
 wait 30
 tap key.use
 wait 15
-server net.vg.extrachests.playtest.EnderBoatHooks#stash
+# shift-click hotbar slot 1 into the chest, like a player
+hold left.shift
+click left @slot 54
+release left.shift
 wait 10
 expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
 screenshot 01_ender_chest_block_gui
@@ -78,7 +81,7 @@ wait 10
 screen inventory
 wait 10
 screenshot 06_item_icons
-client net.vg.extrachests.playtest.EnderBoatHooks#creativeTools oak_ender_chest_boat
+# (the creative Tools tab screenshot is footage-only; see trailer.txt)
 wait 10
 screenshot 07_creative_tools_tab
 screen close

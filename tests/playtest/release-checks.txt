@@ -1,0 +1,5 @@
+# Release playtests run by publish:preflight (real clicks and keys).
+chest-compat.txt
+ender-boat.txt
+chest-minecarts.txt
+mangrove-chest.txt

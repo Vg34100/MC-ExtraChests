@@ -52,7 +52,10 @@ run tp @s 24.5 -60 2.4 0 30
 wait 20
 tap key.use
 wait 15
-server net.vg.extrachests.playtest.EnderBoatHooks#stash
+# shift-click hotbar slot 1 into the chest, like a player
+hold left.shift
+click left @slot 54
+release left.shift
 wait 10
 expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:diamond
 screenshot 05_acacia_cart_gui
@@ -88,7 +91,10 @@ run tp @s 40.5 -60 -1.2 180 55
 wait 30
 tap key.use
 wait 15
-server net.vg.extrachests.playtest.EnderBoatHooks#stash
+# shift-click hotbar slot 1 into the chest, like a player
+hold left.shift
+click left @slot 54
+release left.shift
 wait 10
 expect net.vg.extrachests.playtest.EnderBoatHooks#menuHas minecraft:emerald
 screenshot 06_ender_chest_block_gui
@@ -133,21 +139,99 @@ expect net.vg.extrachests.playtest.MinecartHooks#existsNear extrachests:cherry_c
 run setblock 60 -60 2 minecraft:crafting_table
 run tp @s 60.5 -60 0.5 0 30
 wait 20
-tap key.use
-wait 15
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:spruce_chest_minecart minecraft:minecart extrachests:spruce_chest - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:spruce_chest_minecart
+# craft extrachests:spruce_chest_minecart by clicking the ingredients into the grid
+ifitem extrachests:spruce_chest_minecart run clear @s
+ifitem extrachests:spruce_chest_minecart run give @s minecraft:minecart 1
+ifitem extrachests:spruce_chest_minecart run give @s extrachests:spruce_chest 1
+ifitem extrachests:spruce_chest_minecart wait 5
+ifitem extrachests:spruce_chest_minecart aim 60.5 -59.5 2.5
+ifitem extrachests:spruce_chest_minecart wait 2
+ifitem extrachests:spruce_chest_minecart click right
+ifitem extrachests:spruce_chest_minecart wait 10
+ifitem extrachests:spruce_chest_minecart expectscreen CraftingScreen
+ifitem extrachests:spruce_chest_minecart click left @item minecraft:minecart from 10
+ifitem extrachests:spruce_chest_minecart click right @slot 1
+ifitem extrachests:spruce_chest_minecart click left @item extrachests:spruce_chest from 10
+ifitem extrachests:spruce_chest_minecart click right @slot 2
+ifitem extrachests:spruce_chest_minecart wait 5
+ifitem extrachests:spruce_chest_minecart expectslot 0 extrachests:spruce_chest_minecart
+ifitem extrachests:spruce_chest_minecart hold left.shift
+ifitem extrachests:spruce_chest_minecart click left @slot 0
+ifitem extrachests:spruce_chest_minecart release left.shift
+ifitem extrachests:spruce_chest_minecart wait 5
+ifitem extrachests:spruce_chest_minecart expectinv extrachests:spruce_chest_minecart
+ifitem extrachests:spruce_chest_minecart press escape
+ifitem extrachests:spruce_chest_minecart wait 5
 screenshot 08_craft_spruce_cart
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:warped_chest_minecart - - - - extrachests:warped_chest - - minecraft:minecart -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:warped_chest_minecart
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:pale_oak_chest_minecart minecraft:minecart extrachests:pale_oak_chest - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:pale_oak_chest_minecart
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:ender_chest_minecart minecraft:ender_chest minecraft:minecart - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:ender_chest_minecart
+# craft extrachests:warped_chest_minecart by clicking the ingredients into the grid
+ifitem extrachests:warped_chest_minecart run clear @s
+ifitem extrachests:warped_chest_minecart run give @s extrachests:warped_chest 1
+ifitem extrachests:warped_chest_minecart run give @s minecraft:minecart 1
+ifitem extrachests:warped_chest_minecart wait 5
+ifitem extrachests:warped_chest_minecart aim 60.5 -59.5 2.5
+ifitem extrachests:warped_chest_minecart wait 2
+ifitem extrachests:warped_chest_minecart click right
+ifitem extrachests:warped_chest_minecart wait 10
+ifitem extrachests:warped_chest_minecart expectscreen CraftingScreen
+ifitem extrachests:warped_chest_minecart click left @item extrachests:warped_chest from 10
+ifitem extrachests:warped_chest_minecart click right @slot 5
+ifitem extrachests:warped_chest_minecart click left @item minecraft:minecart from 10
+ifitem extrachests:warped_chest_minecart click right @slot 8
+ifitem extrachests:warped_chest_minecart wait 5
+ifitem extrachests:warped_chest_minecart expectslot 0 extrachests:warped_chest_minecart
+ifitem extrachests:warped_chest_minecart hold left.shift
+ifitem extrachests:warped_chest_minecart click left @slot 0
+ifitem extrachests:warped_chest_minecart release left.shift
+ifitem extrachests:warped_chest_minecart wait 5
+ifitem extrachests:warped_chest_minecart expectinv extrachests:warped_chest_minecart
+ifitem extrachests:warped_chest_minecart press escape
+ifitem extrachests:warped_chest_minecart wait 5
+# craft extrachests:pale_oak_chest_minecart by clicking the ingredients into the grid
+ifitem extrachests:pale_oak_chest_minecart run clear @s
+ifitem extrachests:pale_oak_chest_minecart run give @s minecraft:minecart 1
+ifitem extrachests:pale_oak_chest_minecart run give @s extrachests:pale_oak_chest 1
+ifitem extrachests:pale_oak_chest_minecart wait 5
+ifitem extrachests:pale_oak_chest_minecart aim 60.5 -59.5 2.5
+ifitem extrachests:pale_oak_chest_minecart wait 2
+ifitem extrachests:pale_oak_chest_minecart click right
+ifitem extrachests:pale_oak_chest_minecart wait 10
+ifitem extrachests:pale_oak_chest_minecart expectscreen CraftingScreen
+ifitem extrachests:pale_oak_chest_minecart click left @item minecraft:minecart from 10
+ifitem extrachests:pale_oak_chest_minecart click right @slot 1
+ifitem extrachests:pale_oak_chest_minecart click left @item extrachests:pale_oak_chest from 10
+ifitem extrachests:pale_oak_chest_minecart click right @slot 2
+ifitem extrachests:pale_oak_chest_minecart wait 5
+ifitem extrachests:pale_oak_chest_minecart expectslot 0 extrachests:pale_oak_chest_minecart
+ifitem extrachests:pale_oak_chest_minecart hold left.shift
+ifitem extrachests:pale_oak_chest_minecart click left @slot 0
+ifitem extrachests:pale_oak_chest_minecart release left.shift
+ifitem extrachests:pale_oak_chest_minecart wait 5
+ifitem extrachests:pale_oak_chest_minecart expectinv extrachests:pale_oak_chest_minecart
+ifitem extrachests:pale_oak_chest_minecart press escape
+ifitem extrachests:pale_oak_chest_minecart wait 5
+# craft extrachests:ender_chest_minecart by clicking the ingredients into the grid
+ifitem extrachests:ender_chest_minecart run clear @s
+ifitem extrachests:ender_chest_minecart run give @s minecraft:ender_chest 1
+ifitem extrachests:ender_chest_minecart run give @s minecraft:minecart 1
+ifitem extrachests:ender_chest_minecart wait 5
+ifitem extrachests:ender_chest_minecart aim 60.5 -59.5 2.5
+ifitem extrachests:ender_chest_minecart wait 2
+ifitem extrachests:ender_chest_minecart click right
+ifitem extrachests:ender_chest_minecart wait 10
+ifitem extrachests:ender_chest_minecart expectscreen CraftingScreen
+ifitem extrachests:ender_chest_minecart click left @item minecraft:ender_chest from 10
+ifitem extrachests:ender_chest_minecart click right @slot 1
+ifitem extrachests:ender_chest_minecart click left @item minecraft:minecart from 10
+ifitem extrachests:ender_chest_minecart click right @slot 2
+ifitem extrachests:ender_chest_minecart wait 5
+ifitem extrachests:ender_chest_minecart expectslot 0 extrachests:ender_chest_minecart
+ifitem extrachests:ender_chest_minecart hold left.shift
+ifitem extrachests:ender_chest_minecart click left @slot 0
+ifitem extrachests:ender_chest_minecart release left.shift
+ifitem extrachests:ender_chest_minecart wait 5
+ifitem extrachests:ender_chest_minecart expectinv extrachests:ender_chest_minecart
+ifitem extrachests:ender_chest_minecart press escape
+ifitem extrachests:ender_chest_minecart wait 5
 screenshot 09_craft_ender_cart
 screen close
 wait 5
@@ -179,7 +263,7 @@ chat clear
 wait 10
 screen inventory
 wait 10
-client net.vg.extrachests.playtest.EnderBoatHooks#creativeTools ender_chest_minecart
+# (the creative Tools tab screenshot is footage-only; see trailer.txt)
 wait 10
 screenshot 11_creative_tools_tab
 screen close

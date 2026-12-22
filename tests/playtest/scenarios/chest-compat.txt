@@ -7,38 +7,206 @@ run weather clear
 run setblock 0 -60 2 minecraft:crafting_table
 run tp @s 0.5 -60 0.5 0 30
 wait 20
-tap key.use
-wait 15
-server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:hopper minecraft:iron_ingot - minecraft:iron_ingot minecraft:iron_ingot extrachests:spruce_chest minecraft:iron_ingot - minecraft:iron_ingot -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:hopper
+# craft minecraft:hopper by clicking the ingredients into the grid
+ifitem minecraft:hopper run clear @s
+ifitem minecraft:hopper run give @s minecraft:iron_ingot 5
+ifitem minecraft:hopper run give @s extrachests:spruce_chest 1
+ifitem minecraft:hopper wait 5
+ifitem minecraft:hopper aim 0.5 -59.5 2.5
+ifitem minecraft:hopper wait 2
+ifitem minecraft:hopper click right
+ifitem minecraft:hopper wait 10
+ifitem minecraft:hopper expectscreen CraftingScreen
+ifitem minecraft:hopper click left @item minecraft:iron_ingot from 10
+ifitem minecraft:hopper click right @slot 1
+ifitem minecraft:hopper click right @slot 3
+ifitem minecraft:hopper click right @slot 4
+ifitem minecraft:hopper click right @slot 6
+ifitem minecraft:hopper click right @slot 8
+ifitem minecraft:hopper click left @item extrachests:spruce_chest from 10
+ifitem minecraft:hopper click right @slot 5
+ifitem minecraft:hopper wait 5
+ifitem minecraft:hopper expectslot 0 minecraft:hopper
+ifitem minecraft:hopper hold left.shift
+ifitem minecraft:hopper click left @slot 0
+ifitem minecraft:hopper release left.shift
+ifitem minecraft:hopper wait 5
+ifitem minecraft:hopper expectinv minecraft:hopper
+ifitem minecraft:hopper press escape
+ifitem minecraft:hopper wait 5
 screenshot 01_hopper_from_spruce_chest
-server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:shulker_box - minecraft:shulker_shell - - extrachests:mangrove_chest - - minecraft:shulker_shell -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:shulker_box
+# craft minecraft:shulker_box by clicking the ingredients into the grid
+ifitem minecraft:shulker_box run clear @s
+ifitem minecraft:shulker_box run give @s minecraft:shulker_shell 2
+ifitem minecraft:shulker_box run give @s extrachests:mangrove_chest 1
+ifitem minecraft:shulker_box wait 5
+ifitem minecraft:shulker_box aim 0.5 -59.5 2.5
+ifitem minecraft:shulker_box wait 2
+ifitem minecraft:shulker_box click right
+ifitem minecraft:shulker_box wait 10
+ifitem minecraft:shulker_box expectscreen CraftingScreen
+ifitem minecraft:shulker_box click left @item minecraft:shulker_shell from 10
+ifitem minecraft:shulker_box click right @slot 2
+ifitem minecraft:shulker_box click right @slot 8
+ifitem minecraft:shulker_box click left @item extrachests:mangrove_chest from 10
+ifitem minecraft:shulker_box click right @slot 5
+ifitem minecraft:shulker_box wait 5
+ifitem minecraft:shulker_box expectslot 0 minecraft:shulker_box
+ifitem minecraft:shulker_box hold left.shift
+ifitem minecraft:shulker_box click left @slot 0
+ifitem minecraft:shulker_box release left.shift
+ifitem minecraft:shulker_box wait 5
+ifitem minecraft:shulker_box expectinv minecraft:shulker_box
+ifitem minecraft:shulker_box press escape
+ifitem minecraft:shulker_box wait 5
 screenshot 02_shulker_box_from_mangrove_chest
-server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:copper_chest minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot extrachests:cherry_chest minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot minecraft:copper_ingot
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:copper_chest
+# craft minecraft:copper_chest by clicking the ingredients into the grid
+ifitem minecraft:copper_chest run clear @s
+ifitem minecraft:copper_chest run give @s minecraft:copper_ingot 8
+ifitem minecraft:copper_chest run give @s extrachests:cherry_chest 1
+ifitem minecraft:copper_chest wait 5
+ifitem minecraft:copper_chest aim 0.5 -59.5 2.5
+ifitem minecraft:copper_chest wait 2
+ifitem minecraft:copper_chest click right
+ifitem minecraft:copper_chest wait 10
+ifitem minecraft:copper_chest expectscreen CraftingScreen
+ifitem minecraft:copper_chest click left @item minecraft:copper_ingot from 10
+ifitem minecraft:copper_chest click right @slot 1
+ifitem minecraft:copper_chest click right @slot 2
+ifitem minecraft:copper_chest click right @slot 3
+ifitem minecraft:copper_chest click right @slot 4
+ifitem minecraft:copper_chest click right @slot 6
+ifitem minecraft:copper_chest click right @slot 7
+ifitem minecraft:copper_chest click right @slot 8
+ifitem minecraft:copper_chest click right @slot 9
+ifitem minecraft:copper_chest click left @item extrachests:cherry_chest from 10
+ifitem minecraft:copper_chest click right @slot 5
+ifitem minecraft:copper_chest wait 5
+ifitem minecraft:copper_chest expectslot 0 minecraft:copper_chest
+ifitem minecraft:copper_chest hold left.shift
+ifitem minecraft:copper_chest click left @slot 0
+ifitem minecraft:copper_chest release left.shift
+ifitem minecraft:copper_chest wait 5
+ifitem minecraft:copper_chest expectinv minecraft:copper_chest
+ifitem minecraft:copper_chest press escape
+ifitem minecraft:copper_chest wait 5
 screenshot 03_copper_chest_from_cherry_chest
-server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:hopper minecraft:iron_ingot - minecraft:iron_ingot minecraft:iron_ingot extrachests:spruce_trapped_chest minecraft:iron_ingot - minecraft:iron_ingot -
-wait 5
-# trapped chests: no hopper in vanilla; Forge's own hopper recipe takes any forge:chests/wooden
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:air|minecraft:hopper
+# craft minecraft:hopper by clicking the ingredients into the grid
+ifitem minecraft:hopper run clear @s
+ifitem minecraft:hopper run give @s minecraft:iron_ingot 5
+ifitem minecraft:hopper run give @s extrachests:spruce_trapped_chest 1
+ifitem minecraft:hopper wait 5
+ifitem minecraft:hopper aim 0.5 -59.5 2.5
+ifitem minecraft:hopper wait 2
+ifitem minecraft:hopper click right
+ifitem minecraft:hopper wait 10
+ifitem minecraft:hopper expectscreen CraftingScreen
+ifitem minecraft:hopper click left @item minecraft:iron_ingot from 10
+ifitem minecraft:hopper click right @slot 1
+ifitem minecraft:hopper click right @slot 3
+ifitem minecraft:hopper click right @slot 4
+ifitem minecraft:hopper click right @slot 6
+ifitem minecraft:hopper click right @slot 8
+ifitem minecraft:hopper click left @item extrachests:spruce_trapped_chest from 10
+ifitem minecraft:hopper click right @slot 5
+ifitem minecraft:hopper wait 5
+ifitem minecraft:hopper expectslot 0 empty|minecraft:hopper
+ifitem minecraft:hopper press escape
+ifitem minecraft:hopper wait 5
 # Forge/NeoForge make vanilla's trapped chest and chest boat recipes take any tagged chest; ours must still win
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:spruce_trapped_chest extrachests:spruce_chest minecraft:tripwire_hook - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:spruce_trapped_chest
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:oak_spruce_chest_boat minecraft:oak_boat extrachests:spruce_chest - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:oak_spruce_chest_boat
-server net.vg.extrachests.playtest.ChestCompatHooks#craft extrachests:bamboo_raft_birch_chest minecraft:bamboo_raft extrachests:birch_chest - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted extrachests:bamboo_raft_birch_chest
+# craft extrachests:spruce_trapped_chest by clicking the ingredients into the grid
+ifitem extrachests:spruce_trapped_chest run clear @s
+ifitem extrachests:spruce_trapped_chest run give @s extrachests:spruce_chest 1
+ifitem extrachests:spruce_trapped_chest run give @s minecraft:tripwire_hook 1
+ifitem extrachests:spruce_trapped_chest wait 5
+ifitem extrachests:spruce_trapped_chest aim 0.5 -59.5 2.5
+ifitem extrachests:spruce_trapped_chest wait 2
+ifitem extrachests:spruce_trapped_chest click right
+ifitem extrachests:spruce_trapped_chest wait 10
+ifitem extrachests:spruce_trapped_chest expectscreen CraftingScreen
+ifitem extrachests:spruce_trapped_chest click left @item extrachests:spruce_chest from 10
+ifitem extrachests:spruce_trapped_chest click right @slot 1
+ifitem extrachests:spruce_trapped_chest click left @item minecraft:tripwire_hook from 10
+ifitem extrachests:spruce_trapped_chest click right @slot 2
+ifitem extrachests:spruce_trapped_chest wait 5
+ifitem extrachests:spruce_trapped_chest expectslot 0 extrachests:spruce_trapped_chest
+ifitem extrachests:spruce_trapped_chest hold left.shift
+ifitem extrachests:spruce_trapped_chest click left @slot 0
+ifitem extrachests:spruce_trapped_chest release left.shift
+ifitem extrachests:spruce_trapped_chest wait 5
+ifitem extrachests:spruce_trapped_chest expectinv extrachests:spruce_trapped_chest
+ifitem extrachests:spruce_trapped_chest press escape
+ifitem extrachests:spruce_trapped_chest wait 5
+# craft extrachests:oak_spruce_chest_boat by clicking the ingredients into the grid
+ifitem extrachests:oak_spruce_chest_boat run clear @s
+ifitem extrachests:oak_spruce_chest_boat run give @s minecraft:oak_boat 1
+ifitem extrachests:oak_spruce_chest_boat run give @s extrachests:spruce_chest 1
+ifitem extrachests:oak_spruce_chest_boat wait 5
+ifitem extrachests:oak_spruce_chest_boat aim 0.5 -59.5 2.5
+ifitem extrachests:oak_spruce_chest_boat wait 2
+ifitem extrachests:oak_spruce_chest_boat click right
+ifitem extrachests:oak_spruce_chest_boat wait 10
+ifitem extrachests:oak_spruce_chest_boat expectscreen CraftingScreen
+ifitem extrachests:oak_spruce_chest_boat click left @item minecraft:oak_boat from 10
+ifitem extrachests:oak_spruce_chest_boat click right @slot 1
+ifitem extrachests:oak_spruce_chest_boat click left @item extrachests:spruce_chest from 10
+ifitem extrachests:oak_spruce_chest_boat click right @slot 2
+ifitem extrachests:oak_spruce_chest_boat wait 5
+ifitem extrachests:oak_spruce_chest_boat expectslot 0 extrachests:oak_spruce_chest_boat
+ifitem extrachests:oak_spruce_chest_boat hold left.shift
+ifitem extrachests:oak_spruce_chest_boat click left @slot 0
+ifitem extrachests:oak_spruce_chest_boat release left.shift
+ifitem extrachests:oak_spruce_chest_boat wait 5
+ifitem extrachests:oak_spruce_chest_boat expectinv extrachests:oak_spruce_chest_boat
+ifitem extrachests:oak_spruce_chest_boat press escape
+ifitem extrachests:oak_spruce_chest_boat wait 5
+# craft extrachests:bamboo_raft_birch_chest by clicking the ingredients into the grid
+ifitem extrachests:bamboo_raft_birch_chest run clear @s
+ifitem extrachests:bamboo_raft_birch_chest run give @s minecraft:bamboo_raft 1
+ifitem extrachests:bamboo_raft_birch_chest run give @s extrachests:birch_chest 1
+ifitem extrachests:bamboo_raft_birch_chest wait 5
+ifitem extrachests:bamboo_raft_birch_chest aim 0.5 -59.5 2.5
+ifitem extrachests:bamboo_raft_birch_chest wait 2
+ifitem extrachests:bamboo_raft_birch_chest click right
+ifitem extrachests:bamboo_raft_birch_chest wait 10
+ifitem extrachests:bamboo_raft_birch_chest expectscreen CraftingScreen
+ifitem extrachests:bamboo_raft_birch_chest click left @item minecraft:bamboo_raft from 10
+ifitem extrachests:bamboo_raft_birch_chest click right @slot 1
+ifitem extrachests:bamboo_raft_birch_chest click left @item extrachests:birch_chest from 10
+ifitem extrachests:bamboo_raft_birch_chest click right @slot 2
+ifitem extrachests:bamboo_raft_birch_chest wait 5
+ifitem extrachests:bamboo_raft_birch_chest expectslot 0 extrachests:bamboo_raft_birch_chest
+ifitem extrachests:bamboo_raft_birch_chest hold left.shift
+ifitem extrachests:bamboo_raft_birch_chest click left @slot 0
+ifitem extrachests:bamboo_raft_birch_chest release left.shift
+ifitem extrachests:bamboo_raft_birch_chest wait 5
+ifitem extrachests:bamboo_raft_birch_chest expectinv extrachests:bamboo_raft_birch_chest
+ifitem extrachests:bamboo_raft_birch_chest press escape
+ifitem extrachests:bamboo_raft_birch_chest wait 5
 # the vanilla chest still makes the vanilla boat
-server net.vg.extrachests.playtest.ChestCompatHooks#craft minecraft:oak_chest_boat minecraft:oak_boat minecraft:chest - - - - - - -
-wait 5
-expect net.vg.extrachests.playtest.ChestCompatHooks#crafted minecraft:oak_chest_boat
+# craft minecraft:oak_chest_boat by clicking the ingredients into the grid
+ifitem minecraft:oak_chest_boat run clear @s
+ifitem minecraft:oak_chest_boat run give @s minecraft:oak_boat 1
+ifitem minecraft:oak_chest_boat run give @s minecraft:chest 1
+ifitem minecraft:oak_chest_boat wait 5
+ifitem minecraft:oak_chest_boat aim 0.5 -59.5 2.5
+ifitem minecraft:oak_chest_boat wait 2
+ifitem minecraft:oak_chest_boat click right
+ifitem minecraft:oak_chest_boat wait 10
+ifitem minecraft:oak_chest_boat expectscreen CraftingScreen
+ifitem minecraft:oak_chest_boat click left @item minecraft:oak_boat from 10
+ifitem minecraft:oak_chest_boat click right @slot 1
+ifitem minecraft:oak_chest_boat click left @item minecraft:chest from 10
+ifitem minecraft:oak_chest_boat click right @slot 2
+ifitem minecraft:oak_chest_boat wait 5
+ifitem minecraft:oak_chest_boat expectslot 0 minecraft:oak_chest_boat
+ifitem minecraft:oak_chest_boat hold left.shift
+ifitem minecraft:oak_chest_boat click left @slot 0
+ifitem minecraft:oak_chest_boat release left.shift
+ifitem minecraft:oak_chest_boat wait 5
+ifitem minecraft:oak_chest_boat expectinv minecraft:oak_chest_boat
+ifitem minecraft:oak_chest_boat press escape
+ifitem minecraft:oak_chest_boat wait 5
 screen close
 wait 5
 run setblock 0 -60 2 minecraft:air
@@ -48,7 +216,12 @@ run gamemode survival
 run setblock 0 -60 3 minecraft:chest[facing=north]
 run summon minecraft:piglin 3 -60 3 {NoAI:1b,IsImmuneToZombification:1b,Rotation:[90f,0f]}
 wait 10
-server net.vg.extrachests.playtest.ChestCompatHooks#breakBlock 0 -60 3
+# break it for real: aim and hold left click
+aim 0.5 -59.5 3.5
+wait 3
+hold left
+wait 110
+release left
 wait 10
 expect net.vg.extrachests.playtest.ChestCompatHooks#piglinsAngry yes
 run kill @e[type=minecraft:piglin]
@@ -63,7 +236,12 @@ run tp @s 0.5 -59 0 0 20
 wait 20
 screenshot 04_piglins_by_crimson_chest
 hud on
-server net.vg.extrachests.playtest.ChestCompatHooks#breakBlock 0 -60 3
+# break it for real: aim and hold left click
+aim 0.5 -59.5 3.5
+wait 3
+hold left
+wait 110
+release left
 wait 10
 expect net.vg.extrachests.playtest.ChestCompatHooks#piglinsAngry yes
 run gamemode creative
