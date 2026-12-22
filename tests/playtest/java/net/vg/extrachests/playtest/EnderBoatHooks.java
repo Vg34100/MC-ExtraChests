@@ -23,19 +23,6 @@ public final class EnderBoatHooks {
         return menu == null ? "null" : menu.getClass().getName();
     }
 
-    /** Shift-click hotbar slot 0 into the open 3-row chest menu (the real ender chest block's menu). */
-    public static void stash(ServerPlayer player, String args) {
-        AbstractContainerMenu menu = player.containerMenu;
-        if (!(menu instanceof ChestMenu)) {
-            Playtest.note("stash: no chest menu open, have " + menuName(menu));
-            return;
-        }
-        menu.quickMoveStack(player, 54);
-        menu.broadcastChanges();
-        Playtest.note("stash: ender inventory slot0 = " + id(player.getEnderChestInventory().getItem(0))
-                + " x" + player.getEnderChestInventory().getItem(0).getCount());
-    }
-
     /** "item": the client's open chest menu (first 27 slots) holds that item. */
     public static boolean menuHas(Minecraft mc, String args) {
         String want = args.trim();
@@ -103,41 +90,4 @@ public final class EnderBoatHooks {
         return false;
     }
 
-    /** "item-path": switch the open creative screen to Tools and scroll to that item (reflection, dev names). */
-    public static void creativeTools(Minecraft mc, String args) {
-        try {
-            Object screen = Playtest.screen(mc);
-            Object tools = null;
-            for (net.minecraft.world.item.CreativeModeTab tab : BuiltInRegistries.CREATIVE_MODE_TAB) {
-                if (BuiltInRegistries.CREATIVE_MODE_TAB.getKey(tab).getPath().equals("tools_and_utilities")) tools = tab;
-            }
-            java.lang.reflect.Method select = null;
-            for (java.lang.reflect.Method m : screen.getClass().getDeclaredMethods()) {
-                if (m.getName().equals("selectTab") && m.getParameterCount() == 1) select = m;
-            }
-            select.setAccessible(true);
-            select.invoke(screen, tools);
-            Object menu = screen.getClass().getMethod("getMenu").invoke(screen);
-            java.util.List<?> items = (java.util.List<?>) menu.getClass().getField("items").get(menu);
-            int index = -1;
-            for (int i = 0; i < items.size(); i++) {
-                ItemStack stack = (ItemStack) items.get(i);
-                if (BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath().equals(args.trim())) { index = i; break; }
-            }
-            int rows = (items.size() + 8) / 9;
-            float scroll = Math.max(0F, Math.min(1F, (index / 9) / (float) Math.max(1, rows - 5)));
-            java.lang.reflect.Field offs = screen.getClass().getDeclaredField("scrollOffs");
-            offs.setAccessible(true);
-            offs.setFloat(screen, scroll);
-            for (java.lang.reflect.Method m : menu.getClass().getDeclaredMethods()) {
-                if (m.getName().equals("scrollTo") && m.getParameterCount() == 1) {
-                    m.setAccessible(true);
-                    m.invoke(menu, scroll);
-                }
-            }
-            Playtest.note("creative tools: " + args.trim() + " at index " + index + " of " + items.size() + ", scroll " + scroll);
-        } catch (Throwable t) {
-            Playtest.note("creative tools failed: " + t);
-        }
-    }
 }

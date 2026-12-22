@@ -27,42 +27,6 @@ public final class ChestCompatHooks {
         return BuiltInRegistries.ITEM.stream().filter(i -> id(i).equals(id)).findFirst().orElse(null);
     }
 
-    /** "result a b c d e f g h i" ('-' = empty): fill the open crafting table grid, read the result slot. */
-    public static void craft(ServerPlayer player, String args) {
-        String[] a = args.trim().split("\\s+");
-        crafted = "";
-        if (item(a[0]) == null) {
-            crafted = "skip";
-            Playtest.note("craft: " + a[0] + " does not exist on this version, skipped");
-            return;
-        }
-        AbstractContainerMenu menu = player.containerMenu;
-        if (!(menu instanceof CraftingMenu)) {
-            Playtest.note("craft: no crafting menu open, have " + menu.getClass().getName());
-            return;
-        }
-        for (int i = 0; i < 9; i++) {
-            Item in = a[i + 1].equals("-") ? null : item(a[i + 1]);
-            menu.getSlot(i + 1).set(in == null ? ItemStack.EMPTY : new ItemStack(in));
-        }
-        menu.slotsChanged(menu.getSlot(1).container);
-        crafted = id(menu.getSlot(0).getItem().getItem());
-        Playtest.note("craft: grid " + String.join(" ", java.util.Arrays.copyOfRange(a, 1, 10)) + " -> " + crafted);
-    }
-
-    /** "item|item": the last craft produced one of those items (or was skipped on a version without it). */
-    public static boolean crafted(Minecraft mc, String args) {
-        return crafted.equals("skip") || java.util.List.of(args.trim().split("\\|")).contains(crafted);
-    }
-
-    /** "x y z": the player breaks the block there, through the normal survival break path. */
-    public static void breakBlock(ServerPlayer player, String args) {
-        String[] a = args.trim().split("\\s+");
-        BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
-        boolean broken = player.gameMode.destroyBlock(pos);
-        Playtest.note("break " + args.trim() + " -> " + broken);
-    }
-
     /** "yes|no": whether any piglin near the player is angry at someone. */
     public static boolean piglinsAngry(Minecraft mc, String args) {
         ServerPlayer player = mc.getSingleplayerServer().getPlayerList().getPlayers().get(0);
