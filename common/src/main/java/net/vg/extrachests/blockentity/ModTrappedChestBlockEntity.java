@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.redstone.ExperimentalRedstoneUtils;
 import net.minecraft.world.level.redstone.Orientation;
 import net.vg.extrachests.block.ModTrappedChestBlock;
+import net.vg.extrachests.util.ChestFeel;
 import net.vg.extrachests.util.WoodType;
 
 public class ModTrappedChestBlockEntity extends ChestBlockEntity {
@@ -41,6 +42,17 @@ public class ModTrappedChestBlockEntity extends ChestBlockEntity {
             level.updateNeighborsAt(pos, b, o);
             level.updateNeighborsAt(pos.below(), b, o);
         }
+    }
+
+    private int lidOpeners;
+
+    @Override
+    public boolean triggerEvent(int id, int type) {
+        if (id == 1 && level != null && level.isClientSide()) {
+            if (lidOpeners == 0 && type > 0) ChestFeel.lidOpened(level, getBlockPos(), woodType);
+            lidOpeners = type;
+        }
+        return super.triggerEvent(id, type);
     }
 
     public WoodType getWoodType() { return woodType; }

@@ -87,7 +87,7 @@ public final class ModChestRegistries {
 
         // BLOCK
         RegistrySupplier<Block> blockSup = BLOCKS.register(id, () -> {
-            BlockBehaviour.Properties props = ModProperties.block(id);
+            BlockBehaviour.Properties props = ModProperties.chest(id, wood);
             Supplier<BlockEntityType<? extends ChestBlockEntity>> beTypeSupplier =
                     () -> (BlockEntityType<? extends ChestBlockEntity>) beRef[0].get();
 

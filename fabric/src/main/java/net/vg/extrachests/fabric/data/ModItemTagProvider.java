@@ -42,5 +42,12 @@ public class ModItemTagProvider extends FabricTagsProvider<Item> {
             wooden.add(key);
             trapped.add(key);
         });
+        // Crimson and warped chests are fireproof wood, like their planks (not furnace fuel).
+        var nonFlammable = builder(ItemTags.NON_FLAMMABLE_WOOD);
+        for (var map : java.util.List.of(ModChestRegistries.chestBlocks(), ModChestRegistries.trappedBlocks())) {
+            map.forEach((wood, sup) -> {
+                if (wood.isNetherWood()) nonFlammable.add(BuiltInRegistries.ITEM.getResourceKey(sup.get().asItem()).orElseThrow());
+            });
+        }
     }
 }

@@ -1,5 +1,7 @@
 package net.vg.extrachests.util;
 
+import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.material.MapColor;
 import net.vg.extrachests.Extrachests;
 
 public enum WoodType {
@@ -24,6 +26,39 @@ public enum WoodType {
 
     public String getName() {
         return name;
+    }
+
+    /** Crimson and warped wood: no lava fire, no furnace fuel (same as their planks). */
+    public boolean isNetherWood() {
+        return this == CRIMSON || this == WARPED;
+    }
+
+    /** Break, place and step sounds of the matching planks. */
+    public SoundType soundType() {
+        return switch (this) {
+            case CHERRY -> SoundType.CHERRY_WOOD;
+            case BAMBOO -> SoundType.BAMBOO_WOOD;
+            case CRIMSON, WARPED -> SoundType.NETHER_WOOD;
+            default -> SoundType.WOOD;
+        };
+    }
+
+    /** Map colour of the matching planks. */
+    public MapColor mapColor() {
+        return switch (this) {
+            case OAK -> MapColor.WOOD;
+            case SPRUCE -> MapColor.PODZOL;
+            case BIRCH -> MapColor.SAND;
+            case JUNGLE -> MapColor.DIRT;
+            case ACACIA -> MapColor.COLOR_ORANGE;
+            case DARK_OAK -> MapColor.COLOR_BROWN;
+            case MANGROVE -> MapColor.COLOR_RED;
+            case CHERRY -> MapColor.TERRACOTTA_WHITE;
+            case PALE_OAK -> MapColor.QUARTZ;
+            case BAMBOO -> MapColor.COLOR_YELLOW;
+            case CRIMSON -> MapColor.CRIMSON_STEM;
+            case WARPED -> MapColor.WARPED_STEM;
+        };
     }
 
     public String getTranslationKey(boolean isTrapped, boolean isDouble) {
