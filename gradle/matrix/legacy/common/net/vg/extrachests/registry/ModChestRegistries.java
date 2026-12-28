@@ -57,8 +57,8 @@ public final class ModChestRegistries {
         RegistrySupplier<Block> block = BLOCKS.register(id, () -> {
             Supplier<BlockEntityType<? extends ChestBlockEntity>> type = () -> beRef[0].get();
             return trapped
-                    ? new ModTrappedChestBlock(wood, type, ModProperties.block(id))
-                    : new ModChestBlock(wood, type, ModProperties.block(id));
+                    ? new ModTrappedChestBlock(wood, type, ModProperties.chest(id, wood))
+                    : new ModChestBlock(wood, type, ModProperties.chest(id, wood));
         });
 
         if (trapped) {

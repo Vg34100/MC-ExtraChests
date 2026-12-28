@@ -84,6 +84,8 @@ if (legacy) {
         from rootProject.file("${loader}/src/main/java")
         into layout.buildDirectory.dir('matrix-sources')
         exclude 'net/vg/extrachests/fabric/data/**'
+        // Copper golems only exist from 26.1 on.
+        exclude 'net/vg/extrachests/mixin/CopperGolemAiMixin.java'
         if (loader == 'neoforge') exclude 'net/vg/extrachests/neoforge/mixin/EarlyNeoForgeArchitecturyCompat*.java'
         doLast {
             fileTree(destinationDir).matching { include '**/*.java' }.files.each { sourceFile ->

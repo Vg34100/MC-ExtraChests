@@ -4,7 +4,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.vg.extrachests.util.Identifier;
+import net.vg.extrachests.util.WoodType;
 
 /** Fresh properties, with the exact registered ID assigned before construction. */
 public final class ModProperties {
@@ -18,6 +20,16 @@ public final class ModProperties {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
         properties.setId(ResourceKey.create(Registries.BLOCK, Identifier.of(path)));
         return properties;
+    }
+
+    /** Same as vanilla's chest (hardness 2.5, bass note, burns in lava) with the wood's own sounds and map colour. */
+    public static BlockBehaviour.Properties chest(String path, WoodType wood) {
+        BlockBehaviour.Properties properties = block(path)
+                .mapColor(wood.mapColor())
+                .instrument(NoteBlockInstrument.BASS)
+                .strength(2.5F)
+                .sound(wood.soundType());
+        return wood.isNetherWood() ? properties : properties.ignitedByLava();
     }
 
     private ModProperties() {}

@@ -5,7 +5,13 @@
   "minVersion": "0.8",
   "client": [
   ],
-  "mixins": [],
+  "mixins": [
+    "ChestBlockEntityMixin",
+    "CopperGolemAiMixin",
+    "StructurePieceMixin",
+    "StructureStartMixin",
+    "StructureTemplateMixin"
+  ],
   "injectors": {
     "defaultRequire": 1
   }

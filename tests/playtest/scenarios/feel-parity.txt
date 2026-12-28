@@ -1,0 +1,407 @@
+# Parity, feel and local-wood structures (26.x). Real input for opening, breaking, furnace fuel and attacking carts/boats;
+# hooks only set up the starting state and read results.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule max_block_modifications 4000000
+run gamerule spawn_mobs false
+# ---------- 1. lid sounds and particles: bamboo, cherry, crimson, warped, spruce
+run setblock 0 -60 3 extrachests:bamboo_chest[facing=south]
+run setblock 3 -60 3 extrachests:cherry_chest[facing=south]
+run setblock 6 -60 3 extrachests:crimson_chest[facing=south]
+run setblock 9 -60 3 extrachests:warped_chest[facing=south]
+run setblock 12 -60 3 extrachests:spruce_chest[facing=south]
+expect net.vg.extrachests.playtest.FeelHooks#props 0 -60 3 2.5 bamboo_wood
+expect net.vg.extrachests.playtest.FeelHooks#props 3 -60 3 2.5 cherry_wood
+expect net.vg.extrachests.playtest.FeelHooks#props 6 -60 3 2.5 nether_wood
+expect net.vg.extrachests.playtest.FeelHooks#props 12 -60 3 2.5 wood
+hud off
+run tp @s 6.5 -60 -1.5 0 25
+wait 40
+screenshot 01_wood_row
+sounds clear
+film start lids 30
+run tp @s 0.5 -60 1.6 0 40
+wait 10
+aim 0.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 0.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_bamboo_lid_after
+wait 24
+run tp @s 3.5 -60 1.6 0 40
+wait 10
+aim 3.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 3.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_cherry_lid_after
+wait 24
+run tp @s 6.5 -60 1.6 0 40
+wait 10
+aim 6.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 6.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_crimson_lid_after
+wait 24
+run tp @s 9.5 -60 1.6 0 40
+wait 10
+aim 9.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 9.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_warped_lid_after
+wait 24
+run tp @s 12.5 -60 1.6 0 40
+wait 10
+aim 12.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 12.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_spruce_lid_after
+wait 24
+film stop
+heard minecraft:block.chest.open
+heard extrachests:block.bamboo_chest.open
+heard extrachests:block.bamboo_chest.close
+heard extrachests:block.cherry_chest.open
+heard extrachests:block.nether_wood_chest.open
+heard extrachests:block.nether_wood_chest.close
+hud on
+# ---------- 2. real breaking in survival: takes time now (hardness 2.5) and sounds like bamboo
+run setblock 20 -60 3 extrachests:bamboo_chest[facing=south]
+run tp @s 20.5 -60 1.2 0 40
+run gamemode survival
+wait 10
+aim 20.5 -59.5 3.5
+sounds clear
+hold left
+wait 20
+release left
+wait 5
+expect net.vg.extrachests.playtest.FeelHooks#props 20 -60 3 2.5 bamboo_wood
+hold left
+wait 110
+release left
+wait 20
+heard minecraft:block.bamboo_wood.break
+# walk over the drop to pick it up
+run tp @s 20.5 -60 3.5
+wait 30
+expectinv extrachests:bamboo_chest
+# ---------- 3. furnace fuel by real clicks: spruce chest burns 300 ticks, crimson chest is refused
+run gamemode creative
+run clear @s
+run setblock 30 -60 3 minecraft:furnace[facing=north]
+run give @s minecraft:raw_iron 4
+run give @s extrachests:spruce_chest 1
+run give @s extrachests:crimson_chest 1
+run tp @s 30.5 -60 1.2 0 40
+wait 10
+aim 30.5 -59.5 3.5
+tap key.use
+wait 10
+expectscreen FurnaceScreen
+click left @item minecraft:raw_iron from 3
+click left @slot 0
+click left @item extrachests:crimson_chest from 3
+click left @slot 1
+wait 5
+expectslot 1 empty
+move 60 60
+wait 2
+screenshot 03_crimson_not_fuel
+click left @slot 3
+click left @item extrachests:spruce_chest from 3
+click left @slot 1
+wait 10
+expect net.vg.extrachests.playtest.FeelHooks#furnaceLit 30 -60 3 yes
+expect net.vg.extrachests.playtest.FeelHooks#furnaceBurnTime 30 -60 3 300
+screenshot 04_spruce_chest_fuel
+screen close
+wait 5
+# ---------- 4. trapped chest powers a lamp while a player has it open
+run setblock 40 -60 3 extrachests:mangrove_trapped_chest[facing=south]
+run setblock 41 -60 3 minecraft:redstone_lamp
+run tp @s 40.5 -60 1.2 0 40
+wait 10
+expect net.vg.extrachests.playtest.FeelHooks#lampLit 41 -60 3 no
+aim 40.5 -59.5 3.5
+tap key.use
+wait 10
+expect net.vg.extrachests.playtest.FeelHooks#lampLit 41 -60 3 yes
+hud off
+press escape
+screenshot 05_trapped_lamp_lit
+hud on
+wait 15
+expect net.vg.extrachests.playtest.FeelHooks#lampLit 41 -60 3 no
+# ---------- 5. comparators read every wood's chest and trapped chest (14 of 27 stacks -> 8)
+run setblock 0 -60 10 extrachests:spruce_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 0 -60 11 minecraft:comparator[facing=north]
+run setblock 0 -60 12 minecraft:redstone_wire
+run setblock 2 -60 10 extrachests:spruce_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 2 -60 11 minecraft:comparator[facing=north]
+run setblock 2 -60 12 minecraft:redstone_wire
+run setblock 4 -60 10 extrachests:acacia_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 4 -60 11 minecraft:comparator[facing=north]
+run setblock 4 -60 12 minecraft:redstone_wire
+run setblock 6 -60 10 extrachests:acacia_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 6 -60 11 minecraft:comparator[facing=north]
+run setblock 6 -60 12 minecraft:redstone_wire
+run setblock 8 -60 10 extrachests:birch_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 8 -60 11 minecraft:comparator[facing=north]
+run setblock 8 -60 12 minecraft:redstone_wire
+run setblock 10 -60 10 extrachests:birch_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 10 -60 11 minecraft:comparator[facing=north]
+run setblock 10 -60 12 minecraft:redstone_wire
+run setblock 12 -60 10 extrachests:jungle_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 12 -60 11 minecraft:comparator[facing=north]
+run setblock 12 -60 12 minecraft:redstone_wire
+run setblock 14 -60 10 extrachests:jungle_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 14 -60 11 minecraft:comparator[facing=north]
+run setblock 14 -60 12 minecraft:redstone_wire
+run setblock 16 -60 10 extrachests:bamboo_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 16 -60 11 minecraft:comparator[facing=north]
+run setblock 16 -60 12 minecraft:redstone_wire
+run setblock 18 -60 10 extrachests:bamboo_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 18 -60 11 minecraft:comparator[facing=north]
+run setblock 18 -60 12 minecraft:redstone_wire
+run setblock 20 -60 10 extrachests:cherry_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 20 -60 11 minecraft:comparator[facing=north]
+run setblock 20 -60 12 minecraft:redstone_wire
+run setblock 22 -60 10 extrachests:cherry_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 22 -60 11 minecraft:comparator[facing=north]
+run setblock 22 -60 12 minecraft:redstone_wire
+run setblock 24 -60 10 extrachests:crimson_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 24 -60 11 minecraft:comparator[facing=north]
+run setblock 24 -60 12 minecraft:redstone_wire
+run setblock 26 -60 10 extrachests:crimson_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 26 -60 11 minecraft:comparator[facing=north]
+run setblock 26 -60 12 minecraft:redstone_wire
+run setblock 28 -60 10 extrachests:dark_oak_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 28 -60 11 minecraft:comparator[facing=north]
+run setblock 28 -60 12 minecraft:redstone_wire
+run setblock 30 -60 10 extrachests:dark_oak_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 30 -60 11 minecraft:comparator[facing=north]
+run setblock 30 -60 12 minecraft:redstone_wire
+run setblock 32 -60 10 extrachests:mangrove_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 32 -60 11 minecraft:comparator[facing=north]
+run setblock 32 -60 12 minecraft:redstone_wire
+run setblock 34 -60 10 extrachests:mangrove_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 34 -60 11 minecraft:comparator[facing=north]
+run setblock 34 -60 12 minecraft:redstone_wire
+run setblock 36 -60 10 extrachests:pale_oak_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 36 -60 11 minecraft:comparator[facing=north]
+run setblock 36 -60 12 minecraft:redstone_wire
+run setblock 38 -60 10 extrachests:pale_oak_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 38 -60 11 minecraft:comparator[facing=north]
+run setblock 38 -60 12 minecraft:redstone_wire
+run setblock 40 -60 10 extrachests:warped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 40 -60 11 minecraft:comparator[facing=north]
+run setblock 40 -60 12 minecraft:redstone_wire
+run setblock 42 -60 10 extrachests:warped_trapped_chest[facing=south]{Items:[{Slot:0b,id:"minecraft:cobblestone",count:64},{Slot:1b,id:"minecraft:cobblestone",count:64},{Slot:2b,id:"minecraft:cobblestone",count:64},{Slot:3b,id:"minecraft:cobblestone",count:64},{Slot:4b,id:"minecraft:cobblestone",count:64},{Slot:5b,id:"minecraft:cobblestone",count:64},{Slot:6b,id:"minecraft:cobblestone",count:64},{Slot:7b,id:"minecraft:cobblestone",count:64},{Slot:8b,id:"minecraft:cobblestone",count:64},{Slot:9b,id:"minecraft:cobblestone",count:64},{Slot:10b,id:"minecraft:cobblestone",count:64},{Slot:11b,id:"minecraft:cobblestone",count:64},{Slot:12b,id:"minecraft:cobblestone",count:64},{Slot:13b,id:"minecraft:cobblestone",count:64}]}
+run setblock 42 -60 11 minecraft:comparator[facing=north]
+run setblock 42 -60 12 minecraft:redstone_wire
+wait 20
+expect net.vg.extrachests.playtest.FeelHooks#comparatorRow 0 42 -60 11 8
+hud off
+run tp @s 21 -56 19 180 28
+wait 20
+screenshot 06_comparator_row
+hud on
+# ---------- 6. hoppers and hopper minecarts
+run setblock 0 -60 20 minecraft:hopper
+run setblock 0 -59 20 extrachests:birch_chest[facing=south]
+run item replace block 0 -59 20 container.0 with minecraft:diamond 3
+run setblock 3 -59 20 minecraft:hopper[facing=down]
+run setblock 3 -60 20 extrachests:acacia_trapped_chest[facing=south]
+run item replace block 3 -59 20 container.0 with minecraft:emerald 3
+run setblock 6 -60 20 minecraft:rail
+run setblock 6 -59 20 extrachests:cherry_chest[facing=south]
+run item replace block 6 -59 20 container.0 with minecraft:gold_ingot 3
+run summon minecraft:hopper_minecart 6.5 -60 20.5
+wait 100
+expect net.vg.extrachests.playtest.MinecartHooks#blockHas 0 -60 20 minecraft:diamond
+expect net.vg.extrachests.playtest.MinecartHooks#blockHas 3 -60 20 minecraft:emerald
+expect net.vg.extrachests.playtest.MinecartHooks#cartHas minecraft:hopper_minecart 6 -60 20 minecraft:gold_ingot
+# ---------- 7. chest minecart on a detector rail: comparator reads it
+run setblock 10 -60 20 minecraft:detector_rail
+run setblock 11 -60 20 minecraft:comparator[facing=west]
+run summon extrachests:mangrove_chest_minecart 10.5 -60 20.5
+wait 5
+server net.vg.extrachests.playtest.MinecartHooks#putInCart extrachests:mangrove_chest_minecart 10 -60 20 minecraft:gold_ingot 64
+wait 20
+expect net.vg.extrachests.playtest.FeelHooks#comparator 11 -60 20 1
+# ---------- 8. breaking a chest boat and a chest minecart by hand drops the right item
+run kill @e[type=item]
+run clear @s
+run summon extrachests:oak_spruce_chest_boat 20.5 -60 20.5
+run setblock 26 -60 20 minecraft:rail
+run summon extrachests:birch_chest_minecart 26.5 -60 20.5
+run gamemode survival
+run tp @s 20.5 -60 18.2 0 30
+wait 20
+aim @entity extrachests:oak_spruce_chest_boat 5
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+wait 20
+run tp @s 20.5 -60 20.5
+wait 30
+expectinv extrachests:oak_spruce_chest_boat
+run tp @s 26.5 -60 18.2 0 30
+wait 20
+aim @entity extrachests:birch_chest_minecart 5
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+click left
+wait 2
+wait 20
+run tp @s 26.5 -60 20.5
+wait 30
+expectinv extrachests:birch_chest_minecart
+run gamemode creative
+# ---------- 9. copper golem puts items into a spruce chest
+run setblock 300 -60 0 minecraft:copper_chest[facing=south]
+run item replace block 300 -60 0 container.0 with minecraft:cobblestone 16
+run setblock 304 -60 0 extrachests:spruce_chest[facing=south]
+run summon minecraft:copper_golem 302 -60 2
+run tp @s 302.5 -57 -5 0 30
+waitfor 3000 net.vg.extrachests.playtest.MinecartHooks#blockHas 304 -60 0 minecraft:cobblestone
+hud off
+run tp @s 304.5 -58.5 -3 0 30
+wait 5
+screenshot 07_golem_spruce_chest
+hud on
+run effect give @s minecraft:night_vision 9999 0 true
+# ---------- 9. village_taiga in taiga: spruce chests, vanilla loot
+run tp @s 700 -40 0
+wait 120
+run fillbiome 600 -64 -100 800 -20 100 minecraft:taiga
+wait 5
+run place structure minecraft:village_taiga 700 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 580 -120 820 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:spruce_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 09_village_taiga_chest
+hud on
+tap key.use
+wait 15
+screenshot 09_village_taiga_loot
+screen close
+wait 5
+# ---------- 10. village_savanna in savanna: acacia chests, vanilla loot
+run tp @s 1100 -40 0
+wait 120
+run fillbiome 1000 -64 -100 1200 -20 100 minecraft:savanna
+wait 5
+run place structure minecraft:village_savanna 1100 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 980 -120 1220 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:acacia_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 10_village_savanna_chest
+hud on
+tap key.use
+wait 15
+screenshot 10_village_savanna_loot
+screen close
+wait 5
+# ---------- 11. jungle_pyramid in jungle: jungle chests, vanilla loot
+run tp @s 1500 -40 0
+wait 120
+run fillbiome 1460 -64 -40 1540 -20 40 minecraft:jungle
+wait 5
+run place structure minecraft:jungle_pyramid 1500 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 1440 -60 1560 60
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:jungle_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 11_jungle_pyramid_chest
+hud on
+tap key.use
+wait 15
+screenshot 11_jungle_pyramid_loot
+screen close
+wait 5
+quit

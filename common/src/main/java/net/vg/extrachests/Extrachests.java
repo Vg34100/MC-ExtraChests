@@ -1,12 +1,14 @@
 package net.vg.extrachests;
 
 import dev.architectury.registry.CreativeTabRegistry;
+import dev.architectury.registry.fuel.FuelRegistry;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.level.ItemLike;
 import net.vg.extrachests.registry.ModChestBoatRegistries;
 import net.vg.extrachests.registry.ModChestRegistries;
 import net.vg.extrachests.registry.ModMinecartRegistries;
+import net.vg.extrachests.registry.ModSounds;
 
 public final class Extrachests {
     public static final String MOD_ID = "extrachests";
@@ -16,6 +18,7 @@ public final class Extrachests {
         ModChestRegistries.registerAll();
         ModChestBoatRegistries.registerAll();
         ModMinecartRegistries.registerAll();
+        ModSounds.registerAll();
 
     }
 
@@ -23,6 +26,15 @@ public final class Extrachests {
         // Register creative tab items after everything is initialized
         registerCreativeTabItems();
         ModMinecartRegistries.registerDispenserBehaviors();
+        registerFuel();
+    }
+
+    /** Wooden chests burn for 300 ticks like vanilla's; crimson and warped ones don't burn, like their planks. */
+    private static void registerFuel() {
+        java.util.List<ItemLike> fuel = new java.util.ArrayList<>();
+        ModChestRegistries.chestBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get()); });
+        ModChestRegistries.trappedBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get()); });
+        FuelRegistry.register(300, fuel.toArray(ItemLike[]::new));
     }
 
     private static void registerCreativeTabItems() {
