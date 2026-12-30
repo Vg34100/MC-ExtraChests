@@ -129,16 +129,19 @@ public final class FeelHooks {
     public static boolean furnaceBurnTime(Minecraft mc, String args) {
         String[] a = args.trim().split("\\s+");
         BlockEntity be = blockEntity(mc, pos(a, 0));
-        try {
-            var f = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.class.getDeclaredField("litTotalTime");
-            f.setAccessible(true);
-            int total = ((Number) f.get(be)).intValue();
-            Playtest.note("furnace burn time " + total);
-            return total == Integer.parseInt(a[3]);
-        } catch (ReflectiveOperationException e) {
-            Playtest.note("furnace burn time unreadable: " + e);
-            return false;
+        // litTotalTime from 1.21.2, litDuration before.
+        for (String name : new String[]{"litTotalTime", "litDuration"}) {
+            try {
+                var f = net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity.class.getDeclaredField(name);
+                f.setAccessible(true);
+                int total = ((Number) f.get(be)).intValue();
+                Playtest.note("furnace burn time " + total);
+                return total == Integer.parseInt(a[3]);
+            } catch (ReflectiveOperationException ignored) {
+            }
         }
+        Playtest.note("furnace burn time unreadable");
+        return false;
     }
 
     // ---- structures -------------------------------------------------------------------------
@@ -146,26 +149,39 @@ public final class FeelHooks {
     private static final Map<String, Integer> found = new TreeMap<>();
     private static final Map<String, String> loot = new TreeMap<>();
     private static volatile BlockPos firstMod;
+    private static volatile BlockPos firstAny;
+    private static volatile BlockPos shown;
+    private static final java.util.List<BlockPos> modChests = new java.util.concurrent.CopyOnWriteArrayList<>();
+    private static final java.util.List<BlockPos> anyChests = new java.util.concurrent.CopyOnWriteArrayList<>();
 
-    /** "x1 z1 x2 z2": server side, count the chest blocks in that area (y -64..40) and keep their loot tables. */
+    /** "x1 z1 x2 z2 [y1 y2]": server side, count the chest blocks in that area (y -64..40 by default) and keep their loot tables. */
     public static void scanChests(ServerPlayer player, String args) {
         String[] a = args.trim().split("\\s+");
         int x1 = Integer.parseInt(a[0]), z1 = Integer.parseInt(a[1]), x2 = Integer.parseInt(a[2]), z2 = Integer.parseInt(a[3]);
+        int y1 = a.length > 5 ? Integer.parseInt(a[4]) : -64, y2 = a.length > 5 ? Integer.parseInt(a[5]) : 40;
         ServerLevel level = (ServerLevel) player.level();
         found.clear();
         loot.clear();
         firstMod = null;
+        firstAny = null;
+        shown = null;
+        modChests.clear();
+        anyChests.clear();
         BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
-        for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) for (int y = -64; y <= 40; y++) {
+        for (int x = x1; x <= x2; x++) for (int z = z1; z <= z2; z++) for (int y = y1; y <= y2; y++) {
             at.set(x, y, z);
             BlockState s = level.getBlockState(at);
             if (!(s.getBlock() instanceof ChestBlock)) continue;
             String id = blockId(s);
+            // optional 7th arg: only chests whose loot table contains it (skips natural structures nearby)
+            if (a.length > 6 && !(level.getBlockEntity(at) instanceof ChestBlockEntity c && String.valueOf(lootTable(c)).contains(a[6]))) continue;
             found.merge(id, 1, Integer::sum);
             if (level.getBlockEntity(at) instanceof ChestBlockEntity chest) {
                 loot.put(at.toShortString(), id + " loot " + lootTable(chest));
             }
             if (id.startsWith("extrachests:") && firstMod == null) firstMod = at.immutable();
+            if (firstAny == null) firstAny = at.immutable();
+            (id.startsWith("extrachests:") ? modChests : anyChests).add(at.immutable());
         }
         Playtest.note("chests in " + args.trim() + ": " + found);
         loot.forEach((p, l) -> Playtest.note("  " + p + " " + l));
@@ -190,39 +206,74 @@ public final class FeelHooks {
         return ok;
     }
 
+    /** "": the last scan found only vanilla minecraft:chest blocks (biomes without a local wood). */
+    public static boolean chestsVanilla(Minecraft mc, String args) {
+        boolean ok = found.getOrDefault("minecraft:chest", 0) > 0
+                && found.keySet().stream().noneMatch(id -> id.startsWith("extrachests:"));
+        Playtest.note("chestsVanilla: " + found);
+        return ok;
+    }
+
     /** Every chest the last scan found still has a vanilla loot table. */
     public static boolean lootIntact(Minecraft mc, String args) {
-        boolean ok = !loot.isEmpty() && loot.values().stream().allMatch(l -> l.contains("minecraft:chests/"));
+        // "decor": the structure also has vanilla's empty decoration chests (mansion storage rooms), so chests
+        // without a loot table are fine as long as some chest kept its loot.
+        boolean decor = args.trim().equals("decor");
+        java.util.List<String> tables = loot.values().stream().filter(l -> !decor || !l.endsWith(" loot null")).toList();
+        boolean ok = !tables.isEmpty() && tables.stream().allMatch(l -> l.contains("minecraft:chests/"));
         Playtest.note("loot intact: " + ok);
         return ok;
     }
 
-    /** "": stand next to the first mod chest the last scan found, looking at it. */
+    /** "": stand where the camera sees a scanned chest (mod chests first), in front of it if possible. */
     public static void standAtChest(ServerPlayer player, String args) { // playtest-allow: setup: camera placement next to a generated chest
-        BlockPos c = firstMod;
-        if (c == null) {
-            Playtest.note("standAtChest: no mod chest found");
-            return;
-        }
-        // Find a free 2-high spot around the chest.
         ServerLevel level = (ServerLevel) player.level();
-        int[][] offsets = {{0, 3}, {3, 0}, {0, -3}, {-3, 0}, {0, 2}, {2, 0}, {0, -2}, {-2, 0}, {1, 1}, {-1, 1}, {1, -1}, {-1, -1}, {0, 1}, {1, 0}, {0, -1}, {-1, 0}};
-        for (int[] o : offsets) {
-            BlockPos feet = c.offset(o[0], 0, o[1]);
-            if (level.getBlockState(feet).isAir() && level.getBlockState(feet.above()).isAir()
-                    && !level.getBlockState(feet.below()).isAir()) {
+        java.util.List<BlockPos> chests = new java.util.ArrayList<>(modChests);
+        chests.addAll(anyChests);
+        for (BlockPos c : chests) {
+            BlockState cs = level.getBlockState(c);
+            net.minecraft.core.Direction front = cs.hasProperty(ChestBlock.FACING) ? cs.getValue(ChestBlock.FACING) : net.minecraft.core.Direction.SOUTH;
+            java.util.List<BlockPos> spots = new java.util.ArrayList<>();
+            for (int d = 2; d <= 3; d++) for (int up = 0; up <= 1; up++) spots.add(c.relative(front, d).above(up));
+            for (int d = 2; d <= 3; d++) for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL)
+                for (int up = 0; up <= 1; up++) spots.add(c.relative(side, d).above(up));
+            for (BlockPos feet : spots) {
+                if (!level.getBlockState(feet).getCollisionShape(level, feet).isEmpty()
+                        || !level.getBlockState(feet.above()).getCollisionShape(level, feet.above()).isEmpty()
+                        || level.getBlockState(feet.below()).getCollisionShape(level, feet.below()).isEmpty()) continue;
+                if (!clearView(level, feet.getX() + 0.5, feet.getY() + 1.62, feet.getZ() + 0.5, c)) continue;
                 player.connection.teleport(feet.getX() + 0.5, feet.getY(), feet.getZ() + 0.5, 0, 30);
+                shown = c;
                 Playtest.note("standing at " + feet.toShortString() + " by chest " + c.toShortString());
                 return;
             }
         }
+        BlockPos c = firstMod != null ? firstMod : firstAny;
+        if (c == null) {
+            Playtest.note("standAtChest: no chest found");
+            return;
+        }
+        shown = c;
         player.connection.teleport(c.getX() + 0.5, c.getY() + 1, c.getZ() + 0.5, 0, 60);
         Playtest.note("standing on chest " + c.toShortString());
     }
 
+    /** Nothing solid between the eye and the chest's middle. */
+    private static boolean clearView(ServerLevel level, double x, double y, double z, BlockPos chest) {
+        double tx = chest.getX() + 0.5, ty = chest.getY() + 0.5, tz = chest.getZ() + 0.5;
+        int steps = 40;
+        for (int i = 1; i < steps; i++) {
+            double f = i / (double) steps;
+            BlockPos at = BlockPos.containing(x + (tx - x) * f, y + (ty - y) * f, z + (tz - z) * f);
+            if (at.equals(chest)) return true;
+            if (!level.getBlockState(at).getCollisionShape(level, at).isEmpty()) return false;
+        }
+        return true;
+    }
+
     /** "": the middle of the first mod chest the last scan found (for aim). */
     public static double[] chestCenter(Minecraft mc, String args) {
-        BlockPos c = firstMod;
+        BlockPos c = shown != null ? shown : firstMod != null ? firstMod : firstAny;
         return c == null ? null : new double[]{c.getX() + 0.5, c.getY() + 0.4, c.getZ() + 0.5};
     }
 }

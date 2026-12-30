@@ -5,6 +5,8 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.server.level.WorldGenRegion;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.Block;
@@ -69,6 +71,14 @@ public final class LocalWoodChests {
             if (other.getX() < pos.getX() || (other.getX() == pos.getX() && other.getZ() < pos.getZ())) sample = other;
         }
         if (!level.hasChunk(sample.getX() >> 4, sample.getZ() >> 4)) return null;
+        // In world generation only the chunk being generated and its direct neighbours can be read; templates also
+        // list chests in chunks further out (big structures like mansions), which are swapped when their own chunk is made.
+        if (level instanceof WorldGenRegion region) {
+            ChunkPos center = region.getCenter();
+            int dx = Math.abs((sample.getX() >> 4) - (center.getMinBlockX() >> 4));
+            int dz = Math.abs((sample.getZ() >> 4) - (center.getMinBlockZ() >> 4));
+            if (Math.max(dx, dz) > 1) return null;
+        }
         Holder<Biome> biome = level.getBiome(sample);
         WoodType wood = biome.unwrapKey().map(BIOMES::get).orElse(null);
         if (wood == null) return null;

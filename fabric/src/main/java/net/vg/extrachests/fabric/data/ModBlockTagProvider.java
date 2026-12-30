@@ -27,11 +27,14 @@ public class ModBlockTagProvider extends FabricTagsProvider<Block> {
         var wooden = builder(WOODEN_CHESTS);
         var trapped = builder(TRAPPED_CHESTS);
         var piglins = builder(BlockTags.GUARDED_BY_PIGLINS);
+        // Like minecraft:chest: features and ruined portal netherrack never overwrite a chest.
+        var protectedChests = builder(BlockTags.FEATURES_CANNOT_REPLACE);
         ModChestRegistries.chestBlocks().values().forEach(sup -> {
             var key = BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow();
             axe.add(key);
             wooden.add(key);
             piglins.add(key);
+            protectedChests.add(key);
         });
         ModChestRegistries.trappedBlocks().values().forEach(sup -> {
             var key = BuiltInRegistries.BLOCK.getResourceKey(sup.get()).orElseThrow();
