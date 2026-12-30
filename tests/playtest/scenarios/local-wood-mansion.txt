@@ -1,0 +1,53 @@
+# Local wood chests in a woodland mansion and swamp ruined portals, every version. These need real terrain (a mansion
+# only places on ground at y 60 or higher, swamp portals sit partly buried), so this uses a normal world, not the flat one.
+world normal 42
+wait 200
+run time set noon
+run weather clear
+run gamerule max_block_modifications 50000000
+run gamerule commandModificationBlockLimit 50000000
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run effect give @s minecraft:night_vision 99999 0 true
+# ---------- mansion_dark_forest: minecraft:mansion in minecraft:dark_forest -> extrachests:dark_oak_chest
+run tp @s 4100 140 0
+wait 200
+run fillbiome 3990 -64 -110 4210 200 110 minecraft:dark_forest
+wait 5
+run place structure minecraft:mansion 4100 80 0
+wait 60
+# only the mansion itself: seed 42 has a shipwreck and an ocean ruin just south of it (z 86 to 103), which keep oak
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4030 -70 4170 70 40 200
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:dark_oak_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact decor
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot mansion_dark_forest
+hud on
+# ---------- ruined_portal_mangrove: three minecraft:ruined_portal_swamp in mangrove_swamp -> extrachests:mangrove_chest
+# (a ruined portal does not always land where /place puts it, so three are placed and the whole area is scanned)
+run tp @s 3600 140 0
+wait 200
+run fillbiome 3480 -64 -120 3720 200 120 minecraft:mangrove_swamp
+wait 5
+run place structure minecraft:ruined_portal_swamp 3560 70 -40
+wait 20
+run place structure minecraft:ruined_portal_swamp 3640 70 40
+wait 20
+run place structure minecraft:ruined_portal_swamp 3600 70 0
+wait 60
+# only ruined portal chests: in seed 42 this spot is ocean with natural ocean ruins, and the portals may sit low
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3480 -120 3720 120 -20 200 ruined_portal
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:mangrove_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot ruined_portal_mangrove
+hud on
+quit

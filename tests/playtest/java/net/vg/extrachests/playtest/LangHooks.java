@@ -18,6 +18,11 @@ public final class LangHooks {
 
     /** expect ...#ready CODE : true once CODE is selected and the resource reload overlay is gone. */
     public static boolean ready(Minecraft mc, String args) {
-        return mc.getOverlay() == null && args.trim().equals(mc.getLanguageManager().getSelected());
+        //#if >=26.3
+        //boolean loading = mc.gui.overlay() != null;
+        //#else
+        boolean loading = mc.getOverlay() != null;
+        //#endif
+        return !loading && args.trim().equals(mc.getLanguageManager().getSelected());
     }
 }

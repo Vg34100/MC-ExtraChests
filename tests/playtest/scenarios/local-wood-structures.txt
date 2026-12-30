@@ -1,0 +1,165 @@
+# Local wood chests in real structures, every version: each structure is placed in a biome (fillbiome first),
+# then the chests in it are scanned. Mapped biomes give that wood, unmapped ones (plains, ocean) keep oak.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule max_block_modifications 50000000
+run gamerule commandModificationBlockLimit 50000000
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run effect give @s minecraft:night_vision 99999 0 true
+# ---------- village_taiga: minecraft:village_taiga in minecraft:taiga -> extrachests:spruce_chest
+run tp @s 600 -40 0
+wait 120
+run fillbiome 480 -64 -120 720 200 120 minecraft:taiga
+wait 5
+run place structure minecraft:village_taiga 600 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 480 -120 720 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:spruce_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot village_taiga
+hud on
+# ---------- village_snowy: minecraft:village_snowy in minecraft:snowy_plains -> extrachests:spruce_chest
+run tp @s 1100 -40 0
+wait 120
+run fillbiome 980 -64 -120 1220 200 120 minecraft:snowy_plains
+wait 5
+run place structure minecraft:village_snowy 1100 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 980 -120 1220 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:spruce_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot village_snowy
+hud on
+# ---------- village_savanna: minecraft:village_savanna in minecraft:savanna -> extrachests:acacia_chest
+run tp @s 1600 -40 0
+wait 120
+run fillbiome 1480 -64 -120 1720 200 120 minecraft:savanna
+wait 5
+run place structure minecraft:village_savanna 1600 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 1480 -120 1720 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:acacia_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot village_savanna
+hud on
+# ---------- village_plains: minecraft:village_plains in minecraft:plains -> vanilla oak chest
+run tp @s 2100 -40 0
+wait 120
+run fillbiome 1980 -64 -120 2220 200 120 minecraft:plains
+wait 5
+run place structure minecraft:village_plains 2100 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 1980 -120 2220 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsVanilla
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot village_plains
+hud on
+# ---------- outpost_cherry: minecraft:pillager_outpost in minecraft:cherry_grove -> extrachests:cherry_chest
+run tp @s 2600 -40 0
+wait 120
+run fillbiome 2520 -64 -80 2680 200 80 minecraft:cherry_grove
+wait 5
+run place structure minecraft:pillager_outpost 2600 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 2520 -80 2680 80
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:cherry_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot outpost_cherry
+hud on
+tap key.use
+wait 15
+screenshot outpost_cherry_loot
+screen close
+wait 5
+# ---------- jungle_temple_bamboo: minecraft:jungle_pyramid in minecraft:bamboo_jungle -> extrachests:bamboo_chest
+run tp @s 3100 -40 0
+wait 120
+run fillbiome 3040 -64 -60 3160 200 60 minecraft:bamboo_jungle
+wait 5
+run place structure minecraft:jungle_pyramid 3100 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3040 -60 3160 60
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:bamboo_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot jungle_temple_bamboo
+hud on
+tap key.use
+wait 15
+screenshot jungle_temple_bamboo_loot
+screen close
+wait 5
+# mansion is in local-wood-mansion.txt: vanilla only places it on ground at y 60 or higher, so it needs a normal world
+# ---------- shipwreck_ocean: minecraft:shipwreck in minecraft:ocean -> vanilla oak chest
+run tp @s 4600 -40 0
+wait 120
+run fillbiome 4540 -64 -60 4660 200 60 minecraft:ocean
+wait 5
+run place structure minecraft:shipwreck 4600 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4540 -60 4660 60
+expect net.vg.extrachests.playtest.FeelHooks#chestsVanilla
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot shipwreck_ocean
+hud on
+# ---------- bastion_crimson: minecraft:bastion_remnant in crimson_forest (nether) -> extrachests:crimson_chest
+run execute in minecraft:the_nether run tp @s 4000 100 0
+wait 160
+run fillbiome 3920 0 -80 4080 127 80 minecraft:crimson_forest
+wait 5
+run place structure minecraft:bastion_remnant 4000 33 0
+wait 80
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3920 -80 4080 80 0 127
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:crimson_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot bastion_crimson
+hud on
+tap key.use
+wait 15
+screenshot bastion_crimson_loot
+screen close
+wait 5
+# ruined portal is in local-wood-mansion.txt: swamp portals sit partly buried, so at y -60 the chest ends up below the world
+quit
