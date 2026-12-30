@@ -30,10 +30,11 @@ public final class Extrachests {
     }
 
     /** Wooden chests burn for 300 ticks like vanilla's; crimson and warped ones don't burn, like their planks. */
+    // Items, not blocks: on Forge/NeoForge Architectury keys fuel by the exact object given and looks up the stack's item.
     private static void registerFuel() {
         java.util.List<ItemLike> fuel = new java.util.ArrayList<>();
-        ModChestRegistries.chestBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get()); });
-        ModChestRegistries.trappedBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get()); });
+        ModChestRegistries.chestBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get().asItem()); });
+        ModChestRegistries.trappedBlocks().forEach((wood, block) -> { if (!wood.isNetherWood()) fuel.add(block.get().asItem()); });
         FuelRegistry.register(300, fuel.toArray(ItemLike[]::new));
     }
 
