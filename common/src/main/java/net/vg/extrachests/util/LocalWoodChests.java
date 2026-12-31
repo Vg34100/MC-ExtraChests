@@ -3,8 +3,6 @@ package net.vg.extrachests.util;
 import dev.architectury.registry.registries.RegistrySupplier;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.LevelReader;
@@ -16,10 +14,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.ChestType;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructurePlaceSettings;
 import net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate;
+import net.vg.extrachests.config.ExtraChestsConfig;
 import net.vg.extrachests.registry.ModChestRegistries;
 
 import java.util.ArrayList;
-import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -32,31 +30,31 @@ import java.util.Map;
 public final class LocalWoodChests {
     private LocalWoodChests() {}
 
-    private static final ThreadLocal<int[]> GENERATING = ThreadLocal.withInitial(() -> new int[1]);
-    private static final Map<ResourceKey<Biome>, WoodType> BIOMES = new LinkedHashMap<>();
+    // Ids of the structures being placed on this thread ("" when unknown), innermost last.
+    private static final ThreadLocal<java.util.ArrayDeque<String>> GENERATING = ThreadLocal.withInitial(java.util.ArrayDeque::new);
+    // Biome to wood map: structures.biome_woods in config/extrachests.properties.
 
-    static {
-        biome(WoodType.SPRUCE, "taiga", "snowy_taiga", "old_growth_pine_taiga", "old_growth_spruce_taiga",
-                "snowy_plains", "ice_spikes", "grove", "snowy_slopes", "windswept_forest");
-        biome(WoodType.BIRCH, "birch_forest", "old_growth_birch_forest");
-        biome(WoodType.JUNGLE, "jungle", "sparse_jungle");
-        biome(WoodType.BAMBOO, "bamboo_jungle");
-        biome(WoodType.ACACIA, "savanna", "savanna_plateau", "windswept_savanna");
-        biome(WoodType.DARK_OAK, "dark_forest");
-        biome(WoodType.PALE_OAK, "pale_garden");
-        biome(WoodType.MANGROVE, "mangrove_swamp");
-        biome(WoodType.CHERRY, "cherry_grove");
-        biome(WoodType.CRIMSON, "crimson_forest");
-        biome(WoodType.WARPED, "warped_forest");
+    public static void startStructure(String id) { GENERATING.get().addLast(id == null ? "" : id); }
+    public static void endStructure() { java.util.ArrayDeque<String> stack = GENERATING.get(); if (!stack.isEmpty()) stack.removeLast(); }
+    public static boolean generating() { return !GENERATING.get().isEmpty(); }
+    /** Id of the structure being placed ("minecraft:village_taiga"), "" if unknown, null outside structures. */
+    public static String structure() { return GENERATING.get().peekLast(); }
+
+    /** Structure id from the level's registries, or "" if it isn't registered. */
+    public static String structureId(net.minecraft.world.level.WorldGenLevel level,
+                                     net.minecraft.world.level.levelgen.structure.Structure structure) {
+        try {
+            Object key = level.registryAccess().lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE).getKey(structure);
+            return key == null ? "" : key.toString();
+        } catch (RuntimeException e) {
+            return "";
+        }
     }
 
-    private static void biome(WoodType wood, String... names) {
-        for (String name : names) BIOMES.put(ResourceKey.create(Registries.BIOME, Identifier.of("minecraft", name)), wood);
+    /** True while placing a structure the config doesn't want touched. */
+    private static boolean skipped() {
+        return !ExtraChestsConfig.get(ExtraChestsConfig.LOCAL_WOOD) || ExtraChestsConfig.blacklisted(structure());
     }
-
-    public static void startStructure() { GENERATING.get()[0]++; }
-    public static void endStructure() { int[] depth = GENERATING.get(); if (depth[0] > 0) depth[0]--; }
-    public static boolean generating() { return GENERATING.get()[0] > 0; }
 
     /**
      * The wood for a chest with this (already rotated) state at this spot, or null to keep vanilla's.
@@ -64,7 +62,7 @@ public final class LocalWoodChests {
      * the generating region can't read are left alone (that chest is placed with its own chunk).
      */
     public static WoodType woodAt(LevelReader level, BlockPos pos, BlockState placed) {
-        if (!generating()) return null;
+        if (!generating() || skipped()) return null;
         BlockPos sample = pos;
         if (placed.hasProperty(ChestBlock.TYPE) && placed.getValue(ChestBlock.TYPE) != ChestType.SINGLE) {
             BlockPos other = pos.relative(ChestBlock.getConnectedDirection(placed));
@@ -79,9 +77,20 @@ public final class LocalWoodChests {
             int dz = Math.abs((sample.getZ() >> 4) - (center.getMinBlockZ() >> 4));
             if (Math.max(dx, dz) > 1) return null;
         }
+        if ("minecraft:mineshaft_mesa".equals(structure())) return available(WoodType.DARK_OAK);
+        return biomeWood(level, sample);
+    }
+
+    /** The configured wood of the biome at this spot, or null. */
+    public static WoodType biomeWood(LevelReader level, BlockPos sample) {
         Holder<Biome> biome = level.getBiome(sample);
-        WoodType wood = biome.unwrapKey().map(BIOMES::get).orElse(null);
-        if (wood == null) return null;
+        WoodType wood = biome.unwrapKey().map(key -> ExtraChestsConfig.biomeWoods().get(key.identifier().toString())).orElse(null);
+        return available(wood);
+    }
+
+    /** The wood if this version has its chest and the config allows it, else null. */
+    public static WoodType available(WoodType wood) {
+        if (wood == null || !ExtraChestsConfig.chestEnabled(wood)) return null;
         // Woods this version doesn't have (pale oak before 1.21.4) keep the vanilla chest.
         return ModChestRegistries.chestBlocks().containsKey(wood) ? wood : null;
     }
@@ -104,18 +113,73 @@ public final class LocalWoodChests {
     /** Template blocks after the processors ran (positions in the world, states not yet rotated). */
     public static List<StructureTemplate.StructureBlockInfo> swap(LevelReader level, StructurePlaceSettings settings,
                                                                   List<StructureTemplate.StructureBlockInfo> infos) {
-        if (infos == null || infos.isEmpty() || !generating()) return infos;
+        if (infos == null || infos.isEmpty() || !generating() || skipped()) return infos;
+        String id = structure();
+        boolean wreck = id != null && id.startsWith("minecraft:shipwreck") && ExtraChestsConfig.get(ExtraChestsConfig.SHIPWRECKS);
         List<StructureTemplate.StructureBlockInfo> out = null;
         for (int i = 0; i < infos.size(); i++) {
             StructureTemplate.StructureBlockInfo info = infos.get(i);
             BlockState state = info.state();
             if (!state.is(Blocks.CHEST) && !state.is(Blocks.TRAPPED_CHEST)) continue;
+            StructureVehicles.dockBoat(level, info.pos(), info.nbt());
             BlockState placed = state.mirror(settings.getMirror()).rotate(settings.getRotation());
-            WoodType wood = woodAt(level, info.pos(), placed);
+            WoodType wood;
+            if (wreck) {
+                // Shipwrecks sit in oceans and beaches: use the wood the wreck is built from (oak keeps the vanilla chest).
+                if (!readable(level, info.pos())) continue;
+                wood = available(wreckWood(infos, info.pos()));
+            } else {
+                wood = woodAt(level, info.pos(), placed);
+            }
             if (wood == null) continue;
             if (out == null) out = new ArrayList<>(infos);
             out.set(i, new StructureTemplate.StructureBlockInfo(info.pos(), swap(state, wood), info.nbt()));
         }
         return out == null ? infos : out;
+    }
+
+    /** Inside the chunks this generation step may read and write. */
+    public static boolean writable(LevelReader level, BlockPos pos) {
+        return readable(level, pos);
+    }
+
+    private static boolean readable(LevelReader level, BlockPos pos) {
+        if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) return false;
+        if (level instanceof WorldGenRegion region) {
+            ChunkPos center = region.getCenter();
+            int dx = Math.abs((pos.getX() >> 4) - (center.getMinBlockX() >> 4));
+            int dz = Math.abs((pos.getZ() >> 4) - (center.getMinBlockZ() >> 4));
+            return Math.max(dx, dz) <= 1;
+        }
+        return true;
+    }
+
+    /** Wood of the nearest planks, logs, stairs, slabs, fences or trapdoors in the wreck's template. */
+    private static WoodType wreckWood(List<StructureTemplate.StructureBlockInfo> infos, BlockPos chest) {
+        WoodType best = null;
+        double bestDistance = Double.MAX_VALUE;
+        for (StructureTemplate.StructureBlockInfo info : infos) {
+            String path = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(info.state().getBlock()).getPath();
+            WoodType wood = woodOfBlock(path);
+            if (wood == null) continue;
+            double distance = info.pos().distSqr(chest);
+            if (distance < bestDistance) {
+                bestDistance = distance;
+                best = wood;
+            }
+        }
+        return best == WoodType.OAK ? null : best;
+    }
+
+    private static final String[] WOOD_PARTS = {"_planks", "_log", "_wood", "_stairs", "_slab", "_fence", "_fence_gate", "_trapdoor", "_door"};
+
+    private static WoodType woodOfBlock(String path) {
+        if (path.startsWith("stripped_")) path = path.substring("stripped_".length());
+        for (String part : WOOD_PARTS) {
+            if (!path.endsWith(part)) continue;
+            String name = path.substring(0, path.length() - part.length());
+            for (WoodType wood : WoodType.values()) if (wood.getName().equals(name)) return wood;
+        }
+        return null;
     }
 }

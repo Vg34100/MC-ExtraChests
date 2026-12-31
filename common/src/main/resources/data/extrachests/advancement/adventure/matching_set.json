@@ -1,0 +1,123 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "extrachests:spruce_spruce_chest_boat"
+    },
+    "title": {
+      "translate": "advancements.extrachests.matching_set.title"
+    },
+    "description": {
+      "translate": "advancements.extrachests.matching_set.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "birch": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:birch_birch_chest_boat"
+          }
+        }
+      }
+    },
+    "spruce": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:spruce_spruce_chest_boat"
+          }
+        }
+      }
+    },
+    "jungle": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:jungle_jungle_chest_boat"
+          }
+        }
+      }
+    },
+    "acacia": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:acacia_acacia_chest_boat"
+          }
+        }
+      }
+    },
+    "dark_oak": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:dark_oak_dark_oak_chest_boat"
+          }
+        }
+      }
+    },
+    "mangrove": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:mangrove_mangrove_chest_boat"
+          }
+        }
+      }
+    },
+    "cherry": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:cherry_cherry_chest_boat"
+          }
+        }
+      }
+    },
+    "pale_oak": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:pale_oak_pale_oak_chest_boat"
+          }
+        }
+      }
+    },
+    "bamboo": {
+      "trigger": "minecraft:started_riding",
+      "conditions": {
+        "player": {
+          "vehicle": {
+            "type": "extrachests:bamboo_raft_bamboo_chest"
+          }
+        }
+      }
+    }
+  },
+  "requirements": [
+    [
+      "birch",
+      "spruce",
+      "jungle",
+      "acacia",
+      "dark_oak",
+      "mangrove",
+      "cherry",
+      "pale_oak",
+      "bamboo"
+    ]
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "extrachests:cherry_chest"
+    },
+    "title": {
+      "translate": "advancements.extrachests.every_wood.title"
+    },
+    "description": {
+      "translate": "advancements.extrachests.every_wood.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "oak_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:chest"
+          }
+        ]
+      }
+    },
+    "oak_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "minecraft:trapped_chest"
+          }
+        ]
+      }
+    },
+    "spruce_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:spruce_chest"
+          }
+        ]
+      }
+    },
+    "spruce_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:spruce_trapped_chest"
+          }
+        ]
+      }
+    },
+    "birch_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:birch_chest"
+          }
+        ]
+      }
+    },
+    "birch_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:birch_trapped_chest"
+          }
+        ]
+      }
+    },
+    "jungle_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:jungle_chest"
+          }
+        ]
+      }
+    },
+    "jungle_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:jungle_trapped_chest"
+          }
+        ]
+      }
+    },
+    "acacia_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:acacia_chest"
+          }
+        ]
+      }
+    },
+    "acacia_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:acacia_trapped_chest"
+          }
+        ]
+      }
+    },
+    "dark_oak_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:dark_oak_chest"
+          }
+        ]
+      }
+    },
+    "dark_oak_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:dark_oak_trapped_chest"
+          }
+        ]
+      }
+    },
+    "mangrove_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:mangrove_chest"
+          }
+        ]
+      }
+    },
+    "mangrove_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:mangrove_trapped_chest"
+          }
+        ]
+      }
+    },
+    "cherry_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:cherry_chest"
+          }
+        ]
+      }
+    },
+    "cherry_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:cherry_trapped_chest"
+          }
+        ]
+      }
+    },
+    "pale_oak_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:pale_oak_chest"
+          }
+        ]
+      }
+    },
+    "pale_oak_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:pale_oak_trapped_chest"
+          }
+        ]
+      }
+    },
+    "bamboo_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:bamboo_chest"
+          }
+        ]
+      }
+    },
+    "bamboo_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:bamboo_trapped_chest"
+          }
+        ]
+      }
+    },
+    "crimson_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:crimson_chest"
+          }
+        ]
+      }
+    },
+    "crimson_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:crimson_trapped_chest"
+          }
+        ]
+      }
+    },
+    "warped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:warped_chest"
+          }
+        ]
+      }
+    },
+    "warped_trapped_chest": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "extrachests:warped_trapped_chest"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "oak_chest",
+      "oak_trapped_chest"
+    ],
+    [
+      "spruce_chest",
+      "spruce_trapped_chest"
+    ],
+    [
+      "birch_chest",
+      "birch_trapped_chest"
+    ],
+    [
+      "jungle_chest",
+      "jungle_trapped_chest"
+    ],
+    [
+      "acacia_chest",
+      "acacia_trapped_chest"
+    ],
+    [
+      "dark_oak_chest",
+      "dark_oak_trapped_chest"
+    ],
+    [
+      "mangrove_chest",
+      "mangrove_trapped_chest"
+    ],
+    [
+      "cherry_chest",
+      "cherry_trapped_chest"
+    ],
+    [
+      "pale_oak_chest",
+      "pale_oak_trapped_chest"
+    ],
+    [
+      "bamboo_chest",
+      "bamboo_trapped_chest"
+    ],
+    [
+      "crimson_chest",
+      "crimson_trapped_chest"
+    ],
+    [
+      "warped_chest",
+      "warped_trapped_chest"
+    ]
+  ]
+}

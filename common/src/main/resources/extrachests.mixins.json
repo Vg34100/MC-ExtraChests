@@ -7,7 +7,12 @@
   ],
   "mixins": [
     "ChestBlockEntityMixin",
+    "ChestMenuMixin",
+    "MineshaftCorridorMixin",
+    "MonsterRoomFeatureMixin",
+    "RecipeManagerMixin",
     "CopperGolemAiMixin",
+    "CopperGolemSortMixin",
     "StructurePieceMixin",
     "StructureStartMixin",
     "StructureTemplateMixin"

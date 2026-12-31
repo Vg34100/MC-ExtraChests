@@ -62,7 +62,7 @@ public final class ModMinecartRegistries {
 
     private static void register(String id, RegistrySupplier<? extends EntityType<? extends AbstractMinecart>> type) {
         ENTITIES.put(id, type);
-        ITEMS_BY_ID.put(id, ITEMS.register(id, () -> new LegacyMinecartItem(type, ModProperties.item(id).stacksTo(1))));
+        ITEMS_BY_ID.put(id, ITEMS.register(id, () -> new LegacyMinecartItem(type, ModProperties.vehicleItem(id))));
     }
 
     public static void registerDispenserBehaviors() {

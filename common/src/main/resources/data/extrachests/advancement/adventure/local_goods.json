@@ -1,0 +1,23 @@
+{
+  "parent": "minecraft:adventure/root",
+  "display": {
+    "icon": {
+      "id": "extrachests:spruce_chest"
+    },
+    "title": {
+      "translate": "advancements.extrachests.local_goods.title"
+    },
+    "description": {
+      "translate": "advancements.extrachests.local_goods.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "opened": {
+      "trigger": "minecraft:impossible"
+    }
+  }
+}

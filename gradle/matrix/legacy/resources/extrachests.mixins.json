@@ -6,6 +6,10 @@
   "client": [],
   "mixins": [
     "ChestBlockEntityMixin",
+    "ChestMenuMixin",
+    "MineshaftCorridorMixin",
+    "MonsterRoomFeatureMixin",
+    "RecipeManagerMixin",
     "StructurePieceMixin",
     "StructureStartMixin",
     "StructureTemplateMixin"

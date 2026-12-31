@@ -15,6 +15,7 @@ public final class ExtrachestsNeoForge {
         if (FMLEnvironment.getDist().isClient()) {
             ExtraChestsNeoForgeClient client = new ExtraChestsNeoForgeClient();
             modEventBus.addListener(client::registerEntityRenderers);
+            ExtraChestsNeoForgeSettings.register(modContainer);
         }
     }
 

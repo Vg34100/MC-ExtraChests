@@ -157,7 +157,7 @@ public final class ModChestBoatRegistries {
         // ITEM (BoatItem spawns whatever type we made above)
         RegistrySupplier<Item> itemSup = ITEMS.register(id, () -> {
             EntityType<? extends AbstractBoat> et = ENTITY_BY_COMBO.get(key).get();
-            return new BoatItem(et, ModProperties.item(id).stacksTo(1));
+            return new BoatItem(et, ModProperties.vehicleItem(id));
         });
         ITEM_BY_COMBO.put(key, itemSup);
     }

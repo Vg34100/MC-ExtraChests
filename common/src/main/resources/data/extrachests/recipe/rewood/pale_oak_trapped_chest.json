@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "redstone",
+  "group": "rewood_trapped_chest",
+  "ingredients": [
+    "#extrachests:rewoodable_trapped_chests",
+    "minecraft:pale_oak_planks"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrachests:pale_oak_trapped_chest"
+  }
+}

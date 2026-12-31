@@ -25,7 +25,14 @@ public final class EnderChestBoatMenu {
                         return super.stillValid(viewer) && !boat.isRemoved()
                                 && viewer.position().closerThan(boat.position(), 8.0D);
                     }
+
+                    @Override
+                    public void removed(Player viewer) {
+                        super.removed(viewer);
+                        net.vg.extrachests.util.ChestFeel.vehicleLid(boat, false);
+                    }
                 }, TITLE));
+        net.vg.extrachests.util.ChestFeel.vehicleLid(boat, true);
         player.awardStat(Stats.OPEN_ENDERCHEST);
     }
 

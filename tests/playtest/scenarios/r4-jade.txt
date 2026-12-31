@@ -1,0 +1,37 @@
+# Round 4 Jade check (run with --gradle-arg -Pjade_dev=true): what Jade shows for a mod chest, a trapped chest,
+# a chest boat and a chest minecart. Real look direction; screenshots are judged by eye.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule spawn_mobs false
+run setblock 0 -60 3 extrachests:spruce_chest[facing=south]
+run setblock 3 -60 3 extrachests:cherry_trapped_chest[facing=south]
+run item replace block 0 -60 3 container.0 with minecraft:diamond 5
+run item replace block 0 -60 3 container.1 with minecraft:oak_log 12
+run fill -4 -61 8 8 -61 14 minecraft:water
+run summon extrachests:birch_warped_chest_boat 0.5 -60.4 10.5
+run setblock 6 -60 4 minecraft:rail
+run summon extrachests:crimson_chest_minecart 6.5 -60 4.5
+wait 20
+run tp @s 0.5 -60 1 0 40
+wait 10
+aim 0.5 -59.6 3.5
+wait 30
+screenshot 50_jade_chest
+run tp @s 3.5 -60 1 0 40
+wait 10
+aim 3.5 -59.6 3.5
+wait 30
+screenshot 51_jade_trapped
+run tp @s 0.5 -60 7.5 0 30
+wait 10
+aim 0.5 -60 10.5
+wait 30
+screenshot 52_jade_boat
+run tp @s 6.5 -60 2 0 40
+wait 10
+aim 6.5 -59.8 4.5
+wait 30
+screenshot 53_jade_minecart
+quit

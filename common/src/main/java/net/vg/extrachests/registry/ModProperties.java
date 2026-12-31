@@ -16,6 +16,16 @@ public final class ModProperties {
         return properties;
     }
 
+    /**
+     * Chest boat / raft / minecart item: stacks to 1; with a crimson or warped chest it survives fire
+     * and lava as a dropped item, like netherite, since those woods don't burn.
+     */
+    public static Item.Properties vehicleItem(String path) {
+        Item.Properties properties = item(path).stacksTo(1);
+        WoodType chest = net.vg.extrachests.config.EnabledContent.chestWoodOf(path);
+        return chest != null && chest.isNetherWood() ? properties.fireResistant() : properties;
+    }
+
     public static BlockBehaviour.Properties block(String path) {
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of();
         properties.setId(ResourceKey.create(Registries.BLOCK, Identifier.of(path)));

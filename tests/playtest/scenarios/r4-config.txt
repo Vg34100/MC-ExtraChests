@@ -1,0 +1,75 @@
+# Round 4 config: the settings screen (real clicks toggle and save), the file on disk, and the screen in
+# Spanish and Japanese with the new advancements and subtitles.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule spawn_mobs false
+expect net.vg.extrachests.playtest.R4Hooks#configHas client.lid_particles true
+expect net.vg.extrachests.playtest.R4Hooks#configHas structures.local_wood true
+client net.vg.extrachests.playtest.R4Hooks#openConfig
+wait 20
+buttons
+screenshot 30_config_screen
+move @button Lid Particles*
+wait 30
+screenshot 31_config_tooltip
+click left @button Lid Particles*
+wait 5
+click left @button Done
+wait 10
+expect net.vg.extrachests.playtest.R4Hooks#configHas client.lid_particles false
+client net.vg.extrachests.playtest.R4Hooks#openConfig
+wait 20
+scroll -10 @button Lid Particles*
+wait 10
+screenshot 32_config_woods
+scroll 10
+wait 5
+click left @button Lid Particles*
+wait 5
+click left @button Cancel
+wait 10
+expect net.vg.extrachests.playtest.R4Hooks#configHas client.lid_particles false
+client net.vg.extrachests.playtest.R4Hooks#openConfig
+wait 20
+click left @button Lid Particles*
+wait 5
+click left @button Done
+wait 10
+expect net.vg.extrachests.playtest.R4Hooks#configHas client.lid_particles true
+# ---------- languages
+client net.vg.extrachests.playtest.LangHooks#set es_es
+waitfor 600 net.vg.extrachests.playtest.LangHooks#ready es_es
+wait 20
+client net.vg.extrachests.playtest.R4Hooks#openConfig
+wait 20
+screenshot 33_config_es
+screen close
+run advancement grant @s only extrachests:adventure/matching_set
+wait 30
+screenshot 34_toast_es
+client net.vg.extrachests.playtest.LangHooks#set ja_jp
+waitfor 600 net.vg.extrachests.playtest.LangHooks#ready ja_jp
+wait 20
+client net.vg.extrachests.playtest.R4Hooks#openConfig
+wait 20
+screenshot 35_config_ja
+screen close
+run advancement grant @s only extrachests:adventure/every_wood
+wait 30
+screenshot 36_toast_ja
+client net.vg.extrachests.playtest.R4Hooks#subtitles
+run setblock 2 -60 3 extrachests:dark_oak_chest[facing=south]
+run tp @s 2.5 -60 1.6 0 40
+wait 10
+aim 2.5 -59.6 3.5
+wait 4
+tap key.use
+wait 10
+press escape
+wait 8
+screenshot 37_subtitle_ja
+client net.vg.extrachests.playtest.LangHooks#set en_us
+waitfor 600 net.vg.extrachests.playtest.LangHooks#ready en_us
+quit

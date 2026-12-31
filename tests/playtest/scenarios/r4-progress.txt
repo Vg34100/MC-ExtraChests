@@ -1,0 +1,203 @@
+# Round 4 progress: Every Wood / Matching Set / Local Goods advancements, re-wooding chests in the 2x2 grid,
+# and the config switching a wood's recipes off (file edit + /reload). Real clicks for placing, riding, crafting.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule max_block_modifications 50000000
+run gamerule commandModificationBlockLimit 50000000
+run gamemode survival
+run effect give @s minecraft:resistance 99999 4 true
+expect net.vg.extrachests.playtest.R4Hooks#advancement extrachests:adventure/every_wood no
+run tp @s 0.5 -60 0.5 0 60
+wait 20
+run tp @s -11.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with minecraft:chest
+wait 5
+aim -11.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s -9.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:spruce_chest
+wait 5
+aim -9.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s -7.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:birch_chest
+wait 5
+aim -7.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s -5.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:jungle_chest
+wait 5
+aim -5.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s -3.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:acacia_chest
+wait 5
+aim -3.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s -1.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:dark_oak_chest
+wait 5
+aim -1.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s 1.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:mangrove_chest
+wait 5
+aim 1.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s 3.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:cherry_chest
+wait 5
+aim 3.5 -60.99 0.5
+wait 3
+click right
+wait 5
+ifitem extrachests:pale_oak_chest run tp @s 5.5 -60 -1.5 0 50
+ifitem extrachests:pale_oak_chest run item replace entity @s weapon.mainhand with extrachests:pale_oak_chest
+wait 5
+ifitem extrachests:pale_oak_chest aim 5.5 -60.99 0.5
+wait 3
+ifitem extrachests:pale_oak_chest click right
+wait 5
+run tp @s 7.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:bamboo_chest
+wait 5
+aim 7.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s 9.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:crimson_chest
+wait 5
+aim 9.5 -60.99 0.5
+wait 3
+click right
+wait 5
+run tp @s 11.5 -60 -1.5 0 50
+run item replace entity @s weapon.mainhand with extrachests:warped_chest
+wait 5
+aim 11.5 -60.99 0.5
+wait 3
+click right
+wait 5
+expect net.vg.extrachests.playtest.R4Hooks#advancement extrachests:adventure/every_wood yes
+run tp @s 0.5 -60 -5.5 0 20
+hud on
+toasts clear
+wait 40
+screenshot 20_every_wood_row
+# Matching Set: ride a spruce chest boat with a spruce chest (real right click)
+run summon extrachests:spruce_spruce_chest_boat 0.5 -60 6.5
+run tp @s 0.5 -60 4.2 0 25
+wait 20
+aim 0.5 -59.8 6.5
+wait 4
+click right
+wait 20
+expect net.vg.extrachests.playtest.R4Hooks#advancement extrachests:adventure/matching_set yes
+wait 30
+screenshot 21_matching_set
+tap key.sneak
+wait 20
+toasts clear
+# Re-wood: spruce chest + birch planks -> birch chest; cherry trapped chest + oak planks -> trapped chest
+run clear @s
+run item replace entity @s hotbar.0 with extrachests:spruce_chest
+run item replace entity @s hotbar.1 with minecraft:birch_planks
+run item replace entity @s hotbar.2 with extrachests:cherry_trapped_chest
+run item replace entity @s hotbar.3 with minecraft:oak_planks
+wait 10
+screen inventory
+wait 10
+click left @item extrachests:spruce_chest
+click left @slot 1
+click left @item minecraft:birch_planks
+click left @slot 2
+wait 5
+expectslot 0 extrachests:birch_chest
+screenshot 22_rewood_birch
+hold left.shift
+click left @slot 0
+release left.shift
+wait 5
+expectinv extrachests:birch_chest
+click left @item extrachests:cherry_trapped_chest
+click left @slot 1
+click left @item minecraft:oak_planks
+click left @slot 2
+wait 5
+expectslot 0 minecraft:trapped_chest
+screenshot 23_rewood_trapped_oak
+hold left.shift
+click left @slot 0
+release left.shift
+wait 5
+expectinv minecraft:trapped_chest
+screen close
+# Config: switch cherry off in the file, /reload drops its recipes (re-wood included), switch back on
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest yes
+server net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry false
+run reload
+wait 40
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest no
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:rewood/cherry_chest no
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:birch_cherry_chest_boat no
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:rewood/birch_chest yes
+run clear @s
+run item replace entity @s hotbar.0 with minecraft:chest
+run item replace entity @s hotbar.1 with minecraft:cherry_planks
+wait 10
+screen inventory
+wait 10
+click left @item minecraft:chest
+click left @slot 1
+click left @item minecraft:cherry_planks
+click left @slot 2
+wait 5
+expectslot 0 empty
+screenshot 24_cherry_switched_off
+screen close
+server net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry true
+run reload
+wait 40
+expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest yes
+# Local Goods: open a structure chest of local wood (real right click)
+run clear @s
+run gamemode creative
+run tp @s 600 -40 0
+wait 120
+run fillbiome 480 -64 -120 720 40 120 minecraft:taiga
+run place structure minecraft:village_taiga 600 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 480 -120 720 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:spruce_chest
+run gamemode survival
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+wait 5
+click right
+wait 20
+expect net.vg.extrachests.playtest.R4Hooks#advancement extrachests:adventure/local_goods yes
+screenshot 25_local_goods_chest
+screen close
+wait 40
+screenshot 26_local_goods_toast
+quit

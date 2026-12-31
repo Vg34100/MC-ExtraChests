@@ -1,0 +1,210 @@
+# Round 4 structures: dungeon chests (feature), shipwreck chests by wreck wood, mineshaft chest minecarts
+# (taiga spruce, badlands dark oak), fisher cottage chest boats, and the structure blacklist.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule max_block_modifications 50000000
+run gamerule commandModificationBlockLimit 50000000
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run effect give @s minecraft:night_vision 99999 0 true
+# ---------- dungeon in a taiga: a stone block with one tunnel, then the monster_room feature in it
+run tp @s 300 -40 0
+wait 100
+run fillbiome 280 -64 -20 320 40 20 minecraft:taiga
+run fill 292 -60 -8 308 -48 8 minecraft:stone
+run fill 304 -56 0 312 -55 0 minecraft:air
+run place feature minecraft:monster_room 300 -56 0
+wait 20
+server net.vg.extrachests.playtest.FeelHooks#scanChests 290 -10 310 10 -62 -46
+expect net.vg.extrachests.playtest.FeelHooks#chestsAre extrachests:spruce_chest
+expect net.vg.extrachests.playtest.FeelHooks#lootIntact
+run fill 292 -55 -8 308 -48 8 minecraft:air
+run tp @s 300 -52 -7 0 50
+wait 20
+hud off
+screenshot 10_dungeon_taiga
+hud on
+# ---------- shipwrecks in an ocean: chest wood follows the hull
+run tp @s 700 -40 0
+wait 100
+run fillbiome 640 -64 -60 760 40 60 minecraft:ocean
+run place structure minecraft:shipwreck 700 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 650 -50 750 50
+expect net.vg.extrachests.playtest.R4Hooks#wreckMatches
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 11_shipwreck_0
+hud on
+run tp @s 900 -40 0
+wait 100
+run fillbiome 840 -64 -60 960 40 60 minecraft:ocean
+run place structure minecraft:shipwreck 900 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 850 -50 950 50
+expect net.vg.extrachests.playtest.R4Hooks#wreckMatches
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 11_shipwreck_1
+hud on
+run tp @s 1100 -40 0
+wait 100
+run fillbiome 1040 -64 -60 1160 40 60 minecraft:ocean
+run place structure minecraft:shipwreck 1100 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 1050 -50 1150 50
+expect net.vg.extrachests.playtest.R4Hooks#wreckMatches
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 11_shipwreck_2
+hud on
+run tp @s 1300 -40 0
+wait 100
+run fillbiome 1240 -64 -60 1360 40 60 minecraft:ocean
+run place structure minecraft:shipwreck 1300 -60 0
+wait 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 1250 -50 1350 50
+expect net.vg.extrachests.playtest.R4Hooks#wreckMatches
+server net.vg.extrachests.playtest.FeelHooks#standAtChest
+wait 30
+aim @net.vg.extrachests.playtest.FeelHooks#chestCenter
+hud off
+wait 5
+screenshot 11_shipwreck_3
+hud on
+# ---------- mineshaft in taiga: chest minecarts -> extrachests:spruce_chest_minecart
+run tp @s 2000 -40 0
+wait 120
+run fillbiome 1850 -64 -150 2150 40 150 minecraft:taiga
+run place structure minecraft:mineshaft 2000 -60 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 1850 -150 2150 150 minecart
+expect net.vg.extrachests.playtest.R4Hooks#entitiesAre extrachests:spruce_chest_minecart
+aim @entity extrachests:spruce_chest_minecart 200
+hud off
+wait 5
+screenshot 12_mineshaft_taiga
+hud on
+# ---------- mineshaft in badlands: chest minecarts -> extrachests:dark_oak_chest_minecart
+run tp @s 2600 -40 0
+wait 120
+run fillbiome 2450 -64 -150 2750 40 150 minecraft:badlands
+run place structure minecraft:mineshaft_mesa 2600 -60 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 2450 -150 2750 150 minecart
+expect net.vg.extrachests.playtest.R4Hooks#entitiesAre extrachests:dark_oak_chest_minecart
+aim @entity extrachests:dark_oak_chest_minecart 200
+hud off
+wait 5
+screenshot 12_mineshaft_badlands
+hud on
+# ---------- village_taiga with ponds: fisher cottage chest boats
+run tp @s 4000 -40 0
+wait 120
+run fillbiome 3870 -64 -130 4130 40 130 minecraft:taiga
+run fill 3880 -62 -120 3885 -61 120 minecraft:water
+run fill 3896 -62 -120 3901 -61 120 minecraft:water
+run fill 3912 -62 -120 3917 -61 120 minecraft:water
+run fill 3928 -62 -120 3933 -61 120 minecraft:water
+run fill 3944 -62 -120 3949 -61 120 minecraft:water
+run fill 3960 -62 -120 3965 -61 120 minecraft:water
+run fill 3976 -62 -120 3981 -61 120 minecraft:water
+run fill 3992 -62 -120 3997 -61 120 minecraft:water
+run fill 4008 -62 -120 4013 -61 120 minecraft:water
+run fill 4024 -62 -120 4029 -61 120 minecraft:water
+run fill 4040 -62 -120 4045 -61 120 minecraft:water
+run fill 4056 -62 -120 4061 -61 120 minecraft:water
+run fill 4072 -62 -120 4077 -61 120 minecraft:water
+run fill 4088 -62 -120 4093 -61 120 minecraft:water
+run fill 4104 -62 -120 4109 -61 120 minecraft:water
+run fill 4120 -62 -120 4125 -61 120 minecraft:water
+run place structure minecraft:village_taiga 4000 -60 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 3870 -130 4130 130 chest_boat
+aim @entity extrachests:spruce_spruce_chest_boat 200
+hud off
+wait 5
+screenshot 13_village_taiga_boat
+hud on
+# ---------- village_savanna with ponds: fisher cottage chest boats
+run tp @s 4600 -40 0
+wait 120
+run fillbiome 4470 -64 -130 4730 40 130 minecraft:savanna
+run fill 4480 -62 -120 4485 -61 120 minecraft:water
+run fill 4496 -62 -120 4501 -61 120 minecraft:water
+run fill 4512 -62 -120 4517 -61 120 minecraft:water
+run fill 4528 -62 -120 4533 -61 120 minecraft:water
+run fill 4544 -62 -120 4549 -61 120 minecraft:water
+run fill 4560 -62 -120 4565 -61 120 minecraft:water
+run fill 4576 -62 -120 4581 -61 120 minecraft:water
+run fill 4592 -62 -120 4597 -61 120 minecraft:water
+run fill 4608 -62 -120 4613 -61 120 minecraft:water
+run fill 4624 -62 -120 4629 -61 120 minecraft:water
+run fill 4640 -62 -120 4645 -61 120 minecraft:water
+run fill 4656 -62 -120 4661 -61 120 minecraft:water
+run fill 4672 -62 -120 4677 -61 120 minecraft:water
+run fill 4688 -62 -120 4693 -61 120 minecraft:water
+run fill 4704 -62 -120 4709 -61 120 minecraft:water
+run fill 4720 -62 -120 4725 -61 120 minecraft:water
+run place structure minecraft:village_savanna 4600 -60 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 4470 -130 4730 130 chest_boat
+aim @entity extrachests:acacia_acacia_chest_boat 200
+hud off
+wait 5
+screenshot 13_village_savanna_boat
+hud on
+# ---------- village_snowy with ponds: fisher cottage chest boats
+run tp @s 5200 -40 0
+wait 120
+run fillbiome 5070 -64 -130 5330 40 130 minecraft:snowy_plains
+run fill 5080 -62 -120 5085 -61 120 minecraft:water
+run fill 5096 -62 -120 5101 -61 120 minecraft:water
+run fill 5112 -62 -120 5117 -61 120 minecraft:water
+run fill 5128 -62 -120 5133 -61 120 minecraft:water
+run fill 5144 -62 -120 5149 -61 120 minecraft:water
+run fill 5160 -62 -120 5165 -61 120 minecraft:water
+run fill 5176 -62 -120 5181 -61 120 minecraft:water
+run fill 5192 -62 -120 5197 -61 120 minecraft:water
+run fill 5208 -62 -120 5213 -61 120 minecraft:water
+run fill 5224 -62 -120 5229 -61 120 minecraft:water
+run fill 5240 -62 -120 5245 -61 120 minecraft:water
+run fill 5256 -62 -120 5261 -61 120 minecraft:water
+run fill 5272 -62 -120 5277 -61 120 minecraft:water
+run fill 5288 -62 -120 5293 -61 120 minecraft:water
+run fill 5304 -62 -120 5309 -61 120 minecraft:water
+run fill 5320 -62 -120 5325 -61 120 minecraft:water
+run place structure minecraft:village_snowy 5200 -60 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 5070 -130 5330 130 chest_boat
+aim @entity extrachests:spruce_spruce_chest_boat 200
+hud off
+wait 5
+screenshot 13_village_snowy_boat
+hud on
+# ---------- blacklist: village_plains-style check with a taiga village left vanilla
+server net.vg.extrachests.playtest.R4Hooks#configSet structures.blacklist minecraft:village_taiga
+run reload
+wait 40
+run tp @s 6000 -40 0
+wait 120
+run fillbiome 5880 -64 -120 6120 40 120 minecraft:taiga
+run place structure minecraft:village_taiga 6000 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5880 -120 6120 120
+expect net.vg.extrachests.playtest.FeelHooks#chestsVanilla
+server net.vg.extrachests.playtest.R4Hooks#configSet structures.blacklist 
+run reload
+wait 40
+quit

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "group": "rewood_chest",
+  "ingredients": [
+    "#extrachests:rewoodable_chests",
+    "minecraft:mangrove_planks"
+  ],
+  "result": {
+    "count": 1,
+    "id": "extrachests:mangrove_chest"
+  }
+}

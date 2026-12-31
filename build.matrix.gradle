@@ -39,6 +39,11 @@ base {
 }
 
 repositories {
+    maven { url 'https://maven.terraformersmc.com/releases/' }
+    maven {
+        url 'https://api.modrinth.com/maven'
+        content { includeGroup 'maven.modrinth' }
+    }
     maven { url 'https://maven.neoforged.net/releases/' }
     maven { url 'https://maven.minecraftforge.net/' }
 }
@@ -86,6 +91,8 @@ if (legacy) {
         exclude 'net/vg/extrachests/fabric/data/**'
         // Copper golems only exist from 26.1 on.
         exclude 'net/vg/extrachests/mixin/CopperGolemAiMixin.java'
+        exclude 'net/vg/extrachests/mixin/CopperGolemSortMixin.java'
+        exclude 'net/vg/extrachests/util/GolemSorting.java'
         if (loader == 'neoforge') exclude 'net/vg/extrachests/neoforge/mixin/EarlyNeoForgeArchitecturyCompat*.java'
         doLast {
             fileTree(destinationDir).matching { include '**/*.java' }.files.each { sourceFile ->
@@ -94,6 +101,14 @@ if (legacy) {
                         .replace('Identifier.fromNamespaceAndPath', 'ResourceLocation.fromNamespaceAndPath')
                         .replace('Identifier texture', 'ResourceLocation texture')
                         .replace('FMLEnvironment.getDist()', 'FMLEnvironment.dist')
+                        .replace('key.identifier().toString()', 'key.location().toString()')
+                        .replace('return ParticleTypes.PALE_OAK_LEAVES;', 'return ParticleTypes.CHERRY_LEAVES;')
+                        .replace(', net.minecraft.world.entity.EntitySpawnReason.STRUCTURE)', ')')
+                        .replace('.setContainerLootTableSeed(', '.setLootTableSeed(')
+                        .replace('.getContainerLootTableSeed()', '.getLootTableSeed()')
+                        .replace('.setContainerLootTable(', '.setLootTable(')
+                        .replace('.getContainerLootTable()', '.getLootTable()')
+                        .replace('.lookupOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)', '.registryOrThrow(net.minecraft.core.registries.Registries.STRUCTURE)')
                         .replace('super(beTypeSupplier, SoundEvents.CHEST_OPEN, SoundEvents.CHEST_CLOSE, props);', 'super(props, beTypeSupplier);')
                 sourceFile.setText(source, 'UTF-8')
             }
@@ -153,6 +168,16 @@ if (legacy) {
                 recipeFile.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(recipe)) + '\n', 'UTF-8')
             }
             fileTree(root).matching { include '**/*pale_oak*.json', '**/*pale_oak*.png', '**/copper_chest_from_*.json' }.files.each { project.delete(it) }
+            // Advancements naming pale oak things: drop those criteria (no pale oak before 1.21.4).
+            fileTree(root).matching { include 'data/extrachests/advancement/adventure/*.json' }.files.each { file ->
+                def data = new groovy.json.JsonSlurper().parse(file)
+                def gone = data.criteria.keySet().findAll { it.contains('pale_oak') }
+                gone.each { data.criteria.remove(it) }
+                if (data.requirements instanceof List) {
+                    data.requirements = data.requirements.collect { group -> group.findAll { !gone.contains(it) } }.findAll { !it.isEmpty() }
+                }
+                file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
+            }
             fileTree(root).matching { include 'data/**/tags/**/*.json' }.files.each { tagFile ->
                 def tag = new groovy.json.JsonSlurper().parse(tagFile)
                 if (tag.values instanceof List) {
@@ -212,6 +237,15 @@ dependencies {
     } else {
         neoForge "net.neoforged:neoforge:${value('neoforge_version')}"
         implementation "dev.architectury:architectury-neoforge:${value('architectury_api_version')}"
+    }
+    // Optional, never bundled: Mod Menu opens the settings screen on Fabric; Jade only for dev-run checks
+    // (-Pjade_dev=true). Neither is a publication dependency.
+    if (isFabric) {
+        add(legacy ? 'modCompileOnly' : 'compileOnly', "com.terraformersmc:modmenu:${value('modmenu_version')}")
+        add(legacy ? 'modLocalRuntime' : 'localRuntime', "com.terraformersmc:modmenu:${value('modmenu_version')}")
+    }
+    if (providers.gradleProperty('jade_dev').getOrElse('false').toBoolean()) {
+        add(legacy ? 'modLocalRuntime' : 'localRuntime', "maven.modrinth:jade:${value('jade_version')}")
     }
 }
 

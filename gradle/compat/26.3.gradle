@@ -3,11 +3,17 @@ sourceSets.main.java.setSrcDirs([layout.buildDirectory.dir('matrix-sources')])
 tasks.register('prepare263Sources', Sync) {
     from rootProject.file('common/src/main/java')
     from rootProject.file("${project.name.endsWith('-fabric') ? 'fabric' : 'neoforge'}/src/main/java")
+    inputs.dir rootProject.file('gradle/matrix/26.3/common')
     into layout.buildDirectory.dir('matrix-sources')
     // Datagen remains owned by the canonical target, not a runtime entrypoint.
     exclude 'net/vg/extrachests/fabric/data/**'
     exclude 'net/vg/extrachests/neoforge/mixin/EarlyNeoForgeArchitecturyCompat*.java'
     doLast {
+        // Whole-file 26.3 views (recipes became a reloadable registry).
+        project.copy {
+            from rootProject.file('gradle/matrix/26.3/common')
+            into destinationDir
+        }
         def changes = [
             'ModChestBoatRenderer.java': [
                 'this.texture, light, OverlayTexture.NO_OVERLAY, state.outlineColor, null);':
