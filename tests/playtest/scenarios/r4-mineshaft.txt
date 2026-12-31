@@ -1,0 +1,40 @@
+# Round 4 mineshafts in a normal world: chest minecarts in local wood (taiga spruce, badlands mineshaft_mesa dark oak).
+world normal 42
+wait 120
+run time set noon
+run gamerule doMobSpawning false
+run gamerule spawn_mobs false
+run gamerule max_block_modifications 50000000
+run gamerule commandModificationBlockLimit 50000000
+run effect give @s minecraft:night_vision 99999 0 true
+# ---------- mineshaft in taiga: chest minecarts -> extrachests:spruce_chest_minecart
+run tp @s 2000 120 0
+wait 120
+run fillbiome 1850 -64 -150 2150 40 150 minecraft:taiga
+run place structure minecraft:mineshaft 2000 30 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 1850 -150 2150 150 minecart
+expect net.vg.extrachests.playtest.R4Hooks#entitiesAre extrachests:spruce_chest_minecart
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_chest_minecart
+wait 30
+aim @entity extrachests:spruce_chest_minecart 8
+hud off
+wait 5
+screenshot 12_mineshaft_taiga
+hud on
+# ---------- mineshaft in badlands: chest minecarts -> extrachests:dark_oak_chest_minecart
+run tp @s 2600 120 0
+wait 120
+run fillbiome 2450 -64 -150 2750 40 150 minecraft:badlands
+run place structure minecraft:mineshaft_mesa 2600 30 0
+wait 80
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 2450 -150 2750 150 minecart
+expect net.vg.extrachests.playtest.R4Hooks#entitiesAre extrachests:dark_oak_chest_minecart
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:dark_oak_chest_minecart
+wait 30
+aim @entity extrachests:dark_oak_chest_minecart 8
+hud off
+wait 5
+screenshot 12_mineshaft_badlands
+hud on
+quit

@@ -6,20 +6,26 @@ run time set noon
 run weather clear
 run gamerule spawn_mobs false
 run gamerule doMobSpawning false
-run fill -6 -61 -6 6 -58 6 minecraft:air
 run setblock 0 -60 0 minecraft:copper_chest[facing=south]
 run setblock -3 -60 4 extrachests:spruce_chest[facing=north]
 run setblock 0 -60 4 extrachests:cherry_chest[facing=north]
 run setblock 3 -60 4 extrachests:birch_chest[facing=north]
+run setblock -6 -60 4 minecraft:chest[facing=north]
+run setblock 6 -60 4 minecraft:chest[facing=north]
+run item replace block 6 -60 4 container.0 with minecraft:birch_log 1
 server net.vg.extrachests.playtest.R4Hooks#fill 0 -60 0 minecraft:birch_planks 0 32
 server net.vg.extrachests.playtest.R4Hooks#fill 0 -60 0 minecraft:birch_log 1 16
 run summon minecraft:copper_golem 0.5 -60 2
-run tp @s 0.5 -57 -4 0 40
+run tp @s 0.5 -60 -5 0 25
 hud off
 wait 40
 screenshot 40_golem_start
-wait 1400
+wait 1200
+expect net.vg.extrachests.playtest.R4Hooks#counts 0 -60 0 minecraft:birch_planks 0 -60 0 minecraft:birch_log 3 -60 4 minecraft:birch_planks 6 -60 4 minecraft:birch_log -6 -60 4 minecraft:birch_planks
+screenshot 41a_golem_mid
+wait 1200
 screenshot 41_golem_after
+expect net.vg.extrachests.playtest.R4Hooks#counts 0 -60 0 minecraft:birch_planks 0 -60 0 minecraft:birch_log 3 -60 4 minecraft:birch_planks 3 -60 4 minecraft:birch_log -3 -60 4 minecraft:birch_planks 0 -60 4 minecraft:birch_planks -6 -60 4 minecraft:birch_planks -6 -60 4 minecraft:birch_log 6 -60 4 minecraft:birch_log 6 -60 4 minecraft:birch_planks
 expect net.vg.extrachests.playtest.R4Hooks#chestHolds 3 -60 4 minecraft:birch_planks 1
 expect net.vg.extrachests.playtest.R4Hooks#chestLacks -3 -60 4 minecraft:birch_planks 1
 expect net.vg.extrachests.playtest.R4Hooks#chestLacks 0 -60 4 minecraft:birch_planks 1

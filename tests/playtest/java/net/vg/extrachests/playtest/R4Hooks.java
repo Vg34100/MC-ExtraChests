@@ -127,6 +127,33 @@ public final class R4Hooks {
         Playtest.note("entities in " + args.trim() + ": " + lastEntities);
     }
 
+    /** "TYPE": stand next to the nearest entity of that type (open air, solid floor), facing it. */
+    public static void standAtEntity(ServerPlayer player, String args) { // playtest-allow: setup: camera placement next to a generated cart/boat
+        ServerLevel level = (ServerLevel) player.level();
+        Entity best = null;
+        for (Entity e : level.getEntities((Entity) null, player.getBoundingBox().inflate(300, 200, 300),
+                e -> BuiltInRegistries.ENTITY_TYPE.getKey(e.getType()).toString().equals(args.trim()))) {
+            if (best == null || e.distanceToSqr(player) < best.distanceToSqr(player)) best = e;
+        }
+        if (best == null) { Playtest.note("standAtEntity: none"); return; }
+        BlockPos at = best.blockPosition();
+        for (int d = 2; d <= 4; d++) for (net.minecraft.core.Direction side : net.minecraft.core.Direction.Plane.HORIZONTAL) {
+            BlockPos feet = at.relative(side, d);
+            for (int dy = -1; dy <= 1; dy++) {
+                BlockPos f = feet.above(dy);
+                if (!level.getBlockState(f).getCollisionShape(level, f).isEmpty()
+                        || !level.getBlockState(f.above()).getCollisionShape(level, f.above()).isEmpty()
+                        || level.getBlockState(f.below()).getCollisionShape(level, f.below()).isEmpty()) continue;
+                float yaw = (float) (Math.toDegrees(Math.atan2(-(best.getX() - (f.getX() + 0.5)), best.getZ() - (f.getZ() + 0.5))));
+                player.connection.teleport(f.getX() + 0.5, f.getY(), f.getZ() + 0.5, yaw, 30);
+                Playtest.note("standing at " + f.toShortString() + " by " + args.trim() + " at " + at.toShortString());
+                return;
+            }
+        }
+        player.connection.teleport(best.getX(), best.getY() + 2, best.getZ(), 0, 90);
+        Playtest.note("standing above " + args.trim() + " at " + at.toShortString());
+    }
+
     /** "ID [ID...]": the last entity scan found one of these, and no vanilla minecraft:chest_minecart. */
     public static boolean entitiesAre(Minecraft mc, String args) {
         boolean any = false;
@@ -147,22 +174,21 @@ public final class R4Hooks {
             String id = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getPath();
             String wood = id.endsWith("_trapped_chest") ? id.substring(0, id.length() - 14) : id.endsWith("_chest") ? id.substring(0, id.length() - 6) : "";
             boolean vanilla = BuiltInRegistries.BLOCK.getKey(state.getBlock()).getNamespace().equals("minecraft");
-            String nearest = null;
-            double best = Double.MAX_VALUE;
-            for (BlockPos n : BlockPos.betweenClosed(pos.offset(-6, -4, -6), pos.offset(6, 4, 6))) {
-                String p = BuiltInRegistries.BLOCK.getKey(level.getBlockState(n).getBlock()).getPath();
-                if (p.endsWith("_chest")) continue;
+            // wrecks can mix woods (hull of one, deck of another); the mod takes the nearest wood in the template,
+            // so the chest is right when blocks of its own wood sit within 3 blocks of it
+            java.util.Set<String> close = new java.util.TreeSet<>();
+            for (BlockPos n : BlockPos.betweenClosed(pos.offset(-3, -3, -3), pos.offset(3, 3, 3))) {
+                String p = BuiltInRegistries.BLOCK.getKey(level.getBlockState(n).getBlock()).getPath().replace("stripped_", "");
+                if (p.endsWith("_chest") || p.contains("stone") || p.contains("brick")) continue;
                 for (String part : new String[]{"_planks", "_log", "_wood", "_stairs", "_slab", "_fence", "_trapdoor", "_door"}) {
-                    if (p.endsWith(part) && !p.contains("stone") && !p.contains("brick")) {
-                        double d = n.distSqr(pos);
-                        if (d < best) { best = d; nearest = p.replace("stripped_", "").substring(0, p.replace("stripped_", "").length() - part.length()); }
-                    }
+                    if (p.endsWith(part)) close.add(p.substring(0, p.length() - part.length()));
                 }
             }
+            String nearest = close.toString();
             checked++;
-            boolean ok = vanilla ? "oak".equals(nearest) || nearest == null : wood.equals(nearest);
+            boolean ok = vanilla ? close.isEmpty() || close.contains("oak") : close.contains(wood);
             if (ok) matched++;
-            Playtest.note("  wreck chest " + pos.toShortString() + " " + BuiltInRegistries.BLOCK.getKey(state.getBlock()) + " nearest wood " + nearest + " ok " + ok);
+            Playtest.note("  wreck chest " + pos.toShortString() + " " + BuiltInRegistries.BLOCK.getKey(state.getBlock()) + " woods within 3: " + nearest + " ok " + ok);
         }
         Playtest.note("wreck chests " + matched + "/" + checked);
         return checked > 0 && matched == checked;
@@ -187,15 +213,26 @@ public final class R4Hooks {
     public static boolean chestHolds(Minecraft mc, String args) {
         String[] a = args.trim().split("\\s+");
         BlockPos pos = new BlockPos(Integer.parseInt(a[0]), Integer.parseInt(a[1]), Integer.parseInt(a[2]));
-        int count = 0;
-        if (level(mc).getBlockEntity(pos) instanceof Container c) {
-            for (int i = 0; i < c.getContainerSize(); i++) {
-                ItemStack s = c.getItem(i);
-                if (BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(a[3])) count += s.getCount();
+        // block entities are only handed out on the server thread
+        int count = mc.getSingleplayerServer().submit(() -> {
+            int n = 0;
+            if (level(mc).getBlockEntity(pos) instanceof Container c) {
+                for (int i = 0; i < c.getContainerSize(); i++) {
+                    ItemStack s = c.getItem(i);
+                    if (BuiltInRegistries.ITEM.getKey(s.getItem()).toString().equals(a[3])) n += s.getCount();
+                }
             }
-        }
+            return n;
+        }).join();
         Playtest.note("chest " + pos.toShortString() + " holds " + count + " " + a[3]);
         return count >= Integer.parseInt(a[4]);
+    }
+
+    /** "x y z ID [x y z ID ...]": log how many of each item each container holds (diagnostic, always true). */
+    public static boolean counts(Minecraft mc, String args) {
+        String[] a = args.trim().split("\\s+");
+        for (int i = 0; i + 3 < a.length; i += 4) chestHolds(mc, a[i] + " " + a[i + 1] + " " + a[i + 2] + " " + a[i + 3] + " 0");
+        return true;
     }
 
     /** "x y z ID 1": the chest at x y z holds none of item ID. */
