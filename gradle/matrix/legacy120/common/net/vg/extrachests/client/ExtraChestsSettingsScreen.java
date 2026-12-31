@@ -55,7 +55,7 @@ public final class ExtraChestsSettingsScreen extends OptionsSubScreen {
         out.add(bool("lid_sounds", ExtraChestsConfig.LID_SOUNDS));
         out.add(bool("vehicle_sounds", ExtraChestsConfig.VEHICLE_SOUNDS));
         out.add(bool("lid_particles", ExtraChestsConfig.LID_PARTICLES));
-        out.add(bool("copper_golems", ExtraChestsConfig.COPPER_GOLEMS));
+        // copper golems arrive in 26.1
         out.add(bool("chest_boats", ExtraChestsConfig.CHEST_BOATS));
         out.add(bool("ender_chest_boats", ExtraChestsConfig.ENDER_CHEST_BOATS));
         out.add(bool("chest_minecarts", ExtraChestsConfig.CHEST_MINECARTS));

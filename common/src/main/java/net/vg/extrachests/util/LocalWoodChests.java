@@ -116,12 +116,12 @@ public final class LocalWoodChests {
         if (infos == null || infos.isEmpty() || !generating() || skipped()) return infos;
         String id = structure();
         boolean wreck = id != null && id.startsWith("minecraft:shipwreck") && ExtraChestsConfig.get(ExtraChestsConfig.SHIPWRECKS);
+        StructureVehicles.dockBoat(level, infos);
         List<StructureTemplate.StructureBlockInfo> out = null;
         for (int i = 0; i < infos.size(); i++) {
             StructureTemplate.StructureBlockInfo info = infos.get(i);
             BlockState state = info.state();
             if (!state.is(Blocks.CHEST) && !state.is(Blocks.TRAPPED_CHEST)) continue;
-            StructureVehicles.dockBoat(level, info.pos(), info.nbt());
             BlockState placed = state.mirror(settings.getMirror()).rotate(settings.getRotation());
             WoodType wood;
             if (wreck) {

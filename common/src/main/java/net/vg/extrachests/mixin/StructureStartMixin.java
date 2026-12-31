@@ -24,6 +24,7 @@ public abstract class StructureStartMixin {
     private void extrachests$start(WorldGenLevel level, StructureManager structures, ChunkGenerator generator, RandomSource random,
                                   BoundingBox box, ChunkPos chunk, CallbackInfo ci) {
         LocalWoodChests.startStructure(LocalWoodChests.structureId(level, getStructure()));
+        net.vg.extrachests.util.StructureVehicles.setChunk(chunk.getMinBlockX() >> 4, chunk.getMinBlockZ() >> 4);
     }
 
     @Inject(method = "placeInChunk", at = @At("RETURN"))

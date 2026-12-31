@@ -102,6 +102,7 @@ if (legacy) {
                         .replace('Identifier texture', 'ResourceLocation texture')
                         .replace('FMLEnvironment.getDist()', 'FMLEnvironment.dist')
                         .replace('key.identifier().toString()', 'key.location().toString()')
+                        .replace('out.add(bool("copper_golems", ExtraChestsConfig.COPPER_GOLEMS));', '// copper golems arrive in 26.1')
                         .replace('return ParticleTypes.PALE_OAK_LEAVES;', 'return ParticleTypes.CHERRY_LEAVES;')
                         .replace(', net.minecraft.world.entity.EntitySpawnReason.STRUCTURE)', ')')
                         .replace('.setContainerLootTableSeed(', '.setLootTableSeed(')
