@@ -32,18 +32,41 @@ public final class StructureVehicles {
         return made == null ? cart : made;
     }
 
+    private static final ThreadLocal<String> TEMPLATE = new ThreadLocal<>();
+    private static final ThreadLocal<long[]> CHUNK = new ThreadLocal<>();
+
+    /** Chunk the structure is being placed in (pieces are placed once per chunk they touch). */
+    public static void setChunk(int x, int z) {
+        CHUNK.set(new long[]{x, z});
+    }
+
+    /** Jigsaw template being placed (set by SinglePoolElementMixin). */
+    public static void startTemplate(String id) {
+        TEMPLATE.set(id);
+    }
+
+    public static void endTemplate() {
+        TEMPLATE.remove();
+    }
+
     /**
-     * Village fisher cottages (found by their chest's village_fisher loot table): half of them get a
-     * chest boat of the village's wood tied up on nearby water, holding fisherman loot. Oak villages
-     * (plains) and villages without a mapped wood get none. Water must be in a chunk this step can write.
+     * Fisher cottages (only the plains one has a chest, so this keys on the template): put a chest boat of the
+     * village's wood with fisherman loot on open water near the cottage's barrel. Oak villages get none.
      */
-    public static void dockBoat(net.minecraft.world.level.LevelReader reader, net.minecraft.core.BlockPos chest,
-                                net.minecraft.nbt.CompoundTag chestData) {
+    public static void dockBoat(net.minecraft.world.level.LevelReader reader,
+                                java.util.List<net.minecraft.world.level.levelgen.structure.templatesystem.StructureTemplate.StructureBlockInfo> infos) {
         if (!(reader instanceof net.minecraft.world.level.WorldGenLevel level)) return;
         if (!ExtraChestsConfig.get(ExtraChestsConfig.DOCK_BOATS)) return;
         String id = LocalWoodChests.structure();
-        if (id == null || !id.contains("village")) return;
-        if (chestData == null || !String.valueOf(chestData.get("LootTable")).contains("village_fisher")) return;
+        String template = TEMPLATE.get();
+        if (id == null || !id.contains("village") || template == null || !template.contains("fisher")) return;
+        net.minecraft.core.BlockPos chest = null;
+        for (var info : infos) {
+            if (info.state().is(net.minecraft.world.level.block.Blocks.BARREL)) { chest = info.pos(); break; }
+        }
+        if (chest == null) return;
+        long[] at = CHUNK.get();
+        if (at != null && ((chest.getX() >> 4) != at[0] || (chest.getZ() >> 4) != at[1])) return; // once, from the barrel's chunk
         long hash = chest.asLong() * 0x9E3779B97F4A7C15L;
         WoodType wood = LocalWoodChests.biomeWood(level, chest);
         if (wood == null) return;

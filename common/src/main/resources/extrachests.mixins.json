@@ -11,6 +11,7 @@
     "MineshaftCorridorMixin",
     "MonsterRoomFeatureMixin",
     "RecipeManagerMixin",
+    "SinglePoolElementMixin",
     "CopperGolemAiMixin",
     "CopperGolemSortMixin",
     "StructurePieceMixin",

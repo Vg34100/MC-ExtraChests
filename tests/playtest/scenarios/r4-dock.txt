@@ -1,0 +1,297 @@
+# Round 4 fisher dock boats: several taiga villages on flat ground with ponds; every fisher cottage chest with open water
+# near it should get a spruce chest boat with fisher loot. Logs fisher chests and boats per village; judged from the log.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule max_block_modifications 50000000
+run gamerule spawn_mobs false
+# ---------- village 0
+run tp @s 3000 -40 0
+wait 100
+run fillbiome 2870 -64 -130 3130 40 130 minecraft:taiga
+run fill 2880 -62 -120 2884 -61 120 minecraft:water
+run fill 2892 -62 -120 2896 -61 120 minecraft:water
+run fill 2904 -62 -120 2908 -61 120 minecraft:water
+run fill 2916 -62 -120 2920 -61 120 minecraft:water
+run fill 2928 -62 -120 2932 -61 120 minecraft:water
+run fill 2940 -62 -120 2944 -61 120 minecraft:water
+run fill 2952 -62 -120 2956 -61 120 minecraft:water
+run fill 2964 -62 -120 2968 -61 120 minecraft:water
+run fill 2976 -62 -120 2980 -61 120 minecraft:water
+run fill 2988 -62 -120 2992 -61 120 minecraft:water
+run fill 3000 -62 -120 3004 -61 120 minecraft:water
+run fill 3012 -62 -120 3016 -61 120 minecraft:water
+run fill 3024 -62 -120 3028 -61 120 minecraft:water
+run fill 3036 -62 -120 3040 -61 120 minecraft:water
+run fill 3048 -62 -120 3052 -61 120 minecraft:water
+run fill 3060 -62 -120 3064 -61 120 minecraft:water
+run fill 3072 -62 -120 3076 -61 120 minecraft:water
+run fill 3084 -62 -120 3088 -61 120 minecraft:water
+run fill 3096 -62 -120 3100 -61 120 minecraft:water
+run fill 3108 -62 -120 3112 -61 120 minecraft:water
+run fill 3120 -62 -120 3124 -61 120 minecraft:water
+run place structure minecraft:village_taiga 3000 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 2870 -130 3130 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 2870 -130 3130 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 2870 -130 3130 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_0
+hud on
+# ---------- village 1
+run tp @s 3500 -40 0
+wait 100
+run fillbiome 3370 -64 -130 3630 40 130 minecraft:taiga
+run fill 3380 -62 -120 3384 -61 120 minecraft:water
+run fill 3392 -62 -120 3396 -61 120 minecraft:water
+run fill 3404 -62 -120 3408 -61 120 minecraft:water
+run fill 3416 -62 -120 3420 -61 120 minecraft:water
+run fill 3428 -62 -120 3432 -61 120 minecraft:water
+run fill 3440 -62 -120 3444 -61 120 minecraft:water
+run fill 3452 -62 -120 3456 -61 120 minecraft:water
+run fill 3464 -62 -120 3468 -61 120 minecraft:water
+run fill 3476 -62 -120 3480 -61 120 minecraft:water
+run fill 3488 -62 -120 3492 -61 120 minecraft:water
+run fill 3500 -62 -120 3504 -61 120 minecraft:water
+run fill 3512 -62 -120 3516 -61 120 minecraft:water
+run fill 3524 -62 -120 3528 -61 120 minecraft:water
+run fill 3536 -62 -120 3540 -61 120 minecraft:water
+run fill 3548 -62 -120 3552 -61 120 minecraft:water
+run fill 3560 -62 -120 3564 -61 120 minecraft:water
+run fill 3572 -62 -120 3576 -61 120 minecraft:water
+run fill 3584 -62 -120 3588 -61 120 minecraft:water
+run fill 3596 -62 -120 3600 -61 120 minecraft:water
+run fill 3608 -62 -120 3612 -61 120 minecraft:water
+run fill 3620 -62 -120 3624 -61 120 minecraft:water
+run place structure minecraft:village_taiga 3500 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3370 -130 3630 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3370 -130 3630 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 3370 -130 3630 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_1
+hud on
+# ---------- village 2
+run tp @s 4000 -40 0
+wait 100
+run fillbiome 3870 -64 -130 4130 40 130 minecraft:taiga
+run fill 3880 -62 -120 3884 -61 120 minecraft:water
+run fill 3892 -62 -120 3896 -61 120 minecraft:water
+run fill 3904 -62 -120 3908 -61 120 minecraft:water
+run fill 3916 -62 -120 3920 -61 120 minecraft:water
+run fill 3928 -62 -120 3932 -61 120 minecraft:water
+run fill 3940 -62 -120 3944 -61 120 minecraft:water
+run fill 3952 -62 -120 3956 -61 120 minecraft:water
+run fill 3964 -62 -120 3968 -61 120 minecraft:water
+run fill 3976 -62 -120 3980 -61 120 minecraft:water
+run fill 3988 -62 -120 3992 -61 120 minecraft:water
+run fill 4000 -62 -120 4004 -61 120 minecraft:water
+run fill 4012 -62 -120 4016 -61 120 minecraft:water
+run fill 4024 -62 -120 4028 -61 120 minecraft:water
+run fill 4036 -62 -120 4040 -61 120 minecraft:water
+run fill 4048 -62 -120 4052 -61 120 minecraft:water
+run fill 4060 -62 -120 4064 -61 120 minecraft:water
+run fill 4072 -62 -120 4076 -61 120 minecraft:water
+run fill 4084 -62 -120 4088 -61 120 minecraft:water
+run fill 4096 -62 -120 4100 -61 120 minecraft:water
+run fill 4108 -62 -120 4112 -61 120 minecraft:water
+run fill 4120 -62 -120 4124 -61 120 minecraft:water
+run place structure minecraft:village_taiga 4000 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3870 -130 4130 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3870 -130 4130 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 3870 -130 4130 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_2
+hud on
+# ---------- village 3
+run tp @s 4500 -40 0
+wait 100
+run fillbiome 4370 -64 -130 4630 40 130 minecraft:taiga
+run fill 4380 -62 -120 4384 -61 120 minecraft:water
+run fill 4392 -62 -120 4396 -61 120 minecraft:water
+run fill 4404 -62 -120 4408 -61 120 minecraft:water
+run fill 4416 -62 -120 4420 -61 120 minecraft:water
+run fill 4428 -62 -120 4432 -61 120 minecraft:water
+run fill 4440 -62 -120 4444 -61 120 minecraft:water
+run fill 4452 -62 -120 4456 -61 120 minecraft:water
+run fill 4464 -62 -120 4468 -61 120 minecraft:water
+run fill 4476 -62 -120 4480 -61 120 minecraft:water
+run fill 4488 -62 -120 4492 -61 120 minecraft:water
+run fill 4500 -62 -120 4504 -61 120 minecraft:water
+run fill 4512 -62 -120 4516 -61 120 minecraft:water
+run fill 4524 -62 -120 4528 -61 120 minecraft:water
+run fill 4536 -62 -120 4540 -61 120 minecraft:water
+run fill 4548 -62 -120 4552 -61 120 minecraft:water
+run fill 4560 -62 -120 4564 -61 120 minecraft:water
+run fill 4572 -62 -120 4576 -61 120 minecraft:water
+run fill 4584 -62 -120 4588 -61 120 minecraft:water
+run fill 4596 -62 -120 4600 -61 120 minecraft:water
+run fill 4608 -62 -120 4612 -61 120 minecraft:water
+run fill 4620 -62 -120 4624 -61 120 minecraft:water
+run place structure minecraft:village_taiga 4500 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4370 -130 4630 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4370 -130 4630 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 4370 -130 4630 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_3
+hud on
+# ---------- village 4
+run tp @s 5000 -40 0
+wait 100
+run fillbiome 4870 -64 -130 5130 40 130 minecraft:taiga
+run fill 4880 -62 -120 4884 -61 120 minecraft:water
+run fill 4892 -62 -120 4896 -61 120 minecraft:water
+run fill 4904 -62 -120 4908 -61 120 minecraft:water
+run fill 4916 -62 -120 4920 -61 120 minecraft:water
+run fill 4928 -62 -120 4932 -61 120 minecraft:water
+run fill 4940 -62 -120 4944 -61 120 minecraft:water
+run fill 4952 -62 -120 4956 -61 120 minecraft:water
+run fill 4964 -62 -120 4968 -61 120 minecraft:water
+run fill 4976 -62 -120 4980 -61 120 minecraft:water
+run fill 4988 -62 -120 4992 -61 120 minecraft:water
+run fill 5000 -62 -120 5004 -61 120 minecraft:water
+run fill 5012 -62 -120 5016 -61 120 minecraft:water
+run fill 5024 -62 -120 5028 -61 120 minecraft:water
+run fill 5036 -62 -120 5040 -61 120 minecraft:water
+run fill 5048 -62 -120 5052 -61 120 minecraft:water
+run fill 5060 -62 -120 5064 -61 120 minecraft:water
+run fill 5072 -62 -120 5076 -61 120 minecraft:water
+run fill 5084 -62 -120 5088 -61 120 minecraft:water
+run fill 5096 -62 -120 5100 -61 120 minecraft:water
+run fill 5108 -62 -120 5112 -61 120 minecraft:water
+run fill 5120 -62 -120 5124 -61 120 minecraft:water
+run place structure minecraft:village_taiga 5000 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4870 -130 5130 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4870 -130 5130 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 4870 -130 5130 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_4
+hud on
+# ---------- village 5
+run tp @s 5500 -40 0
+wait 100
+run fillbiome 5370 -64 -130 5630 40 130 minecraft:taiga
+run fill 5380 -62 -120 5384 -61 120 minecraft:water
+run fill 5392 -62 -120 5396 -61 120 minecraft:water
+run fill 5404 -62 -120 5408 -61 120 minecraft:water
+run fill 5416 -62 -120 5420 -61 120 minecraft:water
+run fill 5428 -62 -120 5432 -61 120 minecraft:water
+run fill 5440 -62 -120 5444 -61 120 minecraft:water
+run fill 5452 -62 -120 5456 -61 120 minecraft:water
+run fill 5464 -62 -120 5468 -61 120 minecraft:water
+run fill 5476 -62 -120 5480 -61 120 minecraft:water
+run fill 5488 -62 -120 5492 -61 120 minecraft:water
+run fill 5500 -62 -120 5504 -61 120 minecraft:water
+run fill 5512 -62 -120 5516 -61 120 minecraft:water
+run fill 5524 -62 -120 5528 -61 120 minecraft:water
+run fill 5536 -62 -120 5540 -61 120 minecraft:water
+run fill 5548 -62 -120 5552 -61 120 minecraft:water
+run fill 5560 -62 -120 5564 -61 120 minecraft:water
+run fill 5572 -62 -120 5576 -61 120 minecraft:water
+run fill 5584 -62 -120 5588 -61 120 minecraft:water
+run fill 5596 -62 -120 5600 -61 120 minecraft:water
+run fill 5608 -62 -120 5612 -61 120 minecraft:water
+run fill 5620 -62 -120 5624 -61 120 minecraft:water
+run place structure minecraft:village_taiga 5500 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5370 -130 5630 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5370 -130 5630 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 5370 -130 5630 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_5
+hud on
+# ---------- village 6
+run tp @s 6000 -40 0
+wait 100
+run fillbiome 5870 -64 -130 6130 40 130 minecraft:taiga
+run fill 5880 -62 -120 5884 -61 120 minecraft:water
+run fill 5892 -62 -120 5896 -61 120 minecraft:water
+run fill 5904 -62 -120 5908 -61 120 minecraft:water
+run fill 5916 -62 -120 5920 -61 120 minecraft:water
+run fill 5928 -62 -120 5932 -61 120 minecraft:water
+run fill 5940 -62 -120 5944 -61 120 minecraft:water
+run fill 5952 -62 -120 5956 -61 120 minecraft:water
+run fill 5964 -62 -120 5968 -61 120 minecraft:water
+run fill 5976 -62 -120 5980 -61 120 minecraft:water
+run fill 5988 -62 -120 5992 -61 120 minecraft:water
+run fill 6000 -62 -120 6004 -61 120 minecraft:water
+run fill 6012 -62 -120 6016 -61 120 minecraft:water
+run fill 6024 -62 -120 6028 -61 120 minecraft:water
+run fill 6036 -62 -120 6040 -61 120 minecraft:water
+run fill 6048 -62 -120 6052 -61 120 minecraft:water
+run fill 6060 -62 -120 6064 -61 120 minecraft:water
+run fill 6072 -62 -120 6076 -61 120 minecraft:water
+run fill 6084 -62 -120 6088 -61 120 minecraft:water
+run fill 6096 -62 -120 6100 -61 120 minecraft:water
+run fill 6108 -62 -120 6112 -61 120 minecraft:water
+run fill 6120 -62 -120 6124 -61 120 minecraft:water
+run place structure minecraft:village_taiga 6000 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5870 -130 6130 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5870 -130 6130 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 5870 -130 6130 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_6
+hud on
+# ---------- village 7
+run tp @s 6500 -40 0
+wait 100
+run fillbiome 6370 -64 -130 6630 40 130 minecraft:taiga
+run fill 6380 -62 -120 6384 -61 120 minecraft:water
+run fill 6392 -62 -120 6396 -61 120 minecraft:water
+run fill 6404 -62 -120 6408 -61 120 minecraft:water
+run fill 6416 -62 -120 6420 -61 120 minecraft:water
+run fill 6428 -62 -120 6432 -61 120 minecraft:water
+run fill 6440 -62 -120 6444 -61 120 minecraft:water
+run fill 6452 -62 -120 6456 -61 120 minecraft:water
+run fill 6464 -62 -120 6468 -61 120 minecraft:water
+run fill 6476 -62 -120 6480 -61 120 minecraft:water
+run fill 6488 -62 -120 6492 -61 120 minecraft:water
+run fill 6500 -62 -120 6504 -61 120 minecraft:water
+run fill 6512 -62 -120 6516 -61 120 minecraft:water
+run fill 6524 -62 -120 6528 -61 120 minecraft:water
+run fill 6536 -62 -120 6540 -61 120 minecraft:water
+run fill 6548 -62 -120 6552 -61 120 minecraft:water
+run fill 6560 -62 -120 6564 -61 120 minecraft:water
+run fill 6572 -62 -120 6576 -61 120 minecraft:water
+run fill 6584 -62 -120 6588 -61 120 minecraft:water
+run fill 6596 -62 -120 6600 -61 120 minecraft:water
+run fill 6608 -62 -120 6612 -61 120 minecraft:water
+run fill 6620 -62 -120 6624 -61 120 minecraft:water
+run place structure minecraft:village_taiga 6500 -60 0
+wait 60
+server net.vg.extrachests.playtest.FeelHooks#scanChests 6370 -130 6630 130 -64 40
+server net.vg.extrachests.playtest.FeelHooks#scanChests 6370 -130 6630 130 -64 40 village_fisher
+server net.vg.extrachests.playtest.R4Hooks#scanEntities 6370 -130 6630 130 chest_boat
+server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
+wait 30
+hud off
+wait 5
+screenshot 60_dock_7
+hud on
+quit

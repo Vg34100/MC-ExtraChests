@@ -10,6 +10,7 @@
     "MineshaftCorridorMixin",
     "MonsterRoomFeatureMixin",
     "RecipeManagerMixin",
+    "SinglePoolElementMixin",
     "StructurePieceMixin",
     "StructureStartMixin",
     "StructureTemplateMixin"
