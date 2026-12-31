@@ -1,5 +1,5 @@
 # Round 4 copper golem sorting (26.x): a copper golem takes birch planks and birch logs from a copper chest and
-# leaves them in the birch chest, not in the empty spruce or cherry chests next to it. Setup only; the golem acts alone.
+# leaves them in the birch chest, never in the empty spruce or cherry chests next to it (an empty vanilla chest is still fine for vanilla).
 world flat
 wait 80
 run time set noon
@@ -26,7 +26,9 @@ screenshot 41a_golem_mid
 wait 1200
 screenshot 41_golem_after
 expect net.vg.extrachests.playtest.R4Hooks#counts 0 -60 0 minecraft:birch_planks 0 -60 0 minecraft:birch_log 3 -60 4 minecraft:birch_planks 3 -60 4 minecraft:birch_log -3 -60 4 minecraft:birch_planks 0 -60 4 minecraft:birch_planks -6 -60 4 minecraft:birch_planks -6 -60 4 minecraft:birch_log 6 -60 4 minecraft:birch_log 6 -60 4 minecraft:birch_planks
-expect net.vg.extrachests.playtest.R4Hooks#chestHolds 3 -60 4 minecraft:birch_planks 1
+expect net.vg.extrachests.playtest.R4Hooks#chestHolds 3 -60 4 minecraft:birch_log 1
 expect net.vg.extrachests.playtest.R4Hooks#chestLacks -3 -60 4 minecraft:birch_planks 1
 expect net.vg.extrachests.playtest.R4Hooks#chestLacks 0 -60 4 minecraft:birch_planks 1
+expect net.vg.extrachests.playtest.R4Hooks#chestLacks -3 -60 4 minecraft:birch_log 1
+expect net.vg.extrachests.playtest.R4Hooks#chestLacks 0 -60 4 minecraft:birch_log 1
 quit

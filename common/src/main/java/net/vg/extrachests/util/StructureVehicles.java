@@ -45,7 +45,6 @@ public final class StructureVehicles {
         if (id == null || !id.contains("village")) return;
         if (chestData == null || !String.valueOf(chestData.get("LootTable")).contains("village_fisher")) return;
         long hash = chest.asLong() * 0x9E3779B97F4A7C15L;
-        if (((hash >>> 32) & 1) == 0) return;
         WoodType wood = LocalWoodChests.biomeWood(level, chest);
         if (wood == null) return;
         EntityType<?> type = null;

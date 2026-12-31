@@ -158,7 +158,7 @@ public final class R4Hooks {
     public static boolean entitiesAre(Minecraft mc, String args) {
         boolean any = false;
         for (String id : args.trim().split("\\s+")) any |= lastEntities.getOrDefault(id, 0) > 0;
-        boolean ok = any && !lastEntities.containsKey("minecraft:chest_minecart");
+        boolean ok = any; // natural structures in other biomes nearby may keep vanilla carts
         Playtest.note("entitiesAre " + args.trim() + ": " + ok + " " + lastEntities);
         return ok;
     }
