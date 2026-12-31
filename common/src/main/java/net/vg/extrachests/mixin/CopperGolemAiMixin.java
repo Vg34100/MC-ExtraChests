@@ -3,6 +3,7 @@ package net.vg.extrachests.mixin;
 import net.minecraft.world.entity.animal.golem.CopperGolemAi;
 import net.minecraft.world.level.block.state.BlockState;
 import net.vg.extrachests.util.ChestFeel;
+import net.vg.extrachests.config.ExtraChestsConfig;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Mutable;
@@ -22,6 +23,7 @@ public abstract class CopperGolemAiMixin {
     @Inject(method = "<clinit>", at = @At("TAIL"))
     private static void extrachests$woodChests(CallbackInfo ci) {
         Predicate<BlockState> vanilla = TRANSPORT_ITEM_DESTINATION_BLOCK;
-        TRANSPORT_ITEM_DESTINATION_BLOCK = state -> vanilla.test(state) || ChestFeel.woodOf(state) != null;
+        TRANSPORT_ITEM_DESTINATION_BLOCK = state -> vanilla.test(state)
+                || (ChestFeel.woodOf(state) != null && ExtraChestsConfig.get(ExtraChestsConfig.COPPER_GOLEMS));
     }
 }

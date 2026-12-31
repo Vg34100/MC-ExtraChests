@@ -1,6 +1,12 @@
 // Only the demonstrated deltas from the existing 1.21 legacy view.
 tasks.named('prepareLegacySources', Sync) {
+    inputs.dir rootProject.file('gradle/matrix/legacy120/common')
     doLast {
+        // Whole-file 1.20.1 views (older options screen API).
+        project.copy {
+            from rootProject.file('gradle/matrix/legacy120/common')
+            into destinationDir
+        }
         fileTree(destinationDir).matching { include '**/*.java' }.files.each { file ->
             def source = file.getText('UTF-8').replace('\r\n', '\n')
                     .replace('net.minecraft.resources.ResourceLocation.fromNamespaceAndPath(', 'new net.minecraft.resources.ResourceLocation(')
@@ -8,6 +14,15 @@ tasks.named('prepareLegacySources', Sync) {
             if (file.name == 'ModChestBoatRenderer.java') {
                 source = source.replace('model.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY);',
                         'model.renderToBuffer(poseStack, consumer, light, OverlayTexture.NO_OVERLAY, 1.0F, 1.0F, 1.0F, 1.0F);')
+            }
+            if (file.name == 'StructureVehicles.java') {
+                // 1.20.1 loot tables are plain ids.
+                source = source.replace('net.minecraft.resources.ResourceKey<net.minecraft.world.level.storage.loot.LootTable> fisherLoot()', 'net.minecraft.resources.ResourceLocation fisherLoot()')
+                        .replace('return net.minecraft.resources.ResourceKey.create(net.minecraft.core.registries.Registries.LOOT_TABLE,', 'return (')
+            }
+            if (file.name == 'ModAdvancements.java') {
+                // 1.20.1 predates AdvancementHolder.
+                source = source.replace('.getAdvancements().get(Identifier.of(path))', '.getAdvancements().getAdvancement(Identifier.of(path))')
             }
             if (file.name == 'LegacyChestBoatItem.java') {
                 source = source.replace('stack.consume(1, player);', 'if (!player.getAbilities().instabuild) stack.shrink(1);')
@@ -42,6 +57,7 @@ tasks.named('prepareLegacyResources', Sync) {
                     data.result.item = data.result.remove('id')
                 }
                 if (current == 'advancement') {
+                    if (data.display?.icon?.id) data.display.icon.item = data.display.icon.remove('id')
                     data.criteria?.each { key, criterion ->
                         criterion.conditions?.items?.each { predicate ->
                             if (predicate.items instanceof String) {

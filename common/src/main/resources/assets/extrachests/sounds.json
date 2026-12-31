@@ -25,7 +25,8 @@
         "volume": 0.9,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.bamboo_chest.open"
   },
   "block.bamboo_chest.close": {
     "sounds": [
@@ -53,7 +54,8 @@
         "volume": 0.9,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.bamboo_chest.close"
   },
   "block.cherry_chest.open": {
     "sounds": [
@@ -75,7 +77,8 @@
         "volume": 0.7,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.cherry_chest.open"
   },
   "block.cherry_chest.close": {
     "sounds": [
@@ -97,7 +100,8 @@
         "volume": 0.7,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.cherry_chest.close"
   },
   "block.nether_wood_chest.open": {
     "sounds": [
@@ -131,7 +135,8 @@
         "volume": 1.0,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.nether_wood_chest.open"
   },
   "block.nether_wood_chest.close": {
     "sounds": [
@@ -165,6 +170,127 @@
         "volume": 1.0,
         "attenuation_distance": 12
       }
-    ]
+    ],
+    "subtitle": "subtitles.extrachests.block.nether_wood_chest.close"
+  },
+  "block.dark_oak_chest.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.open",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.45,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.dark_oak_chest.open"
+  },
+  "block.dark_oak_chest.close": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.close",
+        "type": "event",
+        "pitch": 0.65,
+        "volume": 0.45,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.dark_oak_chest.close"
+  },
+  "block.mangrove_chest.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.step",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 0.9,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.mangrove_chest.open"
+  },
+  "block.mangrove_chest.close": {
+    "sounds": [
+      {
+        "name": "minecraft:block.mangrove_roots.step",
+        "type": "event",
+        "pitch": 0.7,
+        "volume": 0.9,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.mangrove_chest.close"
+  },
+  "block.pale_oak_chest.open": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.sway",
+        "type": "event",
+        "pitch": 1.0,
+        "volume": 0.35,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.pale_oak_chest.open"
+  },
+  "block.pale_oak_chest.close": {
+    "sounds": [
+      {
+        "name": "minecraft:entity.creaking.sway",
+        "type": "event",
+        "pitch": 0.85,
+        "volume": 0.35,
+        "attenuation_distance": 12
+      }
+    ],
+    "subtitle": "subtitles.extrachests.block.pale_oak_chest.close"
+  },
+  "entity.chest_vehicle.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.open",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 0.55,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.extrachests.entity.chest_vehicle.open"
+  },
+  "entity.chest_vehicle.close": {
+    "sounds": [
+      {
+        "name": "minecraft:block.chest.close",
+        "type": "event",
+        "pitch": 1.15,
+        "volume": 0.55,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.extrachests.entity.chest_vehicle.close"
+  },
+  "entity.ender_chest_vehicle.open": {
+    "sounds": [
+      {
+        "name": "minecraft:block.ender_chest.open",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.55,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.extrachests.entity.ender_chest_vehicle.open"
+  },
+  "entity.ender_chest_vehicle.close": {
+    "sounds": [
+      {
+        "name": "minecraft:block.ender_chest.close",
+        "type": "event",
+        "pitch": 1.1,
+        "volume": 0.55,
+        "attenuation_distance": 16
+      }
+    ],
+    "subtitle": "subtitles.extrachests.entity.ender_chest_vehicle.close"
   }
 }

@@ -74,6 +74,7 @@ public class ModLangProvider extends FabricLanguageProvider {
         });
         translationBuilder.add("item." + mod + "." + ModMinecartRegistries.ENDER_ID, "Minecart with Ender Chest");
         translationBuilder.add("entity." + mod + "." + ModMinecartRegistries.ENDER_ID, "Minecart with Ender Chest");
+        ExtraLang.ENTRIES.forEach(translationBuilder::add);
 
     }
-}
+}

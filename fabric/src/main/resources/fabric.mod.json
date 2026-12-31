@@ -22,6 +22,9 @@
     ],
     "fabric-datagen": [
       "net.vg.extrachests.fabric.data.ModDataGenerator"
+    ],
+    "modmenu": [
+      "net.vg.extrachests.fabric.client.ExtraChestsModMenu"
     ]
   },
   "mixins": [
@@ -33,5 +36,9 @@
     "java": ">=${java_version}",
     "architectury": ">=${architectury_api_version}",
     "fabric-api": "*"
+  },
+  "suggests": {
+    "modmenu": "*",
+    "jade": "*"
   }
 }

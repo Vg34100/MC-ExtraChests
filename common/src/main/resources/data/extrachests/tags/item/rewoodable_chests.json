@@ -1,0 +1,17 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:chest",
+    "extrachests:spruce_chest",
+    "extrachests:birch_chest",
+    "extrachests:jungle_chest",
+    "extrachests:acacia_chest",
+    "extrachests:dark_oak_chest",
+    "extrachests:mangrove_chest",
+    "extrachests:cherry_chest",
+    "extrachests:pale_oak_chest",
+    "extrachests:bamboo_chest",
+    "extrachests:crimson_chest",
+    "extrachests:warped_chest"
+  ]
+}

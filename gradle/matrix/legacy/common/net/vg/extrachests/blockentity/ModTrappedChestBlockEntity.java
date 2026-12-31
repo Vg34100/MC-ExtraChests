@@ -46,4 +46,13 @@ public class ModTrappedChestBlockEntity extends ChestBlockEntity {
     }
 
     public WoodType getWoodType() { return woodType; }
+
+    @Override
+    public net.minecraft.world.inventory.AbstractContainerMenu createMenu(int id, net.minecraft.world.entity.player.Inventory inventory,
+                                                                         net.minecraft.world.entity.player.Player player) {
+        boolean hadLoot = this.lootTable != null;
+        net.minecraft.world.inventory.AbstractContainerMenu menu = super.createMenu(id, inventory, player);
+        if (menu != null) net.vg.extrachests.util.ModAdvancements.openedStructureChest(player, hadLoot);
+        return menu;
+    }
 }
