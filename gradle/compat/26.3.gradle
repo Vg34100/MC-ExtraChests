@@ -57,6 +57,19 @@ tasks.register('prepare263Resources', Sync) {
                 if (criterion.trigger == 'minecraft:recipe_unlocked' && criterion.conditions?.recipe instanceof String) {
                     criterion.conditions.recipes = [criterion.conditions.remove('recipe')]
                 }
+                // 26.3 block predicates: [{condition: block_state_property, block: X}] -> {type: match_block, blocks: X}
+                def location = criterion.conditions?.location
+                if (criterion.trigger == 'minecraft:placed_block' && location instanceof List && location.size() == 1
+                        && location[0].condition == 'minecraft:block_state_property' && location[0].size() == 2) {
+                    criterion.conditions.location = [type: 'minecraft:match_block', blocks: location[0].block]
+                }
+                // 26.3 entity predicates: {vehicle: {type: T}} -> entity_properties with minecraft:vehicle / minecraft:entity_type
+                def player = criterion.conditions?.player
+                if (player instanceof Map && player.size() == 1 && player.vehicle instanceof Map
+                        && player.vehicle.size() == 1 && player.vehicle.type instanceof String) {
+                    criterion.conditions.player = [type: 'minecraft:entity_properties', entity: 'this',
+                            predicate: ['minecraft:vehicle': ['minecraft:entity_type': player.vehicle.type]]]
+                }
             }
             file.setText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(data)) + '\n', 'UTF-8')
         }

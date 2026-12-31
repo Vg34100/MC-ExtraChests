@@ -109,6 +109,7 @@ run fill 4104 -62 -120 4109 -61 120 minecraft:water
 run fill 4120 -62 -120 4125 -61 120 minecraft:water
 run place structure minecraft:village_taiga 4000 -60 0
 wait 80
+server net.vg.extrachests.playtest.FeelHooks#scanChests 3870 -130 4130 130 -64 40 village_fisher
 server net.vg.extrachests.playtest.R4Hooks#scanEntities 3870 -130 4130 130 chest_boat
 server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
 wait 30
@@ -138,6 +139,7 @@ run fill 4704 -62 -120 4709 -61 120 minecraft:water
 run fill 4720 -62 -120 4725 -61 120 minecraft:water
 run place structure minecraft:village_savanna 4600 -60 0
 wait 80
+server net.vg.extrachests.playtest.FeelHooks#scanChests 4470 -130 4730 130 -64 40 village_fisher
 server net.vg.extrachests.playtest.R4Hooks#scanEntities 4470 -130 4730 130 chest_boat
 server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:acacia_acacia_chest_boat
 wait 30
@@ -167,6 +169,7 @@ run fill 5304 -62 -120 5309 -61 120 minecraft:water
 run fill 5320 -62 -120 5325 -61 120 minecraft:water
 run place structure minecraft:village_snowy 5200 -60 0
 wait 80
+server net.vg.extrachests.playtest.FeelHooks#scanChests 5070 -130 5330 130 -64 40 village_fisher
 server net.vg.extrachests.playtest.R4Hooks#scanEntities 5070 -130 5330 130 chest_boat
 server net.vg.extrachests.playtest.R4Hooks#standAtEntity extrachests:spruce_spruce_chest_boat
 wait 30
