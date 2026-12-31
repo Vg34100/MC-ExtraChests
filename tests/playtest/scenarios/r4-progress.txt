@@ -114,8 +114,12 @@ wait 20
 expect net.vg.extrachests.playtest.R4Hooks#advancement extrachests:adventure/matching_set yes
 wait 30
 screenshot 21_matching_set
-tap key.sneak
-wait 20
+key key.sneak down
+wait 15
+key key.sneak up
+wait 10
+run tp @s 0.5 -60 -3.5 0 20
+wait 10
 toasts clear
 # Re-wood: spruce chest + birch planks -> birch chest; cherry trapped chest + oak planks -> trapped chest
 run clear @s
@@ -153,7 +157,7 @@ expectinv minecraft:trapped_chest
 screen close
 # Config: switch cherry off in the file, /reload drops its recipes (re-wood included), switch back on
 expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest yes
-server net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry false
+client net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry false
 run reload
 wait 40
 expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest no
@@ -174,7 +178,7 @@ wait 5
 expectslot 0 empty
 screenshot 24_cherry_switched_off
 screen close
-server net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry true
+client net.vg.extrachests.playtest.R4Hooks#configSet chests.cherry true
 run reload
 wait 40
 expect net.vg.extrachests.playtest.R4Hooks#recipe extrachests:cherry_chest yes
