@@ -1,0 +1,169 @@
+# Round 4 feel: new lid sounds (dark oak, mangrove, pale oak) and particles (pale oak moss bits, mangrove drips),
+# lid sounds for chest boats / rafts / minecarts and the ender versions, nether-wood vehicle items surviving lava.
+# Real input for every open/close/drop; hooks only check results.
+world flat
+wait 80
+run time set noon
+run weather clear
+run gamerule spawn_mobs false
+run gamerule doMobSpawning false
+run setblock 0 -60 3 extrachests:dark_oak_chest[facing=south]
+run setblock 3 -60 3 extrachests:mangrove_chest[facing=south]
+ifitem extrachests:pale_oak_chest run setblock 6 -60 3 extrachests:pale_oak_chest[facing=south]
+run setblock 9 -60 3 extrachests:cherry_chest[facing=south]
+hud off
+run tp @s 4.5 -60 -1.5 0 25
+wait 40
+screenshot 01_new_lid_row
+hud on
+sounds clear
+film start r4_lids 30
+run tp @s 0.5 -60 1.6 0 40
+wait 10
+aim 0.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 0.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_dark_oak_lid_open
+wait 24
+run tp @s 3.5 -60 1.6 0 40
+wait 10
+aim 3.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 3.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_mangrove_lid_open
+wait 24
+ifitem extrachests:pale_oak_chest run tp @s 6.5 -60 1.6 0 40
+wait 10
+ifitem extrachests:pale_oak_chest aim 6.5 -59.6 3.5
+wait 4
+ifitem extrachests:pale_oak_chest tap key.use
+wait 14
+ifitem extrachests:pale_oak_chest press escape
+wait 1
+ifitem extrachests:pale_oak_chest run tp @s 6.5 -59.2 0.3 0 32
+wait 3
+ifitem extrachests:pale_oak_chest screenshot 02_pale_oak_lid_open
+wait 24
+run tp @s 9.5 -60 1.6 0 40
+wait 10
+aim 9.5 -59.6 3.5
+wait 4
+tap key.use
+wait 14
+press escape
+wait 1
+run tp @s 9.5 -59.2 0.3 0 32
+wait 3
+screenshot 02_cherry_lid_open
+wait 24
+film stop
+heard extrachests:block.dark_oak_chest.open
+heard extrachests:block.dark_oak_chest.close
+heard extrachests:block.mangrove_chest.open
+heard extrachests:block.mangrove_chest.close
+ifitem extrachests:pale_oak_chest heard extrachests:block.pale_oak_chest.open
+# ---------- chest boat, chest raft, chest minecart, ender chest boat: lid sounds (sneak + use opens a boat's chest)
+run fill -10 -61 8 14 -61 20 minecraft:water
+run summon extrachests:spruce_spruce_chest_boat 0.5 -60.4 12.5
+run summon extrachests:bamboo_raft_cherry_chest 4.5 -60.4 12.5
+run summon extrachests:oak_ender_chest_boat 8.5 -60.4 12.5
+run setblock 12 -60 6 minecraft:rail
+run summon extrachests:crimson_chest_minecart 12.5 -60 6.5
+wait 20
+hud off
+run tp @s 6 -59 2 0 25
+wait 30
+screenshot 03_vehicles
+hud on
+sounds clear
+film start r4_vehicle_lids 30
+run tp @s 0.5 -60 9.9 0 30
+wait 10
+aim 0.5 -60 12.5
+wait 4
+key key.sneak down
+wait 3
+tap key.use
+wait 3
+key key.sneak up
+wait 16
+screenshot 04_boat_open
+press escape
+wait 25
+run tp @s 4.5 -60 9.9 0 30
+wait 10
+aim 4.5 -60 12.5
+wait 4
+key key.sneak down
+wait 3
+tap key.use
+wait 3
+key key.sneak up
+wait 16
+screenshot 04_raft_open
+press escape
+wait 25
+run tp @s 8.5 -60 9.9 0 30
+wait 10
+aim 8.5 -60 12.5
+wait 4
+key key.sneak down
+wait 3
+tap key.use
+wait 3
+key key.sneak up
+wait 16
+screenshot 04_ender_boat_open
+press escape
+wait 25
+run tp @s 12.5 -60 3.9 0 30
+wait 10
+aim 12.5 -60 6.5
+wait 4
+tap key.use
+wait 16
+screenshot 04_minecart_open
+press escape
+wait 25
+film stop
+heard extrachests:entity.chest_vehicle.open
+heard extrachests:entity.chest_vehicle.close
+heard extrachests:entity.ender_chest_vehicle.open
+heard extrachests:block.cherry_chest.open
+heard extrachests:block.nether_wood_chest.close
+# ---------- nether-wood vehicle items survive lava; a spruce one burns (real drop key)
+run fill 0 -61 -10 6 -61 -6 minecraft:lava
+run tp @s 3.5 -60 -4.2 180 30
+run item replace entity @s hotbar.0 with extrachests:birch_warped_chest_boat
+run item replace entity @s hotbar.1 with extrachests:spruce_spruce_chest_boat
+run item replace entity @s hotbar.2 with extrachests:crimson_chest_minecart
+wait 20
+tap key.hotbar.1
+tap key.drop
+wait 5
+tap key.hotbar.2
+tap key.drop
+wait 5
+tap key.hotbar.3
+tap key.drop
+wait 30
+hud off
+screenshot 05_items_in_lava
+hud on
+wait 200
+expect net.vg.extrachests.playtest.R4Hooks#itemNear 3 -61 -8 extrachests:birch_warped_chest_boat
+expect net.vg.extrachests.playtest.R4Hooks#itemNear 3 -61 -8 extrachests:crimson_chest_minecart
+expect net.vg.extrachests.playtest.R4Hooks#itemGone 3 -61 -8 extrachests:spruce_spruce_chest_boat
+hud off
+screenshot 06_items_after_lava
+quit
